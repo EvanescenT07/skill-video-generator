@@ -12,9 +12,22 @@ import {
 import { EditorStage3D } from "./components/EditorStage3D";
 import { HudAndSpectrum } from "./components/HudAndSpectrum";
 import { StudioBackdrop } from "./components/StudioBackdrop";
-import { CODE_LINES, getActiveLineIndex } from "./data/lyric-code-script";
-import type { CodingLyricsProps } from "./types/coding-lyrics";
-import { getFrameAudioState } from "./utils/audio-math";
+import {
+  buildCodeLines,
+  CODE_LINES,
+  getActiveLineIndex,
+  type CodeLineSpec,
+} from "./data/lyric-code-script";
+import type {
+  AudioAnalysisData,
+  CodingLyricsProps,
+} from "./types/coding-lyrics";
+import { audioAnalysis, getFrameAudioState } from "./utils/audio-math";
+
+export type CodingLyricsReelsProps = CodingLyricsProps & {
+  readonly analysisData?: AudioAnalysisData;
+  readonly codeLines?: readonly CodeLineSpec[];
+};
 
 const { fontFamily: monoFont } = loadJetBrainsMono("normal", {
   weights: ["400", "500", "600", "700"],
@@ -26,7 +39,7 @@ const { fontFamily: sansFont } = loadSpaceGrotesk("normal", {
   subsets: ["latin"],
 });
 
-export const CodingLyricsReels: React.FC<CodingLyricsProps> = ({
+export const CodingLyricsReels: React.FC<CodingLyricsReelsProps> = ({
   trackTitle,
   fileName,
   bpm,
@@ -37,12 +50,19 @@ export const CodingLyricsReels: React.FC<CodingLyricsProps> = ({
   cameraIntensity,
   glowIntensity,
   audioFile,
+  analysisData,
+  codeLines,
 }) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
-  const audioState = getFrameAudioState(frame);
-  const activeIndex = getActiveLineIndex(frame);
-  const isPeakLine = CODE_LINES[activeIndex]?.isEmotionalPeak ?? false;
+  const activeAnalysis = analysisData ?? audioAnalysis;
+  const activeLines = React.useMemo(
+    () => codeLines ?? (analysisData ? buildCodeLines(analysisData) : CODE_LINES),
+    [analysisData, codeLines],
+  );
+  const audioState = getFrameAudioState(frame, activeAnalysis);
+  const activeIndex = getActiveLineIndex(frame, activeLines);
+  const isPeakLine = activeLines[activeIndex]?.isEmotionalPeak ?? false;
   const fadeOutStart = Math.max(5, durationInFrames - 30);
   const fadeOutEnd = Math.max(6, durationInFrames);
 
@@ -94,6 +114,8 @@ export const CodingLyricsReels: React.FC<CodingLyricsProps> = ({
           glowIntensity={glowIntensity}
           monoFont={monoFont}
           sansFont={sansFont}
+          analysisData={activeAnalysis}
+          codeLines={activeLines}
         />
 
         <EditorStage3D
@@ -110,6 +132,7 @@ export const CodingLyricsReels: React.FC<CodingLyricsProps> = ({
           glowIntensity={glowIntensity}
           monoFont={monoFont}
           sansFont={sansFont}
+          codeLines={activeLines}
         />
       </div>
     </AbsoluteFill>

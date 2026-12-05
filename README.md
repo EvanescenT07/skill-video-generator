@@ -57,18 +57,35 @@ npm run skills:sync:goal1
 npm run skills:sync:goal2
 ```
 
+## Source Materials (`references/`) & Output Directory (`outputs/`)
+
+### Source Materials (`references/`, gitignored)
+
+- Place raw project source materials locally under `references/<project>/<detail>/` (for example: UI screenshots, screen recordings, logos, markdown/text briefs, JSON specs, audio tracks, lyrics files, or visual moodboards).
+- **No default source path (anti-hallucination):** Skills intentionally define **no default source path** and never scan `references/` or `public/` blindly to guess files. Always attach the exact file or detail subfolder path manually in your prompt; if omitted or invalid, the agent halts and asks before generating.
+- **Read-only source -> Remotion runtime staging + isolated local project code:** Because Remotion's `staticFile()` only serves assets inside `public/`, the agent treats your attached `references/` path as read-only and places all generated code, staged runtime assets, and helper scripts into gitignored local folders so tracked repo files stay 100% clean:
+  - **Goal 1 (`/app-motion-graph`):** Generates per-project components and `compositions.tsx` inside `src/projects/<slug>/` (auto-discovered by `src/Root.tsx`), copies only needed runtime visual media into `public/ui/<slug>/`, and puts any helper scripts in `scripts/local/`.
+  - **Goal 2 (`/music-vid-lyrics`):** Passes your attached audio path straight to `scripts/analyze-audio.py --input <attached-audio-path>`, writing trimmed audio to `public/audio/<slug>/segment.mp3` and analysis + `compositions.tsx` to `src/projects/<slug>/`.
+
+### Rendered Outputs (`outputs/`, gitignored)
+
+- All verification PNG stills and final H.264 MP4 renders write to `outputs/`.
+- **Manual or automatic folder creation:** You can create `outputs/` manually anytime (`mkdir outputs`), **or** leave it absent — the slash-command skills (`if not exist outputs mkdir outputs` / `mkdir -p outputs`) and `npx remotion still` / `npx remotion render` automatically create `outputs/` when generating stills and videos.
+
 ## Slash Commands & Copy-Paste AI Agent Prompts
 
-After running `npm run skills:sync`, you can invoke the two goal bundles directly as slash commands in **Claude Code**, **Antigravity**, **Codex**, or **Cursor**:
+After running `npm run skills:sync`, you can invoke the two goal bundles directly as slash commands in **Claude Code**, **Antigravity**, **Codex**, or **Cursor**, attaching your exact source path(s) manually in the prompt:
 
 - **`/app-motion-graph`** (`skill/goal-1-app-ui-motion/app-motion-graph/SKILL.md`):
   ```text
-  /app-motion-graph 9:16 public/ui/app-screen.png Create a 10s product launch motion reel for PulseOps with metric count-ups and cursor zoom-to-click
+  /app-motion-graph 9:16 <ATTACH_SOURCE_PATH> Create a 10s product launch motion reel using the screenshots, branding, and brief at the attached path, with metric count-ups and cursor zoom-to-click
   ```
+  *(Example attached paths: `@references/<project>/` or a detail path like `references/<project>/<feature>/` + `references/<project>/brief.md`. No default path is assumed; if none is attached, the agent asks before proceeding.)*
 - **`/music-vid-lyrics`** (`skill/goal-2-music-beat-video/music-vid-lyrics/SKILL.md`):
   ```text
-  /music-vid-lyrics 01:15-01:45 public/audio/source.mp3 Neon coding-lyrics aesthetic, lock BPM to bass attacks and boost glow on chorus peak
+  /music-vid-lyrics <ATTACH_SOURCE_PATH> 01:15-01:45 Use the audio track and lyrics/notes from the attached path; neon coding-lyrics aesthetic, lock BPM to bass attacks and boost glow on chorus peak
   ```
+  *(Attach either an audio file path or a detail folder such as `references/<project>/` containing the audio track plus optional lyrics/mood notes.)*
 
 Or paste one of these standalone prompts directly into **Claude Code**, **Cursor**, **Codex**, **Gemini CLI**, or **Antigravity** after cloning this repo.
 
@@ -78,26 +95,27 @@ Or paste one of these standalone prompts directly into **Claude Code**, **Cursor
 Read AGENT_START.md, then run `npm install`, `npm run skills:sync`, `node scripts/sync-skills.mjs --check`, `npm run lint`, and `npm run compositions`. Confirm all 24 skills (14 shared, 8 Goal 1, 2 Goal 2) and 3 compositions (Goal1AppUiReels, Goal1AppUiWide, Goal2CodingLyrics) are ready.
 ```
 
-### 2. Goal 1 Prompt — App UI Motion Graphic (UI Reference -> MP4)
+### 2. Goal 1 Prompt — App UI Motion Graphic (Attached Source Path -> MP4)
 
 ```text
 Load `skill/goal-1-app-ui-motion/app-ui-motion-generator/SKILL.md`, `skill/goal-1-app-ui-motion/bang-motion/SKILL.md`, and `skill/shared-remotion/remotion-create/SKILL.md`.
-Inspect my UI reference image at `public/ui/app-screen.png` and build a 10-second 9:16 (1080x1920, 30fps) App UI motion video in `src/goal-1-app-ui/`:
+Inspect ONLY my attached source path `<ATTACH_SOURCE_PATH>` (do not guess or scan unattached paths; ask me if missing or ambiguous) and build a 10-second 9:16 (1080x1920, 30fps) App UI motion video in gitignored `src/projects/<slug>/` (exporting `ProjectCompositions` in `compositions.tsx`; do not modify tracked `src/Root.tsx` or starter `src/goal-1-app-ui/`):
 - App name: "<YOUR_APP_NAME>"
 - Headline: "<YOUR_TAGLINE>"
 - Key beats: 1) dashboard reveal with metric count-ups, 2) pointer cursor glides to "<CTA_BUTTON>" with click ripple + smooth camera zoom, 3) confirmation state + closing CTA.
-- Rebuild simplified animatable React/CSS/SVG UI elements (do not just zoom a static screenshot).
-Run `npm run lint`, render verification stills at frames 30, 120, and 220 with `npx remotion still`, inspect them, then export `out/app-ui-reels.mp4` with `--codec=h264 --pixel-format=yuv420p`.
+- Keep my attached source path read-only; copy only needed runtime media into `public/ui/<slug>/` and rebuild simplified animatable React/CSS/SVG UI elements (do not just zoom a static screenshot).
+Run `npm run lint`, render verification stills at frames 30, 120, and 220 into `outputs/` with `npx remotion still`, inspect them, then export `outputs/app-ui-reels.mp4` with `--codec=h264 --pixel-format=yuv420p`.
 ```
 
-### 3. Goal 2 Prompt — Beat-Synced Music Video (MP3 + Timestamps -> 9:16 MP4)
+### 3. Goal 2 Prompt — Beat-Synced Music Video (Attached Source Path + Timestamps -> 9:16 MP4)
 
 ```text
 Load `skill/goal-2-music-beat-video/music-beat-video-generator/SKILL.md` and `skill/goal-2-music-beat-video/music-beat-video-generator/references/beat-sync-checklist.md`.
-1. Run `python scripts/analyze-audio.py --input public/audio/track.mp3 --start 01:15 --end 01:45 --out-audio public/audio/segment.mp3 --out-json src/goal-2-music-video/data/audio-analysis.json --lyrics public/audio/lyrics.json`.
-2. Update `src/Root.tsx` default props for `Goal2CodingLyrics` (`trackTitle`, `fileName`, `bpm` from `audio-analysis.json`, `audioFile: "audio/segment.mp3"`).
+Inspect ONLY my attached source path(s) (`<ATTACH_SOURCE_AUDIO_PATH>` and optional `<ATTACH_LYRICS_JSON>`; do not assume any default path—ask me if missing):
+1. Run `python scripts/analyze-audio.py --input <ATTACH_SOURCE_AUDIO_PATH> --start 01:15 --end 01:45 --out-audio public/audio/<slug>/segment.mp3 --out-json src/projects/<slug>/audio-analysis.json [--lyrics <ATTACH_LYRICS_JSON>]`.
+2. Wire gitignored `src/projects/<slug>/compositions.tsx` (exporting `ProjectCompositions` wrapping `CodingLyricsReels` with `analysisData`, `audioFile: "audio/<slug>/segment.mp3"`, and `bpm` from `audio-analysis.json`; keep tracked `src/Root.tsx` and starter `src/goal-2-music-video/data/*` clean).
 3. Keep all visual elements inside the 9:16 TikTok/Reels safe zone (`x: 80..1000`, `y: 240..1560`).
-4. Run `npm run lint`, render & visually inspect 4 key stills via `npx remotion still Goal2CodingLyrics`, then render `out/music-video.mp4` (`--codec=h264 --pixel-format=yuv420p`) and verify video/audio streams with `ffprobe`.
+4. Run `npm run lint`, render & visually inspect 4 key stills in `outputs/` via `npx remotion still <ProjectCompositionId>`, then render `outputs/music-video.mp4` (`--codec=h264 --pixel-format=yuv420p`) and verify video/audio streams with `ffprobe`.
 ```
 
 ## Repository Layout
@@ -119,17 +137,22 @@ skill-video-gen/
 │   ├── analyze-audio.py              # FFmpeg trim + locked BPM grid + energy/phrase JSON
 │   ├── requirements-audio.txt        # Python DSP dependencies (Goal 2)
 │   ├── setup.cmd                     # Windows CMD setup script
-│   └── setup.sh                      # macOS / Linux setup script
+│   ├── setup.sh                      # macOS / Linux setup script
+│   └── local/                        # Gitignored per-project helper scripts (only README.md tracked)
 ├── skill/
 │   ├── shared-remotion/              # 14 core Remotion skills
 │   ├── goal-1-app-ui-motion/         # 8 skills: app-motion-graph (/app-motion-graph), app-ui-motion-generator + 6 motion/explainer skills
 │   └── goal-2-music-beat-video/      # 2 skills: music-vid-lyrics (/music-vid-lyrics), music-beat-video-generator + beat-sync checklist
+├── references/                       # Gitignored per-project source materials (attached manually in prompts; no default path)
+├── outputs/                          # Gitignored rendered stills & MP4s (create manually or auto-created by skill/render)
 ├── public/
-│   ├── ui/                           # Drop Goal 1 screenshots/logos here
-│   └── audio/                        # Drop Goal 2 audio tracks here (binaries gitignored)
+│   ├── ui/                           # Runtime staged Goal 1 media (public/ui/*/ gitignored)
+│   └── audio/                        # Runtime trimmed Goal 2 audio (public/audio/*/ & binaries gitignored)
 └── src/
     ├── index.ts
-    ├── Root.tsx                      # Registers Goal1AppUiReels, Goal1AppUiWide, Goal2CodingLyrics
+    ├── env.d.ts                      # Ambient webpackContext types for local project discovery
+    ├── Root.tsx                      # Registers starter compositions + auto-discovers src/projects/*/compositions.tsx
+    ├── projects/                     # Gitignored per-project generated code (only README.md tracked)
     ├── goal-1-app-ui/
     │   ├── schema.ts
     │   └── AppUiShowcase.tsx
@@ -165,7 +188,7 @@ Other scripts:
 
 ## Goal 1 Walkthrough — App UI Motion Graphic
 
-1. Drop optional reference screenshots or logos into `public/ui/` (e.g., `public/ui/dashboard.png`).
+1. Keep raw product screenshots, logos, screen recordings, and design briefs in a local source folder (for example `references/<project>/...`) and attach that path manually in your `/app-motion-graph` prompt, or stage runtime assets selectively into `public/ui/` (e.g., `public/ui/<slug>/dashboard.png`).
 2. Launch `npm run dev` and open `Goal1AppUiReels` or `Goal1AppUiWide`.
 3. Customize props via Remotion Studio sidebar, `src/Root.tsx`, or a JSON props file (`--props=./props.json`):
    ```json
@@ -183,18 +206,18 @@ Other scripts:
      "referenceImageFile": "ui/dashboard.png"
    }
    ```
-4. Verify key frames before full export:
+4. Verify key frames before full export (`outputs/` is created automatically if missing, or create it manually beforehand):
    ```bash
-   npx remotion still Goal1AppUiReels out/still-120.png --frame=120
+   npx remotion still Goal1AppUiReels outputs/still-120.png --frame=120
    ```
 5. Render final MP4:
    ```bash
-   npx remotion render Goal1AppUiReels out/goal1-app-ui-reels.mp4 --props=./props.json --codec=h264 --pixel-format=yuv420p
+   npx remotion render Goal1AppUiReels outputs/goal1-app-ui-reels.mp4 --props=./props.json --codec=h264 --pixel-format=yuv420p
    ```
 
 ## Goal 2 Walkthrough — Beat-Synced Music Video
 
-1. Place your source track anywhere local (for example `public/audio/source.mp3` — audio binaries are `.gitignore`d).
+1. Store your source track (and optional lyrics/mood files) in your local attached source folder (for example `references/<project>/track.mp3` — `references/` and audio binaries are `.gitignore`d).
 2. Optional: create a segment-relative `lyrics.json` (timestamps relative to `--start`, starting at `0.0`):
    ```json
    [
@@ -215,10 +238,10 @@ Other scripts:
    ]
    ```
    Omit `--lyrics` to auto-segment harmonic vocal islands (`[Phrase 1]`, `[Phrase 2]`, ...) that you can edit afterward.
-3. Run the audio pipeline:
+3. Run the audio pipeline directly against your attached audio path:
    ```bash
    python scripts/analyze-audio.py \
-     --input public/audio/source.mp3 \
+     --input <ATTACH_SOURCE_AUDIO_PATH> \
      --start 01:15 \
      --end 01:45 \
      --out-audio public/audio/segment.mp3 \
@@ -230,13 +253,13 @@ Other scripts:
    - `--fps <int>` — primary analysis frame rate (default `30`).
    - `--keep-wav` — retain the extracted 48 kHz stereo PCM WAV beside `--out-audio`.
 4. `src/Root.tsx` reads `bpm` and `durationInFrames` dynamically from `audio-analysis.json`; set `audioFile: "audio/segment.mp3"` (and optional `trackTitle` / `fileName`) in `src/Root.tsx` or via `--props=./props.json`.
-5. Preview in `npm run dev`, inspect stills (`npx remotion still Goal2CodingLyrics out/still-120.png --frame=120`), then render:
+5. Preview in `npm run dev`, inspect stills (`npx remotion still Goal2CodingLyrics outputs/still-120.png --frame=120`), then render (`outputs/` is created automatically if missing):
    ```bash
-   npx remotion render Goal2CodingLyrics out/goal2-coding-lyrics.mp4 --codec=h264 --pixel-format=yuv420p
+   npx remotion render Goal2CodingLyrics outputs/goal2-coding-lyrics.mp4 --codec=h264 --pixel-format=yuv420p
    ```
 6. Verify video and audio streams:
    ```bash
-   ffprobe -v error -show_entries stream=codec_type,codec_name,width,height,r_frame_rate,pix_fmt,sample_rate,channels,duration -of default=noprint_wrappers=1 out/goal2-coding-lyrics.mp4
+   ffprobe -v error -show_entries stream=codec_type,codec_name,width,height,r_frame_rate,pix_fmt,sample_rate,channels,duration -of default=noprint_wrappers=1 outputs/goal2-coding-lyrics.mp4
    ```
 
 ## Windows Tips
@@ -246,7 +269,7 @@ Other scripts:
 - **No admin symlinks required:** `scripts/sync-skills.mjs` copies skill folders cleanly instead of creating symlinks, so `npm run skills:sync` works without Windows Developer Mode or elevation.
 - **Check audio loudness after render:**
   ```cmd
-  ffmpeg -i out\goal2-coding-lyrics.mp4 -af volumedetect -f null NUL
+  ffmpeg -i outputs\goal2-coding-lyrics.mp4 -af volumedetect -f null NUL
   ```
 
 ## License & Third-Party Notices

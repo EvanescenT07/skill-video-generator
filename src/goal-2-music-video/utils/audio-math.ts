@@ -30,8 +30,11 @@ const EMPTY_ENERGY: FrameEnergyEntry = {
   isPeak: false,
 };
 
-const getEnergyAt = (frame: number): FrameEnergyEntry => {
-  const entries = audioAnalysis.frameEnergy30fps;
+const getEnergyAt = (
+  frame: number,
+  analysis: AudioAnalysisData = audioAnalysis,
+): FrameEnergyEntry => {
+  const entries = analysis.frameEnergy30fps;
   if (entries.length === 0) {
     return EMPTY_ENERGY;
   }
@@ -42,11 +45,12 @@ const getEnergyAt = (frame: number): FrameEnergyEntry => {
 const getSmoothedMetric = (
   frame: number,
   key: "rms" | "bass" | "subBass" | "vocal",
+  analysis: AudioAnalysisData = audioAnalysis,
 ): number => {
   let sum = 0;
   for (let i = 0; i < SMOOTH_WEIGHTS.length; i += 1) {
     const offset = i - 2;
-    const entry = getEnergyAt(frame + offset);
+    const entry = getEnergyAt(frame + offset, analysis);
     sum += entry[key] * SMOOTH_WEIGHTS[i];
   }
   return clamp01(Math.pow(sum, 0.68));
@@ -74,22 +78,25 @@ const getLatestPulse = (
   return clamp01(activePulse);
 };
 
-export const getFrameAudioState = (frame: number): FrameAudioState => {
-  const raw = getEnergyAt(frame);
-  const rms = getSmoothedMetric(frame, "rms");
-  const bass = getSmoothedMetric(frame, "bass");
-  const subBass = getSmoothedMetric(frame, "subBass");
-  const vocal = getSmoothedMetric(frame, "vocal");
+export const getFrameAudioState = (
+  frame: number,
+  analysis: AudioAnalysisData = audioAnalysis,
+): FrameAudioState => {
+  const raw = getEnergyAt(frame, analysis);
+  const rms = getSmoothedMetric(frame, "rms", analysis);
+  const bass = getSmoothedMetric(frame, "bass", analysis);
+  const subBass = getSmoothedMetric(frame, "subBass", analysis);
+  const vocal = getSmoothedMetric(frame, "vocal", analysis);
 
-  const beatPulse = getLatestPulse(frame, audioAnalysis.beats, 0.28);
-  const downbeats = audioAnalysis.beats.filter((beat) => beat.isDownbeat);
+  const beatPulse = getLatestPulse(frame, analysis.beats, 0.28);
+  const downbeats = analysis.beats.filter((beat) => beat.isDownbeat);
   const downbeatPulse = getLatestPulse(frame, downbeats, 0.2);
-  const onsetPulse = getLatestPulse(frame, audioAnalysis.onsets, 0.34);
+  const onsetPulse = getLatestPulse(frame, analysis.onsets, 0.34);
 
   let beatInBar = 1;
   let downbeatCount = 0;
-  for (let i = 0; i < audioAnalysis.beats.length; i += 1) {
-    const beat = audioAnalysis.beats[i];
+  for (let i = 0; i < analysis.beats.length; i += 1) {
+    const beat = analysis.beats[i];
     if (beat.frame30 > frame) {
       break;
     }
@@ -117,6 +124,7 @@ export const getSpectrumBars = (
   frame: number,
   barCount: number,
   audioState: FrameAudioState,
+  analysis: AudioAnalysisData = audioAnalysis,
 ): readonly number[] => {
   const bars: number[] = [];
   const half = (barCount - 1) / 2;
@@ -124,7 +132,7 @@ export const getSpectrumBars = (
   for (let i = 0; i < barCount; i += 1) {
     const distFromCenter = Math.abs(i - half) / Math.max(1, half);
     const sampleFrame = frame + (i % 5) - 2;
-    const neighbor = getEnergyAt(sampleFrame);
+    const neighbor = getEnergyAt(sampleFrame, analysis);
 
     const lowWeight = Math.max(0, 1 - distFromCenter * 1.15);
     const midWeight = Math.max(0, 1 - Math.abs(distFromCenter - 0.45) * 1.9);

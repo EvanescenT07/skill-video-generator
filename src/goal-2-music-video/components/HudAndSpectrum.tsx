@@ -1,5 +1,10 @@
 import React from "react";
-import { CODE_LINES, getActiveLineIndex } from "../data/lyric-code-script";
+import {
+  CODE_LINES,
+  getActiveLineIndex,
+  type CodeLineSpec,
+} from "../data/lyric-code-script";
+import type { AudioAnalysisData } from "../types/coding-lyrics";
 import {
   audioAnalysis,
   getSpectrumBars,
@@ -19,6 +24,8 @@ type HudAndSpectrumProps = {
   readonly glowIntensity: number;
   readonly monoFont: string;
   readonly sansFont: string;
+  readonly analysisData?: AudioAnalysisData;
+  readonly codeLines?: readonly CodeLineSpec[];
 };
 
 const formatMmSs = (totalSec: number): string => {
@@ -41,14 +48,16 @@ export const HudAndSpectrum: React.FC<HudAndSpectrumProps> = ({
   glowIntensity,
   monoFont,
   sansFont,
+  analysisData = audioAnalysis,
+  codeLines = CODE_LINES,
 }) => {
-  const activeIndex = getActiveLineIndex(frame);
-  const activeLine = CODE_LINES[activeIndex];
+  const activeIndex = getActiveLineIndex(frame, codeLines);
+  const activeLine = codeLines[activeIndex] ?? codeLines[0];
   const isPeak = activeLine.isEmotionalPeak;
   const activeAccent = isPeak ? peakCrimson : accentPrimary;
 
-  const phraseCount = Math.max(1, audioAnalysis.phrases.length);
-  const lyricNumber = CODE_LINES.slice(0, activeIndex + 1).filter(
+  const phraseCount = Math.max(1, analysisData.phrases.length);
+  const lyricNumber = codeLines.slice(0, activeIndex + 1).filter(
     (line) => line.kind === "lyric",
   ).length;
 
@@ -57,7 +66,7 @@ export const HudAndSpectrum: React.FC<HudAndSpectrumProps> = ({
     (frame / Math.max(1, durationInFrames - 1)) * 100,
   );
   const totalSec = durationInFrames / Math.max(1, fps);
-  const spectrumBars = getSpectrumBars(frame, 32, audioState);
+  const spectrumBars = getSpectrumBars(frame, 32, audioState, analysisData);
 
   const phaseLabel =
     activeLine.kind === "outro"

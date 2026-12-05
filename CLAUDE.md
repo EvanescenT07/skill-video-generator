@@ -21,16 +21,19 @@ See `AGENT_START.md` for the full agent checklist.
 
 ## Key Paths & Commands
 
-- `src/Root.tsx` — Composition registry (`Goal1AppUiReels`, `Goal1AppUiWide`, `Goal2CodingLyrics`).
-- `src/goal-1-app-ui/` — App UI motion graphic composition & Zod schema.
-- `src/goal-2-music-video/` — Beat-synced music video composition, 3D editor stage, audio-math helpers, and `data/audio-analysis.json`.
+- `src/Root.tsx` — Starter composition registry (`Goal1AppUiReels`, `Goal1AppUiWide`, `Goal2CodingLyrics`) plus auto-discovery for gitignored `src/projects/*/compositions.tsx`.
+- `src/projects/` — Gitignored per-project generated code (`<slug>/compositions.tsx`), leaving tracked starters clean.
+- `scripts/local/` — Gitignored per-project helper scripts.
+- `src/goal-1-app-ui/` — Starter App UI motion graphic composition & Zod schema.
+- `src/goal-2-music-video/` — Starter beat-synced music video composition, 3D editor stage, audio-math helpers, and sample `data/audio-analysis.json`.
 - `scripts/analyze-audio.py` — Sample-accurate FFmpeg trimmer + locked 20–180 Hz BPM grid & phrase extractor (`pip install -r scripts/requirements-audio.txt`).
 - `npm run lint` — Must exit 0 (`eslint src && tsc`) before rendering.
-- `npx remotion still <CompositionId> out/still.png --frame=<N>` — Inspect stills visually before final MP4 export.
-- `npx remotion render <CompositionId> out/<name>.mp4 --codec=h264 --pixel-format=yuv420p` — Final H.264 render (pass props via `--props=./props.json` on Windows).
+- `npx remotion still <CompositionId> outputs/still.png --frame=<N>` — Inspect stills visually before final MP4 export.
+- `npx remotion render <CompositionId> outputs/<name>.mp4 --codec=h264 --pixel-format=yuv420p` — Final H.264 render (pass props via `--props=./props.json` on Windows).
 
 ## Hard Constraints
 
+- Require user-attached source path(s) with zero default source path (halt & ask if missing/unreadable to prevent hallucination); keep `references/` read-only, put generated projects in gitignored `src/projects/<slug>/` + `scripts/local/` (never dirty `src/Root.tsx`), and render stills/MP4s into `outputs/` (auto-created if absent).
 - Deterministic frame-driven animations only (`useCurrentFrame()`, `interpolate()`, `spring()`); no CSS transitions or keyframes.
 - Keep 9:16 (`1080x1920`) focal UI and lyrics inside safe margins (`x: 80..1000`, `y: 240..1560`).
 - Never commit personal `.mp3`/`.wav` assets, copyrighted lyrics, or local absolute paths.

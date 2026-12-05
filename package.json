@@ -42,9 +42,9 @@
     "skills:sync": "node scripts/sync-skills.mjs",
     "skills:sync:goal1": "node scripts/sync-skills.mjs --goal 1",
     "skills:sync:goal2": "node scripts/sync-skills.mjs --goal 2",
-    "render:goal1": "remotion render Goal1AppUiReels out/goal1-app-ui-reels.mp4",
-    "render:goal1:wide": "remotion render Goal1AppUiWide out/goal1-app-ui-wide.mp4",
-    "render:goal2": "remotion render Goal2CodingLyrics out/goal2-coding-lyrics.mp4"
+    "render:goal1": "remotion render Goal1AppUiReels outputs/goal1-app-ui-reels.mp4",
+    "render:goal1:wide": "remotion render Goal1AppUiWide outputs/goal1-app-ui-wide.mp4",
+    "render:goal2": "remotion render Goal2CodingLyrics outputs/goal2-coding-lyrics.mp4"
   },
   "allowScripts": {
     "esbuild": false

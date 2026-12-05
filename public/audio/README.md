@@ -1,16 +1,16 @@
 # `public/audio/`
 
-Place local source tracks or trimmed audio segments here for Goal 2 (`Goal2CodingLyrics`).
+Remotion runtime staging folder for trimmed Goal 2 audio segments (`staticFile("audio/segment.mp3")` in `Goal2CodingLyrics`).
 
 Audio binaries (`*.mp3`, `*.wav`, `*.m4a`, `*.ogg`) are listed in `.gitignore` so copyrighted or personal media files are never accidentally committed.
 
 ## Quick Usage
 
-Trim a source track and generate `src/goal-2-music-video/data/audio-analysis.json`:
+Trim a manually attached source track (for example from `references/<project>/...`) and generate `src/goal-2-music-video/data/audio-analysis.json`:
 
 ```bash
 python scripts/analyze-audio.py \
-  --input public/audio/source.mp3 \
+  --input <ATTACH_SOURCE_AUDIO_PATH> \
   --start 01:15 \
   --end 01:45 \
   --out-audio public/audio/segment.mp3 \

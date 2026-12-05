@@ -24,7 +24,7 @@ node scripts/sync-skills.mjs --check
 
 Slash-command entry bundle: `/app-motion-graph` (`skill/goal-1-app-ui-motion/app-motion-graph/SKILL.md`).
 
-Load these skills before editing `src/goal-1-app-ui/`:
+Load these skills before generating a Goal 1 project under `src/projects/<slug>/` (keep starter `src/goal-1-app-ui/` and `src/Root.tsx` clean unless explicitly updating the starter):
 
 1. `skill/goal-1-app-ui-motion/app-motion-graph/SKILL.md` (slash-command bundle)
 2. `skill/goal-1-app-ui-motion/app-ui-motion-generator/SKILL.md` (+ `references/ui-choreography-checklist.md`)
@@ -38,7 +38,7 @@ Target compositions: `Goal1AppUiReels` (`1080x1920`, `30fps`) and `Goal1AppUiWid
 
 Slash-command entry bundle: `/music-vid-lyrics` (`skill/goal-2-music-beat-video/music-vid-lyrics/SKILL.md`).
 
-Load these skills before editing `src/goal-2-music-video/`:
+Load these skills before generating a Goal 2 project under `src/projects/<slug>/` (keep starter `src/goal-2-music-video/` and `src/Root.tsx` clean unless explicitly updating the starter):
 
 1. `skill/goal-2-music-beat-video/music-vid-lyrics/SKILL.md` (slash-command bundle)
 2. `skill/goal-2-music-beat-video/music-beat-video-generator/SKILL.md` (+ `references/beat-sync-checklist.md`)
@@ -48,20 +48,22 @@ Target composition: `Goal2CodingLyrics` (`1080x1920`, `30fps`, dynamic length fr
 
 ## 3. Mandatory Engineering Rules
 
+- **Manual attached source paths only (no default path):** Inspect **only** the source path(s) explicitly attached by the user (for example under `references/<project>/...`). Never assume a default source path or scan `references/`/`public/` to guess assets (anti-hallucination); if missing or unreadable, halt and ask. Keep attached source paths read-only and stage only Remotion runtime assets (`public/ui/<slug>/` or trimmed `public/audio/<slug>/segment.mp3`).
+- **Git-isolated generated projects:** Generate per-project Remotion compositions under gitignored `src/projects/<slug>/compositions.tsx` (exporting `ProjectCompositions: React.FC`, auto-discovered by `src/Root.tsx`) and helper scripts under gitignored `scripts/local/` so `git status` stays clean.
 - **Deterministic motion only:** Drive every animation from `useCurrentFrame()`, `interpolate()`, and `spring()`. Never use CSS `transition`, CSS `@keyframes`, `Math.random()`, or `Date.now()` inside Remotion components.
-- **No lazy screenshot zoom:** For Goal 1, rebuild simplified animatable React/HTML/CSS/SVG UI components. Raw screenshots from `public/ui/` belong only inside a framed device reveal or muted `<Video>`.
+- **No lazy screenshot zoom:** For Goal 1, rebuild simplified animatable React/HTML/CSS/SVG UI components. Raw screenshots staged in `public/ui/` belong only inside a framed device reveal or muted `<Video>`.
 - **Locked BPM & sub-phrase sync:** For Goal 2, run `scripts/analyze-audio.py` to produce a locked 20–180 Hz bass-attack BPM grid rather than trusting raw rubato beat trackers, and split lyrics with mid-line pauses using `subPhrases`.
 - **Safe areas:** Keep critical text and interactive UI inside `x: 80..1000`, `y: 240..1560` on `1080x1920` vertical canvases.
 - **Windows CLI safety:** Pass Remotion props via `--props=./props.json` (never inline JSON quotes) and export MP4 with `--codec=h264 --pixel-format=yuv420p`.
-- **Repo hygiene:** Never commit personal audio binaries (`public/audio/*.mp3`, `.wav`, `.m4a`, `.ogg`), local machine paths, or copyrighted lyrics into tracked files.
+- **Output location & repo hygiene:** Render all verification stills and final MP4s to `outputs/` (auto-create `outputs/` if missing). Never commit personal audio binaries (`public/audio/*.mp3`, `.wav`, `.m4a`, `.ogg`), `references/`, `outputs/`, `src/projects/*/`, `public/ui/*/`, `public/audio/*/`, `scripts/local/*` (except `README.md`), local machine paths, or copyrighted lyrics into tracked files.
 
 ## 4. Verification Loop (Required Before Finishing)
 
 ```bash
 npm run lint
 npm run compositions
-npx remotion still <CompositionId> out/still-120.png --frame=120
-npx remotion render <CompositionId> out/output.mp4 --codec=h264 --pixel-format=yuv420p
+npx remotion still <CompositionId> outputs/still-120.png --frame=120
+npx remotion render <CompositionId> outputs/output.mp4 --codec=h264 --pixel-format=yuv420p
 ```
 
 1. Inspect rendered verification stills visually before running a full MP4 render.

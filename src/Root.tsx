@@ -6,6 +6,38 @@ import { CodingLyricsReels } from "./goal-2-music-video/CodingLyricsReels";
 import { CodingLyricsSchema } from "./goal-2-music-video/types/coding-lyrics";
 import { audioAnalysis } from "./goal-2-music-video/utils/audio-math";
 
+type LocalCompositionsModule = {
+  readonly ProjectCompositions?: React.FC;
+  readonly default?: React.FC;
+};
+
+type LocalProjectEntry = {
+  readonly id: string;
+  readonly Component: React.FC;
+};
+
+const loadLocalProjectCompositions = (): readonly LocalProjectEntry[] => {
+  if (typeof import.meta.webpackContext !== "function") {
+    return [];
+  }
+  const context = import.meta.webpackContext("./projects", {
+    recursive: true,
+    regExp: /^\.\/[^/]+\/compositions\.tsx$/,
+  });
+  return context
+    .keys()
+    .sort()
+    .flatMap((moduleKey) => {
+      const loaded = context<LocalCompositionsModule>(moduleKey);
+      const Component = loaded.ProjectCompositions ?? loaded.default;
+      return typeof Component === "function"
+        ? [{ id: moduleKey, Component }]
+        : [];
+    });
+};
+
+const LOCAL_PROJECT_COMPOSITIONS = loadLocalProjectCompositions();
+
 export const RemotionRoot: React.FC = () => {
   return (
     <>
@@ -76,6 +108,10 @@ export const RemotionRoot: React.FC = () => {
           audioFile: "",
         }}
       />
+
+      {LOCAL_PROJECT_COMPOSITIONS.map(({ id, Component }) => (
+        <Component key={id} />
+      ))}
     </>
   );
 };

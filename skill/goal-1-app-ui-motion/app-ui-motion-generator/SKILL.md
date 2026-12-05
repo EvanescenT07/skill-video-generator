@@ -17,31 +17,32 @@ Ensure repository skills are synced first (`npm run skills:sync` or `npm run ski
 
 ## Target Repository Layout
 
-- `public/ui/` — User-supplied screenshots, brand logos, icons, or reference clips.
-- `src/goal-1-app-ui/schema.ts` — Zod input schema (`AppUiShowcaseSchema`) driving composition props.
-- `src/goal-1-app-ui/AppUiShowcase.tsx` — Deterministic, responsive (`1080x1920` and `1920x1080`) React UI showcase composition and sub-components.
-- `src/Root.tsx` — Registers `Goal1AppUiReels` (`1080x1920`, `30fps`) and `Goal1AppUiWide` (`1920x1080`, `30fps`), or any new feature-specific composition ID.
-- `out/` — Final rendered MP4s and verification stills (gitignored).
+- `references/` — Optional gitignored local root for user-managed source materials (organized per project/detail). Never assumed as a default path; inspect only path(s) explicitly attached by the user in the prompt.
+- `public/ui/` — Remotion runtime static asset folder (`staticFile("ui/...")`); per-project subfolders `public/ui/<slug>/` are gitignored for selectively staged logos, framed device captures, or muted screen recordings.
+- `src/projects/<slug>/` — Gitignored per-project generated components, schema, and `compositions.tsx` (auto-discovered by `src/Root.tsx` via `import.meta.webpackContext`).
+- `scripts/local/` — Gitignored folder for per-project helper scripts (e.g., VO/TTS/SFX generators).
+- `src/goal-1-app-ui/` & `src/Root.tsx` — Tracked starter template (`Goal1AppUiReels` `1080x1920`, `Goal1AppUiWide` `1920x1080`, `30fps`); keep clean unless explicitly updating the starter.
+- `outputs/` — Final rendered MP4s and verification stills (gitignored; users can create manually or let the skill/Remotion CLI create it automatically).
 
 ---
 
 ## End-to-End Pipeline
 
-### Step 1: Inspect UI Reference & Lock Design Contract
+### Step 1: Inspect Attached Source Path(s) & Lock Design Contract
 
-1. Place user-supplied UI screenshots, logos, or screen recordings in `public/ui/`.
-2. Visually inspect every reference asset before writing code.
+1. Require user-attached source path(s) with no default path; if no source path is attached (unless explicitly requesting prompt-only generation) or an attached path is missing/unreadable, **halt and ask the user to attach the exact path(s)** (anti-hallucination guard).
+2. Inspect the attached file(s) or folder(s) read-only (recursively for directories: screenshots, logos, screen recordings, `.md`/`.txt` briefs, `.json` specs/tokens). Selectively copy **only** visual media needed by Remotion at runtime into `public/ui/<slug>/` (`staticFile("ui/<slug>/<file>")`).
 3. Lock a compact production brief covering:
    - **Palette derived from the app:** background canvas, surface card, primary accent, secondary accent, and high-contrast ink tokens directly sampled from the user's UI. Avoid generic dark-neon defaults unless the app itself uses them.
    - **Typography:** load explicit families via `@remotion/google-fonts/*` matching the product's voice; apply `fontVariantNumeric: "tabular-nums"` on animated counters and KPIs.
    - **Format & target composition:** `Goal1AppUiReels` (`1080x1920`, 9:16 vertical) or `Goal1AppUiWide` (`1920x1080`, 16:9 widescreen) at `30fps`.
    - **Beat sheet (3–5 beats):** hook/establish -> cursor arrival & click -> zoomed UI state change -> outcome metric payoff -> closing CTA or device frame.
 
-### Step 2: Rebuild Animatable UI Components in `src/goal-1-app-ui/`
+### Step 2: Rebuild Animatable UI Components in `src/projects/<slug>/`
 
 Follow `bang-motion` anti-PPT rules alongside `remotion-create` and `remotion-markup`:
 
-- **Rebuild, do not lazy-zoom:** Never animate a full-bleed static screenshot with Ken Burns pan/zoom as the core video. Reconstruct simplified, high-contrast, independently animatable React/HTML/CSS/SVG UI surfaces inside `src/goal-1-app-ui/` (navigation header, interactive card, toggle, chart bars, CTA button, toast/modal).
+- **Rebuild, do not lazy-zoom:** Never animate a full-bleed static screenshot with Ken Burns pan/zoom as the core video. Reconstruct simplified, high-contrast, independently animatable React/HTML/CSS/SVG UI surfaces inside gitignored `src/projects/<slug>/` (navigation header, interactive card, toggle, chart bars, CTA button, toast/modal) and keep any helper scripts in `scripts/local/`. Keep tracked `src/goal-1-app-ui/` and `src/Root.tsx` unmodified unless explicitly asked to change the starter template.
 - **Strict allowance for raw captures:** Raw user screenshots (`<CanvasImage src={staticFile("ui/<file>")} />` or `referenceImageFile`) are allowed **only** inside a closing device frame/mockup or as a muted `<Video>` (`@remotion/media`) screen recording framed inside an animated stage.
 - **Anti-PPT structural discipline:**
   - Keep one continuous visual world driven by motivated camera movement rather than fading disconnected `<section>` slides in and out.
@@ -65,9 +66,9 @@ See [references/ui-choreography-checklist.md](references/ui-choreography-checkli
 
 ### Step 4: Register Schema, Preview, Inspect Stills & Render MP4
 
-1. **Schema & Root registration:**
-   - Update `src/goal-1-app-ui/schema.ts` with `zod` props matching the video's configurable copy, colors, metrics, and optional `referenceImageFile` (default `""` and conditionally rendered only when non-empty so default previews never 404).
-   - Register `<Composition>` with `schema` and `defaultProps` in `src/Root.tsx`.
+1. **Local schema & auto-discovered registration (`src/projects/<slug>/compositions.tsx`):**
+   - Define `zod` props in `src/projects/<slug>/schema.ts` matching configurable copy, colors, metrics, and optional `referenceImageFile` (default `""` and conditionally rendered only when non-empty so default previews never 404).
+   - Export `ProjectCompositions: React.FC` from `src/projects/<slug>/compositions.tsx` with `<Composition>` entries (`schema` + `defaultProps`). `src/Root.tsx` auto-discovers it without dirtying Git. (If running prop-only overrides on `Goal1AppUiReels` / `Goal1AppUiWide`, pass `--props=./props.json`.)
 2. **Static validation:**
    ```bash
    npm run lint
@@ -77,23 +78,23 @@ See [references/ui-choreography-checklist.md](references/ui-choreography-checkli
    ```bash
    npm run dev
    ```
-4. **Visual still verification (mandatory before full render):** Render and inspect at least 3–4 beat frames (hook, pointer click/zoom, payoff state, closing frame):
+4. **Visual still verification (mandatory before full render):** Ensure `outputs/` exists (created automatically by Remotion/the skill if missing, or created manually by the user beforehand), then render and inspect at least 3–4 beat frames (hook, pointer click/zoom, payoff state, closing frame):
    ```bash
-   npx remotion still Goal1AppUiReels out/still-hook.png --frame=30
-   npx remotion still Goal1AppUiReels out/still-click.png --frame=120
-   npx remotion still Goal1AppUiReels out/still-end.png --frame=210
+   npx remotion still Goal1AppUiReels outputs/still-hook.png --frame=30
+   npx remotion still Goal1AppUiReels outputs/still-click.png --frame=120
+   npx remotion still Goal1AppUiReels outputs/still-end.png --frame=210
    ```
    Confirm safe-area clearance, crisp font loading, contrast, and clean alignment on every still before exporting video.
 5. **Render final H.264 MP4:**
    ```bash
-   npx remotion render Goal1AppUiReels out/app-ui-reels.mp4 --pixel-format=yuv420p
+   npx remotion render Goal1AppUiReels outputs/app-ui-reels.mp4 --pixel-format=yuv420p
    ```
    Or use repository shortcuts:
-   - `npm run render:goal1` (`Goal1AppUiReels` -> `out/goal1-app-ui-reels.mp4`)
-   - `npm run render:goal1:wide` (`Goal1AppUiWide` -> `out/goal1-app-ui-wide.mp4`)
+   - `npm run render:goal1` (`Goal1AppUiReels` -> `outputs/goal1-app-ui-reels.mp4`)
+   - `npm run render:goal1:wide` (`Goal1AppUiWide` -> `outputs/goal1-app-ui-wide.mp4`)
    - When passing custom props on Windows CMD, use a file (`--props=./props.json`) instead of single-quoted inline JSON.
 6. **Verify output container:**
    ```bash
-   ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,pix_fmt,duration -of default=noprint_wrappers=1 out/app-ui-reels.mp4
+   ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,pix_fmt,duration -of default=noprint_wrappers=1 outputs/app-ui-reels.mp4
    ```
    Confirm `codec_name=h264`, `pix_fmt=yuv420p`, exact dimensions (`1080x1920` or `1920x1080`), and `30/1` frame rate.

@@ -7,7 +7,7 @@ Run every check below before declaring a Goal 1 App UI motion graphic ready for 
 ## 1. Anti-PPT Structural Gate (`bang-motion` + `remotion-create`)
 
 - [ ] **Rebuilt interactive UI, not screenshot slideshow:** Core product screens are reconstructed as crisp React/HTML/CSS/SVG components in `src/goal-1-app-ui/`. No full-bleed static screenshot is simply panned/zoomed (Ken Burns) across beats.
-- [ ] **Raw capture constraint respected:** Any raw screenshot (`public/ui/*`) appears strictly inside a framed device bezel/closing card, or raw footage plays via muted `<Video>` (`@remotion/media`) integrated into the stage.
+- [ ] **Raw capture constraint respected:** Any raw screenshot staged into `public/ui/*` from user-attached source paths appears strictly inside a framed device bezel/closing card, or raw footage plays via muted `<Video>` (`@remotion/media`) integrated into the stage.
 - [ ] **Continuous world over fade deck:** Fewer than 3 hard fade-to-blank `<section>` switches; scene transitions happen through camera push/pull, spatial staging, or UI state morphing.
 - [ ] **Two-tier copy cap:** Each beat displays at most one focal headline/metric and one concise label—never eyebrow + headline + body paragraph + feature badge stack.
 - [ ] **Video-scale legibility:** At `1080px` composition width, primary headlines are `>= 72–84px` and key supporting text/UI labels are `>= 36–44px` (scaled proportionally for `1920x1080`). No microscopic 12px desktop UI chrome copied verbatim.
@@ -51,6 +51,6 @@ Run every check below before declaring a Goal 1 App UI motion graphic ready for 
 
 ## 5. Still Inspection & Final Export Verification
 
-- [ ] **Still audit completed:** Inspected rendered PNGs at hook, click/zoom peak, state payoff, and closing frame (`npx remotion still <CompId> out/still-<beat>.png --frame=<N>`).
+- [ ] **Still audit completed:** Inspected rendered PNGs at hook, click/zoom peak, state payoff, and closing frame (`npx remotion still <CompId> outputs/still-<beat>.png --frame=<N>`).
 - [ ] **No visual artifacts:** Zero clipped typography, zero overlapping cards, zero missing font flashes, zero broken images.
 - [ ] **H.264 compatibility:** Exported with `--pixel-format=yuv420p` and verified via `ffprobe` (`h264`, `yuv420p`, exact target resolution and `30fps`).

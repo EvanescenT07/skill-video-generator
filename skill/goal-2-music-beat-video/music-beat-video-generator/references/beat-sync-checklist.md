@@ -63,11 +63,11 @@ Every visible UI element—top HUD bar, 3D tilted editor card (`EditorStage3D`),
 
 ## 5. Pre-Delivery Audio & Stream Verification Gate
 
-- [ ] `src/Root.tsx` sets `audioFile: "audio/segment.mp3"` (matching `public/audio/segment.mp3`) and `bpm` matching `src/goal-2-music-video/data/audio-analysis.json`.
+- [ ] Project `compositions.tsx` (or `src/Root.tsx` for the built-in starter) sets `audioFile` (matching `public/audio/<slug>/segment.mp3` or `public/audio/segment.mp3`) and `bpm` matching `audio-analysis.json`.
 - [ ] `durationInFrames` matches `audioAnalysis.totalFrames30` so the final frame does not cut audio abruptly or trail silence.
 - [ ] `npm run lint` (`eslint src && tsc`) passes with exit code `0`.
-- [ ] Key stills inspected (`npx remotion still Goal2CodingLyrics ...`) at intro, active lyric mid-reveal, and emotional peak.
+- [ ] Key stills inspected (`npx remotion still <CompositionId> outputs/...`) at intro, active lyric mid-reveal, and emotional peak.
 - [ ] `ffprobe` confirms two streams:
   - Video: `h264`, `yuv420p`, `1080x1920`, `30/1` fps.
   - Audio: `aac`, `48000` Hz, `2` channels, duration aligned within `<= 0.1s` of video stream.
-- [ ] `ffmpeg -i out/music-video.mp4 -af volumedetect -f null -` (or `NUL` on Windows CMD) confirms non-silent audio (`max_volume > -12 dB`, `mean_volume` audible).
+- [ ] `ffmpeg -i outputs/music-video.mp4 -af volumedetect -f null -` (or `NUL` on Windows CMD) confirms non-silent audio (`max_volume > -12 dB`, `mean_volume` audible).

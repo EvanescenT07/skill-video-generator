@@ -1,5 +1,5 @@
 import { audioAnalysis } from "../utils/audio-math";
-import type { PhraseEntry } from "../types/coding-lyrics";
+import type { AudioAnalysisData, PhraseEntry } from "../types/coding-lyrics";
 
 export type TokenRole = "keyword" | "fn" | "ident" | "punct" | "comment";
 
@@ -99,8 +99,11 @@ const PEAK_TEMPLATE = {
   suffixText: ");",
 };
 
-const isPhrasePeak = (phrase: PhraseEntry): boolean => {
-  const entries = audioAnalysis.frameEnergy30fps;
+const isPhrasePeak = (
+  phrase: PhraseEntry,
+  analysis: AudioAnalysisData = audioAnalysis,
+): boolean => {
+  const entries = analysis.frameEnergy30fps;
   if (entries.length === 0) {
     return false;
   }
@@ -169,9 +172,11 @@ const buildPhraseSegments = (phrase: PhraseEntry): readonly PhraseSegment[] => {
   return segments;
 };
 
-const buildCodeLines = (): readonly CodeLineSpec[] => {
-  const phrases = audioAnalysis.phrases;
-  const totalFrames = Math.max(30, audioAnalysis.totalFrames30);
+export const buildCodeLines = (
+  analysis: AudioAnalysisData = audioAnalysis,
+): readonly CodeLineSpec[] => {
+  const phrases = analysis.phrases;
+  const totalFrames = Math.max(30, analysis.totalFrames30);
   const firstStart =
     phrases.length > 0 ? Math.max(8, phrases[0].startFrame30) : 16;
 
@@ -202,7 +207,7 @@ const buildCodeLines = (): readonly CodeLineSpec[] => {
 
   for (let idx = 0; idx < phrases.length; idx += 1) {
     const phrase = phrases[idx];
-    const isPeak = isPhrasePeak(phrase);
+    const isPeak = isPhrasePeak(phrase, analysis);
     const template = isPeak
       ? PEAK_TEMPLATE
       : STATEMENT_TEMPLATES[idx % STATEMENT_TEMPLATES.length];
@@ -259,15 +264,18 @@ const buildCodeLines = (): readonly CodeLineSpec[] => {
 
 export const CODE_LINES: readonly CodeLineSpec[] = buildCodeLines();
 
-export const getActiveLineIndex = (frame: number): number => {
-  for (let i = 0; i < CODE_LINES.length; i += 1) {
-    const line = CODE_LINES[i];
+export const getActiveLineIndex = (
+  frame: number,
+  lines: readonly CodeLineSpec[] = CODE_LINES,
+): number => {
+  for (let i = 0; i < lines.length; i += 1) {
+    const line = lines[i];
     if (frame >= line.startFrame && frame <= line.holdEndFrame) {
       return i;
     }
   }
-  for (let i = CODE_LINES.length - 1; i >= 0; i -= 1) {
-    if (frame >= CODE_LINES[i].startFrame) {
+  for (let i = lines.length - 1; i >= 0; i -= 1) {
+    if (frame >= lines[i].startFrame) {
       return i;
     }
   }

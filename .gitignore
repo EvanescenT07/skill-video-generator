@@ -12,3 +12,15 @@ public/audio/*.m4a
 public/audio/*.ogg
 __pycache__/
 .venv/
+
+outputs/
+references/
+src/projects/*/
+src/goal-1-app-ui/*/
+public/ui/*/
+public/audio/*/
+scripts/local/*
+!scripts/local/README.md
+props.json
+*.props.json
+lyrics.json

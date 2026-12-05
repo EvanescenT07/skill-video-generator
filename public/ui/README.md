@@ -1,11 +1,13 @@
 # `public/ui/`
 
-Place App UI reference screenshots, brand marks, or muted screen-recording clips here for Goal 1 (`Goal1AppUiReels` and `Goal1AppUiWide`).
+Remotion runtime staging folder (`staticFile("ui/...")`) for Goal 1 (`Goal1AppUiReels` and `Goal1AppUiWide`).
+
+Keep raw project source materials in your own local source folder (e.g., `references/<project>/...`) and attach that path manually in your prompt; the agent selectively copies only runtime visual media (framed device captures, brand marks, muted screen-recording clips) here.
 
 ## Guidelines
 
 - Prefer crisp PNG assets (`1080x1920` for mobile 9:16 or `1920x1080` for desktop 16:9).
-- Reference files inside composition props relative to `public/`:
+- Reference staged files inside composition props relative to `public/`:
   ```json
   {
     "referenceImageFile": "ui/app-home.png"

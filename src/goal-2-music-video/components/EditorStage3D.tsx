@@ -23,6 +23,7 @@ type EditorStage3DProps = {
   readonly glowIntensity: number;
   readonly monoFont: string;
   readonly sansFont: string;
+  readonly codeLines?: readonly CodeLineSpec[];
 };
 
 const ROLE_COLORS: Record<
@@ -50,12 +51,13 @@ const estimateLineHeightPx = (line: CodeLineSpec): number => {
   return 20 + wrappedRows * 32 + 14;
 };
 
-const LINE_HEIGHTS: readonly number[] = CODE_LINES.map(estimateLineHeightPx);
-
-const cumulativeY = (idx: number): number => {
+const cumulativeY = (
+  idx: number,
+  lineHeights: readonly number[],
+): number => {
   let total = 0;
   for (let i = 0; i < idx; i += 1) {
-    total += LINE_HEIGHTS[i] ?? 76;
+    total += lineHeights[i] ?? 76;
   }
   return Math.max(0, total - 210);
 };
@@ -97,9 +99,14 @@ export const EditorStage3D: React.FC<EditorStage3DProps> = ({
   glowIntensity,
   monoFont,
   sansFont,
+  codeLines = CODE_LINES,
 }) => {
-  const activeIndex = getActiveLineIndex(frame);
-  const activeLine = CODE_LINES[activeIndex];
+  const lineHeights = React.useMemo(
+    () => codeLines.map(estimateLineHeightPx),
+    [codeLines],
+  );
+  const activeIndex = getActiveLineIndex(frame, codeLines);
+  const activeLine = codeLines[activeIndex] ?? codeLines[0];
   const isPeak = activeLine.isEmotionalPeak;
   const activeAccent = isPeak ? peakCrimson : accentPrimary;
 
@@ -122,9 +129,9 @@ export const EditorStage3D: React.FC<EditorStage3DProps> = ({
       cameraIntensity;
   const cardScale = interpolate(introScale, [0, 1], [0.92, 1]) * beatScale;
 
-  const scrollTargetPx = cumulativeY(activeIndex);
+  const scrollTargetPx = cumulativeY(activeIndex, lineHeights);
   const prevIndex = Math.max(0, activeIndex - 1);
-  const prevScrollPx = cumulativeY(prevIndex);
+  const prevScrollPx = cumulativeY(prevIndex, lineHeights);
   const lineElapsed = Math.max(0, frame - activeLine.startFrame);
   const scrollTransition = interpolate(lineElapsed, [0, 14], [0, 1], {
     extrapolateLeft: "clamp",
@@ -264,7 +271,7 @@ export const EditorStage3D: React.FC<EditorStage3DProps> = ({
                   borderRadius: 8,
                   fontSize: 15,
                   color:
-                    activeIndex === CODE_LINES.length - 1
+                    activeIndex === codeLines.length - 1
                       ? accentCyan
                       : "#475569",
                   fontFamily: monoFont,
@@ -322,7 +329,7 @@ export const EditorStage3D: React.FC<EditorStage3DProps> = ({
               gap: 14,
             }}
           >
-            {CODE_LINES.map((line, index) => {
+            {codeLines.map((line, index) => {
               const isFuture = frame < line.startFrame;
               const isActive = index === activeIndex;
               const isPast = index < activeIndex;
