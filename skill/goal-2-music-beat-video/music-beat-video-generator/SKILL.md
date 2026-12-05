@@ -1,12 +1,12 @@
 ---
 name: music-beat-video-generator
-description: End-to-end Remotion workflow to turn a user-supplied MP3 track, start/end timestamps, and lyrics/style direction into a beat-synced, audio-muxed 9:16 H.264 MP4.
+description: End-to-end Remotion workflow to turn a user-supplied audio track, start/end timestamps, and lyrics/custom visual theme direction into a beat-synced, audio-muxed H.264 MP4 (9:16 default, or 16:9 / 1:1).
 version: 1.0.0
 ---
 
 # Music Beat Video Generator (Goal 2 Orchestrator)
 
-Use this skill whenever a user supplies an audio track (`.mp3`, `.wav`, `.m4a`, or `.ogg`), a timestamp range (`start` to `end`), and optional lyrics or visual styling instructions to produce a beat-reactive 9:16 vertical video (`1080x1920`, `30fps`) in Remotion.
+Use this skill whenever a user supplies an audio track (`.mp3`, `.wav`, `.m4a`, or `.ogg`), a timestamp range (`start` to `end`), and optional lyrics or custom visual theme instructions to produce a beat-reactive video (`1080x1920` 9:16 default, or `16:9` / `1:1` when requested) at `30fps` in Remotion. The beat-sync engine (`scripts/analyze-audio.py` + `audio-math.ts`) is **theme-agnostic** and supports any custom visual aesthetic (kinetic typography, editorial, cinematic ballad, vinyl/cover-art, retro VHS, 3D visualizer, collage, or the optional `CodingLyricsReels` starter preset).
 
 ## Companion Skills & Runtime Prerequisites
 
@@ -17,12 +17,13 @@ Ensure repository skills are synced first (`npm run skills:sync` or `npm run ski
 
 ## Target Repository Layout
 
-- `references/` — Optional gitignored local root for user-managed source materials (audio tracks, lyrics files, visual mood notes). Never assumed as a default path; inspect only path(s) explicitly attached in the user's prompt.
+- `references/` — Optional gitignored local root for user-managed source materials (audio tracks, lyrics files, artwork, mood notes). Never assumed as a default path; inspect only path(s) explicitly attached in the user's prompt.
 - `public/audio/` — Remotion runtime staging folder for trimmed audio (`public/audio/<slug>/segment.mp3`, gitignored via `public/audio/*/` and `public/audio/*.mp3` so personal/copyrighted audio is never committed).
+- `public/ui/<slug>/` — Optional gitignored staging folder for attached cover art, textures, or background clips used by custom themes (`staticFile("ui/<slug>/...")`).
 - `scripts/analyze-audio.py` — Trims audio cleanly via `ffmpeg` and extracts locked BPM beats, onsets, 30fps energy bands, and phrase timings.
 - `scripts/local/` — Gitignored folder for per-project helper scripts.
-- `src/projects/<slug>/` — Gitignored per-project folder holding generated `audio-analysis.json`, custom lyric wrappers, and `compositions.tsx` (auto-discovered by `src/Root.tsx`).
-- `src/goal-2-music-video/` & `src/Root.tsx` — Tracked starter template (`Goal2CodingLyrics`, `1080x1920`, `30fps`); keep clean unless explicitly updating the starter.
+- `src/projects/<slug>/` — Gitignored per-project folder holding generated `audio-analysis.json`, custom theme components/schema, and `compositions.tsx` (auto-discovered by `src/Root.tsx`).
+- `src/goal-2-music-video/` & `src/Root.tsx` — Reusable beat-sync helpers (`utils/audio-math.ts`, `types/coding-lyrics.ts`) + optional `Goal2CodingLyrics` (`CodingLyricsReels`) starter preset; keep clean unless explicitly updating the starter.
 - `outputs/` — Final rendered MP4s and verification stills (gitignored; users can create manually or let the skill/Remotion CLI create it automatically).
 
 ---
@@ -71,14 +72,14 @@ Before editing UI code, run every beat-sync check in [references/beat-sync-check
 - **Lock tempo to bass attacks (`20-180Hz`):** Verify `bpm` and `beats[]` lock consistently against bass-band attacks instead of drifting on rubato or acoustic sections (never blindly trust raw `librosa.beat_track` intervals).
 - **Split multi-clause lines into `subPhrases`:** Whenever a vocal line pauses for an instrumental breath (`>= 0.35s`), split it into `subPhrases` so the typing cursor holds during silence and resumes on the next vocal onset.
 - **Guard against the `-28 dB` silence-threshold trap:** Check soft or breathy phrase endings so trailing words are not truncated early by high silence cutoffs; extend `endSec` to the actual vocal tail.
-- **Verify 9:16 safe area:** Keep all editor text, HUD metadata, and spectrum bars inside `[80..1000, 240..1560]` (`80px` side padding, `240px` top clearance, `360px` bottom clearance) even at peak downbeat zoom.
+- **Verify safe area:** Keep all focal lyrics, typography, HUD/overlays, artwork, and visualizers inside `[80..1000, 240..1560]` on `1080x1920` 9:16 (`[120..1800, 100..980]` on 16:9), even at peak downbeat zoom.
 
-### Step 3: Wire Lyrics, Styling & Audio in `src/projects/<slug>/compositions.tsx`
+### Step 3: Build Custom Visual Theme (or Optional Starter Preset) in `src/projects/<slug>/`
 
 1. **Keep tracked starter files clean:** Never overwrite `src/Root.tsx` or `src/goal-2-music-video/data/*` unless explicitly modifying the starter template. Put generated project files in gitignored `src/projects/<slug>/` and helper scripts in `scripts/local/`.
-2. **Customize `codeLines` and register `<Composition>` in `src/projects/<slug>/compositions.tsx`:**
-   - Import `analysisData` (`as AudioAnalysisData`) from `./audio-analysis.json` and call `buildCodeLines(analysisData)` from `../../goal-2-music-video/data/lyric-code-script` (customizing `prefixTokens`, `suffixText`, `hudTag`, `isEmotionalPeak` as needed).
-   - Wrap `<CodingLyricsReels {...props} analysisData={analysisData} codeLines={codeLines} />` and export `ProjectCompositions: React.FC` with `audioFile: "audio/<slug>/segment.mp3"`, `bpm: analysisData.bpm`, `durationInFrames={analysisData.totalFrames30}`, plus matching `trackTitle`, `fileName`, colors, `cameraIntensity`, and `glowIntensity`. `src/Root.tsx` auto-discovers it cleanly.
+2. **Choose visual stage matching the user's prompt & attached mood assets:**
+   - **Path A — Custom Theme (Default):** Build bespoke deterministic Remotion components + Zod schema + `compositions.tsx` (`export const ProjectCompositions: React.FC`) in `src/projects/<slug>/` implementing the exact aesthetic requested (kinetic typography, minimalist editorial, cinematic ballad, vinyl/cover-art, retro VHS, synthwave, 3D visualizer, collage, etc.). Stage any attached cover art/clips selectively into `public/ui/<slug>/`. Consume `audio-analysis.json` (`as AudioAnalysisData`) via `getFrameAudioState(frame, analysisData)` and `getSpectrumBars(...)` from `../../goal-2-music-video/utils/audio-math`, synchronize lyrics from `phrases[]`/`subPhrases[]`, load theme fonts via `@remotion/google-fonts/*`, and play `<Audio src={staticFile("audio/<slug>/segment.mp3")} />`. **Do NOT force the code-editor aesthetic.**
+   - **Path B — Coding-Lyrics Starter Preset (Optional):** Only wrap `<CodingLyricsReels {...props} analysisData={analysisData} codeLines={codeLines} />` (with `buildCodeLines(analysisData)` from `../../goal-2-music-video/data/lyric-code-script`) when the user specifically requests the coding/IDE aesthetic or asks for the starter preset. `src/Root.tsx` auto-discovers `ProjectCompositions` cleanly.
 
 ### Step 4: Lint, Preview, Inspect Stills, Render & Verify Audio Streams
 
@@ -94,7 +95,7 @@ Before editing UI code, run every beat-sync check in [references/beat-sync-check
    npx remotion still <ProjectCompositionId> outputs/still-lyric.png --frame=120
    npx remotion still <ProjectCompositionId> outputs/still-peak.png --frame=210
    ```
-   Visually verify zero overflow outside `[80..1000, 240..1560]`, sharp syntax legibility, and balanced glow contrast.
+   Visually verify zero overflow outside the safe area (`[80..1000, 240..1560]` for 9:16), crisp typography, and balanced contrast matching the requested theme.
 4. **Render audio-muxed 9:16 H.264 MP4:**
    ```bash
    npx remotion render <ProjectCompositionId> outputs/music-video.mp4 --pixel-format=yuv420p

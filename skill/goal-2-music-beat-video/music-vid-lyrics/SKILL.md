@@ -1,13 +1,13 @@
 ---
 name: music-vid-lyrics
-description: Slash-command workflow bundle for Goal 2 Beat-Synced Music Videos (9:16 1080x1920) in Remotion. Use when invoking /music-vid-lyrics or turning an audio track, MM:SS-MM:SS range, and lyrics or visual direction into a beat-locked H.264 MP4.
-argument-hint: "<source-path...> [MM:SS-MM:SS] [lyrics or visual notes]"
+description: Slash-command workflow bundle for Goal 2 Beat-Synced Music Videos (9:16 1080x1920 default, or 16:9 / 1:1) in Remotion with any custom visual theme or optional coding-lyrics preset. Use when invoking /music-vid-lyrics or turning an audio track, MM:SS-MM:SS range, and lyrics or visual direction into a beat-locked H.264 MP4.
+argument-hint: "<source-path...> [MM:SS-MM:SS] [theme, lyrics, or visual notes]"
 version: 1.0.0
 ---
 
 # /music-vid-lyrics — Beat-Synced Music Video (Goal 2)
 
-Interpret `$ARGUMENTS` as **explicitly attached source path(s)** provided manually by the user (an audio track file or a detailed folder such as `references/<project>/<detail>` containing audio + optional lyrics/visual references), the clip time range (`MM:SS-MM:SS` or `--start`/`--end`), and optional lyrics or visual mood/styling notes.
+Interpret `$ARGUMENTS` as **explicitly attached source path(s)** provided manually by the user (an audio track file or a detailed folder such as `references/<project>/<detail>` containing audio + optional lyrics/visual references), the clip time range (`MM:SS-MM:SS` or `--start`/`--end`), optional aspect ratio (`9:16` `1080x1920` default, or `16:9` / `1:1` when requested), and the user's **custom visual theme / mood / lyrics direction** (e.g., kinetic typography, editorial minimal, cinematic ballad, vinyl/cover-art, retro VHS, synthwave/neon, 3D visualizer, collage, or coding-lyrics).
 
 **Strict No-Default-Path Rule (Anti-Hallucination):** Never assume or set a default audio or lyrics path, and never silently scan `references/` or `public/audio/`. If no source path is attached, if an attached path does not exist or cannot be read, if an attached folder contains `0` or `> 1` audio files without specifying which track to use, or if the clip time range is missing, **halt and ask concise clarifying questions** before running audio analysis. Keep attached source files read-only and keep personal/copyrighted `.mp3`/`.wav`/`.m4a`/`.ogg` binaries and copyrighted lyric text untracked (never commit them into repository files or hardcode local machine paths).
 
@@ -58,14 +58,20 @@ Before creating a Goal 2 project under `src/projects/<slug>/` (or editing starte
    - Confirm the **20–180 Hz bass-attack locked BPM grid** (`bpm`, `beats[]` with `beatInBar` and `isDownbeat`) aligns cleanly without half-time/double-time octave errors (re-run with `--bpm <exact>` if needed).
    - Verify `frameEnergy30fps[]`, `phrases[]`, `subPhrases[]`, and quiet-tail `endSec` coverage.
 
-### Step 3: Wire Isolated Project (`src/projects/<slug>/compositions.tsx`)
+### Step 3: Build Custom Visual Stage (or Optional Starter Preset) in `src/projects/<slug>/`
 
-1. Build `src/projects/<slug>/compositions.tsx` (gitignored, auto-discovered by `src/Root.tsx` via `import.meta.webpackContext` — **never overwrite tracked `src/Root.tsx` or `src/goal-2-music-video/data/*`** unless explicitly asked to update the starter template). Place any helper scripts in gitignored `scripts/local/`.
-2. Import `analysisData` (`as AudioAnalysisData`) from `./audio-analysis.json`, derive or customize `codeLines` with `buildCodeLines(analysisData)` from `../../goal-2-music-video/data/lyric-code-script`, and wrap `<CodingLyricsReels {...props} analysisData={analysisData} codeLines={codeLines} />` inside `ProjectCompositions: React.FC`:
-   - Set `audioFile: "audio/<slug>/segment.mp3"`.
-   - Match `bpm` to `analysisData.bpm` and keep `durationInFrames={analysisData.totalFrames30}`.
-   - Tune `trackTitle`, `fileName`, `accentPrimary`, `accentSecondary`, `accentCyan`, `peakCrimson`, `cameraIntensity`, and `glowIntensity` to match visual direction.
-3. Enforce the **`1080x1920` 9:16 safe area `[80..1000, 240..1560]`** (`80px` side padding, `240px` top clearance, `360px` bottom clearance) across the HUD, `EditorStage3D`, lyric display, and `HudAndSpectrum` even on peak downbeat recoil (`isPeak: true`).
+Keep the **beat-sync engine** (`audio-analysis.json`, `getFrameAudioState(frame, analysisData)`, `getSpectrumBars(...)`, `phrases`/`subPhrases`, quiet-tail timings, and safe areas) strictly separate from the **visual theme**:
+
+1. **Git-isolated workspace:** Build all project files in gitignored `src/projects/<slug>/` (with `compositions.tsx` exporting `ProjectCompositions: React.FC`, auto-discovered by `src/Root.tsx` via `import.meta.webpackContext`) and put any helper scripts in `scripts/local/`. **Never overwrite tracked `src/Root.tsx` or `src/goal-2-music-video/data/*`** unless explicitly asked to update the starter template.
+2. **Choose visual architecture based on user's prompt & attached mood references:**
+   - **Path A — Custom Visual Theme (Default whenever user specifies any theme, mood, or visual reference):**
+     - Build bespoke deterministic Remotion components + Zod schema + `compositions.tsx` inside `src/projects/<slug>/` matching the requested aesthetic (kinetic typography, minimalist editorial, cinematic ballad, vinyl/cover-art, retro VHS/film, synthwave/neon, collage, 3D WebGL visualizer, etc.). **Do NOT force the code-editor UI.**
+     - If the attached source path includes artwork, cover images, textures, or background clips, selectively copy only runtime media into `public/ui/<slug>/` (`staticFile("ui/<slug>/...")`).
+     - Drive lyric reveals (`phrases`/`subPhrases`), camera recoil, lighting/glow, particles, and beat-reactive motion purely from `useCurrentFrame()`, `getFrameAudioState(frame, analysisData)`, and `getSpectrumBars(...)` (zero CSS transitions or `@keyframes`).
+     - Load matching fonts via `@remotion/google-fonts/*` and include `<Audio src={staticFile("audio/<slug>/segment.mp3")} />` (from `@remotion/media` or `remotion`).
+   - **Path B — Coding-Lyrics Starter Preset (Optional):**
+     - Only wrap `<CodingLyricsReels {...props} analysisData={analysisData} codeLines={codeLines} />` (deriving `codeLines` via `buildCodeLines(analysisData)` from `../../goal-2-music-video/data/lyric-code-script`) when the user explicitly requests the coding/IDE aesthetic or asks for the starter preset.
+3. **Enforce platform safe areas:** Keep all focal lyrics, typography, HUD/overlays, artwork, and visualizers inside `[80..1000, 240..1560]` on 9:16 `1080x1920` (or `[120..1800, 100..980]` on 16:9 `1920x1080`), even on peak downbeat recoil (`isPeak: true`).
 
 ### Step 4: Lint, Preview, Inspect Stills & Render Audio-Muxed MP4
 
@@ -82,7 +88,7 @@ Before creating a Goal 2 project under `src/projects/<slug>/` (or editing starte
    npx remotion still <ProjectCompositionId> outputs/still-lyric.png --frame=120
    npx remotion still <ProjectCompositionId> outputs/still-peak.png --frame=210
    ```
-   Confirm all UI and lyrics stay inside `[80..1000, 240..1560]`, typography is crisp, and glow contrast is balanced.
+   Confirm all focal visual layers and lyrics stay inside the target safe area (`[80..1000, 240..1560]` for 9:16), typography is crisp, and visual contrast matches the requested theme.
 4. **Render audio-muxed MP4:**
    On Windows CMD, pass custom props via `--props=./props.json`, never single-quoted inline JSON.
    ```bash

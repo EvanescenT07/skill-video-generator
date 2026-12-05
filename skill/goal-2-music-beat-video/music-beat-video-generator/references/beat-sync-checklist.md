@@ -47,7 +47,7 @@ Production lessons learned from real music-video renders. Verify every item belo
 
 ## 4. 9:16 TikTok / Instagram Reels Safe Area Enforcement
 
-Every visible UI element—top HUD bar, 3D tilted editor card (`EditorStage3D`), syntax-highlighted lyrics, beat indicator, and bottom audio spectrum (`HudAndSpectrum`)—must remain strictly inside the `1080x1920` platform safe box:
+Every visible UI element—active lyrics, kinetic typography, artwork/visualizers, HUD metadata, and audio spectrum bars—must remain strictly inside the `1080x1920` platform safe box (or `x: 120..1800, y: 100..980` when targeting `16:9` widescreen):
 
 | Boundary | Safe Pixel Coordinate | Reserved Platform Area |
 | :--- | :--- | :--- |
@@ -57,17 +57,17 @@ Every visible UI element—top HUD bar, 3D tilted editor card (`EditorStage3D`),
 | **Bottom margin** | `y <= 1560` | `360px` clearance for username, caption block, and audio marquee |
 | **Usable stage** | **`[80..1000, 240..1560]`** | **`920 x 1320` safe viewport** |
 
-- **Peak-frame audit:** Downbeat camera recoil and `isEmotionalPeak` scale boosts widen projected 3D card corners. Always inspect a still at the highest-energy peak frame (`isPeak: true`) to confirm nothing crosses `x < 80`, `x > 1000`, `y < 240`, or `y > 1560`.
+- **Peak-frame audit:** Downbeat camera recoil and `isEmotionalPeak` scale boosts widen projected card or typography bounds. Always inspect a still at the highest-energy peak frame (`isPeak: true`) to confirm nothing crosses `x < 80`, `x > 1000`, `y < 240`, or `y > 1560`.
 
 ---
 
 ## 5. Pre-Delivery Audio & Stream Verification Gate
 
-- [ ] Project `compositions.tsx` (or `src/Root.tsx` for the built-in starter) sets `audioFile` (matching `public/audio/<slug>/segment.mp3` or `public/audio/segment.mp3`) and `bpm` matching `audio-analysis.json`.
+- [ ] Project `compositions.tsx` (or `src/Root.tsx` for the built-in starter) sets `audioFile` (matching `public/audio/<slug>/segment.mp3` or `public/audio/segment.mp3`) and wires `audio-analysis.json` (`bpm`, `beats[]`, `frameEnergy30fps[]`, `phrases[]`).
 - [ ] `durationInFrames` matches `audioAnalysis.totalFrames30` so the final frame does not cut audio abruptly or trail silence.
 - [ ] `npm run lint` (`eslint src && tsc`) passes with exit code `0`.
 - [ ] Key stills inspected (`npx remotion still <CompositionId> outputs/...`) at intro, active lyric mid-reveal, and emotional peak.
 - [ ] `ffprobe` confirms two streams:
-  - Video: `h264`, `yuv420p`, `1080x1920`, `30/1` fps.
+  - Video: `h264`, `yuv420p`, exact target resolution (`1080x1920` default), `30/1` fps.
   - Audio: `aac`, `48000` Hz, `2` channels, duration aligned within `<= 0.1s` of video stream.
 - [ ] `ffmpeg -i outputs/music-video.mp4 -af volumedetect -f null -` (or `NUL` on Windows CMD) confirms non-silent audio (`max_volume > -12 dB`, `mean_volume` audible).

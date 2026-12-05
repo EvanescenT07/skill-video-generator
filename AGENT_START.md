@@ -34,7 +34,7 @@ Load these skills before generating a Goal 1 project under `src/projects/<slug>/
 
 Target compositions: `Goal1AppUiReels` (`1080x1920`, `30fps`) and `Goal1AppUiWide` (`1920x1080`, `30fps`).
 
-### Goal 2 — Beat-Synced Music Video (9:16 Reels / TikTok)
+### Goal 2 — Beat-Synced Music Video (9:16 Default or Custom Aspect Ratio)
 
 Slash-command entry bundle: `/music-vid-lyrics` (`skill/goal-2-music-beat-video/music-vid-lyrics/SKILL.md`).
 
@@ -44,7 +44,7 @@ Load these skills before generating a Goal 2 project under `src/projects/<slug>/
 2. `skill/goal-2-music-beat-video/music-beat-video-generator/SKILL.md` (+ `references/beat-sync-checklist.md`)
 3. Core Remotion skills in `skill/shared-remotion/` (`remotion-multimedia`, `remotion-markup`, `remotion-create`, `remotion-studio`, `remotion-render`, `remotion-best-practices`)
 
-Target composition: `Goal2CodingLyrics` (`1080x1920`, `30fps`, dynamic length from `src/goal-2-music-video/data/audio-analysis.json`).
+Built-in starter preset: `Goal2CodingLyrics` (`1080x1920`, `30fps`, dynamic length from `src/goal-2-music-video/data/audio-analysis.json`). `/music-vid-lyrics` is theme-agnostic: build any requested visual theme in `src/projects/<slug>/` on top of `scripts/analyze-audio.py`, `getFrameAudioState()`, and `getSpectrumBars()` (or optionally wrap `CodingLyricsReels`).
 
 ## 3. Mandatory Engineering Rules
 

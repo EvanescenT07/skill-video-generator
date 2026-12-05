@@ -5,7 +5,7 @@ Portable Remotion + AI Agent skill starter for generating production H.264 MP4 v
 Two end-to-end workflows ship ready out of the box:
 
 - **Goal 1 — App UI Motion Graphics (`Goal1AppUiReels` 9:16 & `Goal1AppUiWide` 16:9):** Reconstructed interactive app interfaces, metric count-ups, cursor click choreography, and camera zoom-to-click motion driven by `useCurrentFrame()`.
-- **Goal 2 — Beat-Synced Music Videos (`Goal2CodingLyrics` 9:16):** Sample-accurate audio trimming, locked 20–180 Hz bass-attack BPM grid fitting, per-frame multi-band energy (`rms`, `bass`, `subBass`, `vocal`), and beat-locked lyric/code choreography.
+- **Goal 2 — Beat-Synced Music Videos (`/music-vid-lyrics` 9:16 default, or 16:9 / 1:1):** Sample-accurate audio trimming, locked 20–180 Hz bass-attack BPM grid fitting, per-frame multi-band energy (`rms`, `bass`, `subBass`, `vocal`), and beat-locked lyric/visual choreography supporting **any custom theme** (kinetic typography, editorial, cinematic ballad, vinyl/cover-art, retro VHS, 3D visualizer, or the optional `Goal2CodingLyrics` starter preset).
 
 ## Requirements
 
@@ -83,9 +83,9 @@ After running `npm run skills:sync`, you can invoke the two goal bundles directl
   *(Example attached paths: `@references/<project>/` or a detail path like `references/<project>/<feature>/` + `references/<project>/brief.md`. No default path is assumed; if none is attached, the agent asks before proceeding.)*
 - **`/music-vid-lyrics`** (`skill/goal-2-music-beat-video/music-vid-lyrics/SKILL.md`):
   ```text
-  /music-vid-lyrics <ATTACH_SOURCE_PATH> 01:15-01:45 Use the audio track and lyrics/notes from the attached path; neon coding-lyrics aesthetic, lock BPM to bass attacks and boost glow on chorus peak
+  /music-vid-lyrics <ATTACH_SOURCE_PATH> 01:15-01:45 Use the audio track and lyrics/notes from the attached path; <YOUR_VISUAL_THEME_OR_MOOD>, lock BPM to bass attacks and boost visual impact on chorus peak
   ```
-  *(Attach either an audio file path or a detail folder such as `references/<project>/` containing the audio track plus optional lyrics/mood notes.)*
+  *(Attach an audio file path or a detail folder such as `references/<project>/` containing the audio track plus optional lyrics/artwork/mood notes. Any visual style works — e.g. kinetic typography, cinematic ballad, vinyl/cover-art, editorial minimal, retro VHS, 3D visualizer, or coding-lyrics.)*
 
 Or paste one of these standalone prompts directly into **Claude Code**, **Cursor**, **Codex**, **Gemini CLI**, or **Antigravity** after cloning this repo.
 
@@ -107,13 +107,13 @@ Inspect ONLY my attached source path `<ATTACH_SOURCE_PATH>` (do not guess or sca
 Run `npm run lint`, render verification stills at frames 30, 120, and 220 into `outputs/` with `npx remotion still`, inspect them, then export `outputs/app-ui-reels.mp4` with `--codec=h264 --pixel-format=yuv420p`.
 ```
 
-### 3. Goal 2 Prompt — Beat-Synced Music Video (Attached Source Path + Timestamps -> 9:16 MP4)
+### 3. Goal 2 Prompt — Beat-Synced Music Video (Attached Source Path + Timestamps -> MP4)
 
 ```text
 Load `skill/goal-2-music-beat-video/music-beat-video-generator/SKILL.md` and `skill/goal-2-music-beat-video/music-beat-video-generator/references/beat-sync-checklist.md`.
-Inspect ONLY my attached source path(s) (`<ATTACH_SOURCE_AUDIO_PATH>` and optional `<ATTACH_LYRICS_JSON>`; do not assume any default path—ask me if missing):
+Inspect ONLY my attached source path(s) (`<ATTACH_SOURCE_AUDIO_PATH>` and optional `<ATTACH_LYRICS_JSON>` / mood assets; do not assume any default path—ask me if missing):
 1. Run `python scripts/analyze-audio.py --input <ATTACH_SOURCE_AUDIO_PATH> --start 01:15 --end 01:45 --out-audio public/audio/<slug>/segment.mp3 --out-json src/projects/<slug>/audio-analysis.json [--lyrics <ATTACH_LYRICS_JSON>]`.
-2. Wire gitignored `src/projects/<slug>/compositions.tsx` (exporting `ProjectCompositions` wrapping `CodingLyricsReels` with `analysisData`, `audioFile: "audio/<slug>/segment.mp3"`, and `bpm` from `audio-analysis.json`; keep tracked `src/Root.tsx` and starter `src/goal-2-music-video/data/*` clean).
+2. Build gitignored `src/projects/<slug>/compositions.tsx` (exporting `ProjectCompositions` with a custom visual stage matching `<YOUR_VISUAL_THEME_OR_MOOD>` driven by `getFrameAudioState()`/`getSpectrumBars()` + `audio-analysis.json`, or optionally wrapping `CodingLyricsReels`; keep tracked `src/Root.tsx` and starter `src/goal-2-music-video/data/*` clean).
 3. Keep all visual elements inside the 9:16 TikTok/Reels safe zone (`x: 80..1000`, `y: 240..1560`).
 4. Run `npm run lint`, render & visually inspect 4 key stills in `outputs/` via `npx remotion still <ProjectCompositionId>`, then render `outputs/music-video.mp4` (`--codec=h264 --pixel-format=yuv420p`) and verify video/audio streams with `ffprobe`.
 ```
