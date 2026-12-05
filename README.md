@@ -1,0 +1,254 @@
+# skill-video-gen
+
+Portable Remotion + AI Agent skill starter for generating production H.264 MP4 videos from prompts, UI references, and audio tracks.
+
+Two end-to-end workflows ship ready out of the box:
+
+- **Goal 1 — App UI Motion Graphics (`Goal1AppUiReels` 9:16 & `Goal1AppUiWide` 16:9):** Reconstructed interactive app interfaces, metric count-ups, cursor click choreography, and camera zoom-to-click motion driven by `useCurrentFrame()`.
+- **Goal 2 — Beat-Synced Music Videos (`Goal2CodingLyrics` 9:16):** Sample-accurate audio trimming, locked 20–180 Hz bass-attack BPM grid fitting, per-frame multi-band energy (`rms`, `bass`, `subBass`, `vocal`), and beat-locked lyric/code choreography.
+
+## Requirements
+
+| Tool | Version | Needed For |
+| --- | --- | --- |
+| Node.js & npm | `>=20.19` (`^20.19.0 \|\| ^22.13.0 \|\| >=24`) | Remotion Studio, skill sync, linting, MP4 rendering |
+| Python + pip | `>=3.10` + `scripts/requirements-audio.txt` | Goal 2 audio analysis (`scripts/analyze-audio.py`) |
+| FFmpeg + `ffprobe` | Any modern build on `PATH` | Goal 2 audio trimming & post-render MP4 stream checks |
+
+## Quick Start
+
+### Windows (CMD)
+
+```cmd
+scripts\setup.cmd
+```
+
+Include `--with-python` if you plan to run Goal 2 audio analysis:
+
+```cmd
+scripts\setup.cmd --with-python
+```
+
+### macOS / Linux (Bash)
+
+```bash
+chmod +x scripts/setup.sh
+./scripts/setup.sh --with-python
+```
+
+### Manual Setup (Any OS)
+
+```bash
+npm install
+npm run skills:sync
+node scripts/sync-skills.mjs --check
+```
+
+For Goal 2 Python DSP dependencies:
+
+```bash
+pip install -r scripts/requirements-audio.txt
+```
+
+Sync only one goal's skills if you want a smaller `.agents/skills/` and `.claude/skills/` footprint:
+
+```bash
+npm run skills:sync:goal1
+npm run skills:sync:goal2
+```
+
+## Slash Commands & Copy-Paste AI Agent Prompts
+
+After running `npm run skills:sync`, you can invoke the two goal bundles directly as slash commands in **Claude Code**, **Antigravity**, **Codex**, or **Cursor**:
+
+- **`/app-motion-graph`** (`skill/goal-1-app-ui-motion/app-motion-graph/SKILL.md`):
+  ```text
+  /app-motion-graph 9:16 public/ui/app-screen.png Create a 10s product launch motion reel for PulseOps with metric count-ups and cursor zoom-to-click
+  ```
+- **`/music-vid-lyrics`** (`skill/goal-2-music-beat-video/music-vid-lyrics/SKILL.md`):
+  ```text
+  /music-vid-lyrics 01:15-01:45 public/audio/source.mp3 Neon coding-lyrics aesthetic, lock BPM to bass attacks and boost glow on chorus peak
+  ```
+
+Or paste one of these standalone prompts directly into **Claude Code**, **Cursor**, **Codex**, **Gemini CLI**, or **Antigravity** after cloning this repo.
+
+### 1. First-Time Bootstrap Prompt
+
+```text
+Read AGENT_START.md, then run `npm install`, `npm run skills:sync`, `node scripts/sync-skills.mjs --check`, `npm run lint`, and `npm run compositions`. Confirm all 24 skills (14 shared, 8 Goal 1, 2 Goal 2) and 3 compositions (Goal1AppUiReels, Goal1AppUiWide, Goal2CodingLyrics) are ready.
+```
+
+### 2. Goal 1 Prompt — App UI Motion Graphic (UI Reference -> MP4)
+
+```text
+Load `skill/goal-1-app-ui-motion/app-ui-motion-generator/SKILL.md`, `skill/goal-1-app-ui-motion/bang-motion/SKILL.md`, and `skill/shared-remotion/remotion-create/SKILL.md`.
+Inspect my UI reference image at `public/ui/app-screen.png` and build a 10-second 9:16 (1080x1920, 30fps) App UI motion video in `src/goal-1-app-ui/`:
+- App name: "<YOUR_APP_NAME>"
+- Headline: "<YOUR_TAGLINE>"
+- Key beats: 1) dashboard reveal with metric count-ups, 2) pointer cursor glides to "<CTA_BUTTON>" with click ripple + smooth camera zoom, 3) confirmation state + closing CTA.
+- Rebuild simplified animatable React/CSS/SVG UI elements (do not just zoom a static screenshot).
+Run `npm run lint`, render verification stills at frames 30, 120, and 220 with `npx remotion still`, inspect them, then export `out/app-ui-reels.mp4` with `--codec=h264 --pixel-format=yuv420p`.
+```
+
+### 3. Goal 2 Prompt — Beat-Synced Music Video (MP3 + Timestamps -> 9:16 MP4)
+
+```text
+Load `skill/goal-2-music-beat-video/music-beat-video-generator/SKILL.md` and `skill/goal-2-music-beat-video/music-beat-video-generator/references/beat-sync-checklist.md`.
+1. Run `python scripts/analyze-audio.py --input public/audio/track.mp3 --start 01:15 --end 01:45 --out-audio public/audio/segment.mp3 --out-json src/goal-2-music-video/data/audio-analysis.json --lyrics public/audio/lyrics.json`.
+2. Update `src/Root.tsx` default props for `Goal2CodingLyrics` (`trackTitle`, `fileName`, `bpm` from `audio-analysis.json`, `audioFile: "audio/segment.mp3"`).
+3. Keep all visual elements inside the 9:16 TikTok/Reels safe zone (`x: 80..1000`, `y: 240..1560`).
+4. Run `npm run lint`, render & visually inspect 4 key stills via `npx remotion still Goal2CodingLyrics`, then render `out/music-video.mp4` (`--codec=h264 --pixel-format=yuv420p`) and verify video/audio streams with `ffprobe`.
+```
+
+## Repository Layout
+
+```text
+skill-video-gen/
+├── README.md
+├── AGENT_START.md                    # Universal agent bootstrap instructions
+├── AGENTS.md                         # Auto-loaded instructions (Codex / Cursor / Antigravity)
+├── CLAUDE.md                         # Auto-loaded instructions (Claude Code)
+├── LICENSE
+├── THIRD_PARTY_NOTICES.md
+├── package.json
+├── remotion.config.ts
+├── tsconfig.json
+├── eslint.config.mjs
+├── scripts/
+│   ├── sync-skills.mjs               # Syncs skill/ -> .agents/skills/ & .claude/skills/
+│   ├── analyze-audio.py              # FFmpeg trim + locked BPM grid + energy/phrase JSON
+│   ├── requirements-audio.txt        # Python DSP dependencies (Goal 2)
+│   ├── setup.cmd                     # Windows CMD setup script
+│   └── setup.sh                      # macOS / Linux setup script
+├── skill/
+│   ├── shared-remotion/              # 14 core Remotion skills
+│   ├── goal-1-app-ui-motion/         # 8 skills: app-motion-graph (/app-motion-graph), app-ui-motion-generator + 6 motion/explainer skills
+│   └── goal-2-music-beat-video/      # 2 skills: music-vid-lyrics (/music-vid-lyrics), music-beat-video-generator + beat-sync checklist
+├── public/
+│   ├── ui/                           # Drop Goal 1 screenshots/logos here
+│   └── audio/                        # Drop Goal 2 audio tracks here (binaries gitignored)
+└── src/
+    ├── index.ts
+    ├── Root.tsx                      # Registers Goal1AppUiReels, Goal1AppUiWide, Goal2CodingLyrics
+    ├── goal-1-app-ui/
+    │   ├── schema.ts
+    │   └── AppUiShowcase.tsx
+    └── goal-2-music-video/
+        ├── CodingLyricsReels.tsx
+        ├── types/coding-lyrics.ts
+        ├── utils/audio-math.ts
+        ├── data/
+        │   ├── audio-analysis.json   # Clean 10s sample dataset (works with zero audio files)
+        │   └── lyric-code-script.ts
+        └── components/
+            ├── StudioBackdrop.tsx
+            ├── EditorStage3D.tsx
+            └── HudAndSpectrum.tsx
+```
+
+## Registered Compositions & npm Scripts
+
+| Composition ID | Resolution | FPS | Default Duration | npm Render Command |
+| --- | --- | --- | --- | --- |
+| `Goal1AppUiReels` | `1080x1920` (9:16) | `30` | `240` frames (8s) | `npm run render:goal1` |
+| `Goal1AppUiWide` | `1920x1080` (16:9) | `30` | `240` frames (8s) | `npm run render:goal1:wide` |
+| `Goal2CodingLyrics` | `1080x1920` (9:16) | `30` | `audioAnalysis.totalFrames30` | `npm run render:goal2` |
+
+Other scripts:
+
+- `npm run dev` / `npm run studio` — Open interactive Remotion Studio (`http://localhost:3000`)
+- `npm run compositions` — List registered compositions and dimensions
+- `npm run lint` — Run `eslint src && tsc`
+- `npm run skills:sync` — Sync all 24 skills (`14` shared + `8` Goal 1 + `2` Goal 2) to `.agents/skills/` and `.claude/skills/`
+- `npm run skills:sync:goal1` — Sync shared Remotion + Goal 1 skills (22 skills)
+- `npm run skills:sync:goal2` — Sync shared Remotion + Goal 2 skills (16 skills)
+
+## Goal 1 Walkthrough — App UI Motion Graphic
+
+1. Drop optional reference screenshots or logos into `public/ui/` (e.g., `public/ui/dashboard.png`).
+2. Launch `npm run dev` and open `Goal1AppUiReels` or `Goal1AppUiWide`.
+3. Customize props via Remotion Studio sidebar, `src/Root.tsx`, or a JSON props file (`--props=./props.json`):
+   ```json
+   {
+     "appName": "PulseOps",
+     "tagline": "Deploy previews locked to every PR",
+     "ctaText": "Ship Release",
+     "accentColor": "#6366F1",
+     "secondaryColor": "#06B6D4",
+     "stats": [
+       { "label": "Conversion Lift", "value": 42, "suffix": "%" },
+       { "label": "Render Speed", "value": 60, "suffix": "fps" },
+       { "label": "Active Teams", "value": 1280, "suffix": "+" }
+     ],
+     "referenceImageFile": "ui/dashboard.png"
+   }
+   ```
+4. Verify key frames before full export:
+   ```bash
+   npx remotion still Goal1AppUiReels out/still-120.png --frame=120
+   ```
+5. Render final MP4:
+   ```bash
+   npx remotion render Goal1AppUiReels out/goal1-app-ui-reels.mp4 --props=./props.json --codec=h264 --pixel-format=yuv420p
+   ```
+
+## Goal 2 Walkthrough — Beat-Synced Music Video
+
+1. Place your source track anywhere local (for example `public/audio/source.mp3` — audio binaries are `.gitignore`d).
+2. Optional: create a segment-relative `lyrics.json` (timestamps relative to `--start`, starting at `0.0`):
+   ```json
+   [
+     {
+       "startSec": 0.50,
+       "endSec": 4.10,
+       "text": "Ship the build while the city sleeps"
+     },
+     {
+       "startSec": 4.90,
+       "endSec": 8.60,
+       "text": "Every frame locked right to the beat",
+       "subPhrases": [
+         { "startSec": 4.90, "endSec": 6.40, "text": "Every frame locked" },
+         { "startSec": 7.10, "endSec": 8.60, "text": "right to the beat" }
+       ]
+     }
+   ]
+   ```
+   Omit `--lyrics` to auto-segment harmonic vocal islands (`[Phrase 1]`, `[Phrase 2]`, ...) that you can edit afterward.
+3. Run the audio pipeline:
+   ```bash
+   python scripts/analyze-audio.py \
+     --input public/audio/source.mp3 \
+     --start 01:15 \
+     --end 01:45 \
+     --out-audio public/audio/segment.mp3 \
+     --out-json src/goal-2-music-video/data/audio-analysis.json \
+     --lyrics lyrics.json
+   ```
+   Useful flags:
+   - `--bpm <float>` — override BPM manually while still phase-locking beats to 20–180 Hz bass attacks.
+   - `--fps <int>` — primary analysis frame rate (default `30`).
+   - `--keep-wav` — retain the extracted 48 kHz stereo PCM WAV beside `--out-audio`.
+4. `src/Root.tsx` reads `bpm` and `durationInFrames` dynamically from `audio-analysis.json`; set `audioFile: "audio/segment.mp3"` (and optional `trackTitle` / `fileName`) in `src/Root.tsx` or via `--props=./props.json`.
+5. Preview in `npm run dev`, inspect stills (`npx remotion still Goal2CodingLyrics out/still-120.png --frame=120`), then render:
+   ```bash
+   npx remotion render Goal2CodingLyrics out/goal2-coding-lyrics.mp4 --codec=h264 --pixel-format=yuv420p
+   ```
+6. Verify video and audio streams:
+   ```bash
+   ffprobe -v error -show_entries stream=codec_type,codec_name,width,height,r_frame_rate,pix_fmt,sample_rate,channels,duration -of default=noprint_wrappers=1 out/goal2-coding-lyrics.mp4
+   ```
+
+## Windows Tips
+
+- **Pass props via file, not inline JSON:** Windows `cmd.exe` mangles nested quotes in `--props='{"appName":"Demo"}'`. Always write a file and run `--props=./props.json`.
+- **Use `--pixel-format=yuv420p` for sharing:** Ensures playback across Windows Media Player, QuickTime, iOS, Android, Instagram Reels, and TikTok.
+- **No admin symlinks required:** `scripts/sync-skills.mjs` copies skill folders cleanly instead of creating symlinks, so `npm run skills:sync` works without Windows Developer Mode or elevation.
+- **Check audio loudness after render:**
+  ```cmd
+  ffmpeg -i out\goal2-coding-lyrics.mp4 -af volumedetect -f null NUL
+  ```
+
+## License & Third-Party Notices
+
+This repository's starter code, orchestrator skills, and scripts are MIT-licensed ([LICENSE](LICENSE)). Bundled third-party skills and Remotion runtime dependencies remain governed by their upstream licenses — see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

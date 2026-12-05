@@ -1,0 +1,3143 @@
+{
+  "sourceFile": "sample-demo.mp3",
+  "durationSec": 10.0,
+  "totalFrames30": 300,
+  "bpm": 105.0,
+  "beats": [
+    {
+      "sec": 0.0,
+      "frame30": 0,
+      "frame60": 0,
+      "strength": 0.95,
+      "beatInBar": 1,
+      "isDownbeat": true
+    },
+    {
+      "sec": 0.5714,
+      "frame30": 17,
+      "frame60": 34,
+      "strength": 0.65,
+      "beatInBar": 2,
+      "isDownbeat": false
+    },
+    {
+      "sec": 1.1429,
+      "frame30": 34,
+      "frame60": 69,
+      "strength": 0.78,
+      "beatInBar": 3,
+      "isDownbeat": false
+    },
+    {
+      "sec": 1.7143,
+      "frame30": 51,
+      "frame60": 103,
+      "strength": 0.65,
+      "beatInBar": 4,
+      "isDownbeat": false
+    },
+    {
+      "sec": 2.2857,
+      "frame30": 69,
+      "frame60": 137,
+      "strength": 0.95,
+      "beatInBar": 1,
+      "isDownbeat": true
+    },
+    {
+      "sec": 2.8571,
+      "frame30": 86,
+      "frame60": 171,
+      "strength": 0.65,
+      "beatInBar": 2,
+      "isDownbeat": false
+    },
+    {
+      "sec": 3.4286,
+      "frame30": 103,
+      "frame60": 206,
+      "strength": 0.78,
+      "beatInBar": 3,
+      "isDownbeat": false
+    },
+    {
+      "sec": 4.0,
+      "frame30": 120,
+      "frame60": 240,
+      "strength": 0.65,
+      "beatInBar": 4,
+      "isDownbeat": false
+    },
+    {
+      "sec": 4.5714,
+      "frame30": 137,
+      "frame60": 274,
+      "strength": 0.95,
+      "beatInBar": 1,
+      "isDownbeat": true
+    },
+    {
+      "sec": 5.1429,
+      "frame30": 154,
+      "frame60": 309,
+      "strength": 0.65,
+      "beatInBar": 2,
+      "isDownbeat": false
+    },
+    {
+      "sec": 5.7143,
+      "frame30": 171,
+      "frame60": 343,
+      "strength": 0.78,
+      "beatInBar": 3,
+      "isDownbeat": false
+    },
+    {
+      "sec": 6.2857,
+      "frame30": 189,
+      "frame60": 377,
+      "strength": 0.65,
+      "beatInBar": 4,
+      "isDownbeat": false
+    },
+    {
+      "sec": 6.8571,
+      "frame30": 206,
+      "frame60": 411,
+      "strength": 0.95,
+      "beatInBar": 1,
+      "isDownbeat": true
+    },
+    {
+      "sec": 7.4286,
+      "frame30": 223,
+      "frame60": 446,
+      "strength": 0.65,
+      "beatInBar": 2,
+      "isDownbeat": false
+    },
+    {
+      "sec": 8.0,
+      "frame30": 240,
+      "frame60": 480,
+      "strength": 0.78,
+      "beatInBar": 3,
+      "isDownbeat": false
+    },
+    {
+      "sec": 8.5714,
+      "frame30": 257,
+      "frame60": 514,
+      "strength": 0.65,
+      "beatInBar": 4,
+      "isDownbeat": false
+    },
+    {
+      "sec": 9.1429,
+      "frame30": 274,
+      "frame60": 549,
+      "strength": 0.95,
+      "beatInBar": 1,
+      "isDownbeat": true
+    },
+    {
+      "sec": 9.7143,
+      "frame30": 291,
+      "frame60": 583,
+      "strength": 0.65,
+      "beatInBar": 2,
+      "isDownbeat": false
+    }
+  ],
+  "onsets": [
+    {
+      "sec": 0.0,
+      "frame30": 0,
+      "frame60": 0,
+      "strength": 0.95
+    },
+    {
+      "sec": 0.2857,
+      "frame30": 9,
+      "frame60": 17,
+      "strength": 0.46
+    },
+    {
+      "sec": 0.5714,
+      "frame30": 17,
+      "frame60": 34,
+      "strength": 0.65
+    },
+    {
+      "sec": 0.8571,
+      "frame30": 26,
+      "frame60": 51,
+      "strength": 0.46
+    },
+    {
+      "sec": 1.1429,
+      "frame30": 34,
+      "frame60": 69,
+      "strength": 0.78
+    },
+    {
+      "sec": 1.4286,
+      "frame30": 43,
+      "frame60": 86,
+      "strength": 0.46
+    },
+    {
+      "sec": 1.7143,
+      "frame30": 51,
+      "frame60": 103,
+      "strength": 0.65
+    },
+    {
+      "sec": 2.0,
+      "frame30": 60,
+      "frame60": 120,
+      "strength": 0.46
+    },
+    {
+      "sec": 2.2857,
+      "frame30": 69,
+      "frame60": 137,
+      "strength": 0.95
+    },
+    {
+      "sec": 2.5714,
+      "frame30": 77,
+      "frame60": 154,
+      "strength": 0.46
+    },
+    {
+      "sec": 2.8571,
+      "frame30": 86,
+      "frame60": 171,
+      "strength": 0.65
+    },
+    {
+      "sec": 3.1428,
+      "frame30": 94,
+      "frame60": 189,
+      "strength": 0.46
+    },
+    {
+      "sec": 3.4286,
+      "frame30": 103,
+      "frame60": 206,
+      "strength": 0.78
+    },
+    {
+      "sec": 3.7143,
+      "frame30": 111,
+      "frame60": 223,
+      "strength": 0.46
+    },
+    {
+      "sec": 4.0,
+      "frame30": 120,
+      "frame60": 240,
+      "strength": 0.65
+    },
+    {
+      "sec": 4.2857,
+      "frame30": 129,
+      "frame60": 257,
+      "strength": 0.46
+    },
+    {
+      "sec": 4.5714,
+      "frame30": 137,
+      "frame60": 274,
+      "strength": 0.95
+    },
+    {
+      "sec": 4.8571,
+      "frame30": 146,
+      "frame60": 291,
+      "strength": 0.46
+    },
+    {
+      "sec": 5.1429,
+      "frame30": 154,
+      "frame60": 309,
+      "strength": 0.65
+    },
+    {
+      "sec": 5.4286,
+      "frame30": 163,
+      "frame60": 326,
+      "strength": 0.46
+    },
+    {
+      "sec": 5.7143,
+      "frame30": 171,
+      "frame60": 343,
+      "strength": 0.78
+    },
+    {
+      "sec": 6.0,
+      "frame30": 180,
+      "frame60": 360,
+      "strength": 0.46
+    },
+    {
+      "sec": 6.2857,
+      "frame30": 189,
+      "frame60": 377,
+      "strength": 0.65
+    },
+    {
+      "sec": 6.5714,
+      "frame30": 197,
+      "frame60": 394,
+      "strength": 0.46
+    },
+    {
+      "sec": 6.8571,
+      "frame30": 206,
+      "frame60": 411,
+      "strength": 0.95
+    },
+    {
+      "sec": 7.1428,
+      "frame30": 214,
+      "frame60": 429,
+      "strength": 0.46
+    },
+    {
+      "sec": 7.4286,
+      "frame30": 223,
+      "frame60": 446,
+      "strength": 0.65
+    },
+    {
+      "sec": 7.7143,
+      "frame30": 231,
+      "frame60": 463,
+      "strength": 0.46
+    },
+    {
+      "sec": 8.0,
+      "frame30": 240,
+      "frame60": 480,
+      "strength": 0.78
+    },
+    {
+      "sec": 8.2857,
+      "frame30": 249,
+      "frame60": 497,
+      "strength": 0.46
+    },
+    {
+      "sec": 8.5714,
+      "frame30": 257,
+      "frame60": 514,
+      "strength": 0.65
+    },
+    {
+      "sec": 8.8571,
+      "frame30": 266,
+      "frame60": 531,
+      "strength": 0.46
+    },
+    {
+      "sec": 9.1429,
+      "frame30": 274,
+      "frame60": 549,
+      "strength": 0.95
+    },
+    {
+      "sec": 9.4286,
+      "frame30": 283,
+      "frame60": 566,
+      "strength": 0.46
+    },
+    {
+      "sec": 9.7143,
+      "frame30": 291,
+      "frame60": 583,
+      "strength": 0.65
+    }
+  ],
+  "frameEnergy30fps": [
+    {
+      "frame": 0,
+      "sec": 0.0,
+      "rms": 0.5425,
+      "bass": 0.539,
+      "subBass": 0.576,
+      "vocal": 0.12,
+      "isPeak": false
+    },
+    {
+      "frame": 1,
+      "sec": 0.0333,
+      "rms": 0.5366,
+      "bass": 0.5289,
+      "subBass": 0.5563,
+      "vocal": 0.1262,
+      "isPeak": false
+    },
+    {
+      "frame": 2,
+      "sec": 0.0667,
+      "rms": 0.5151,
+      "bass": 0.4971,
+      "subBass": 0.4992,
+      "vocal": 0.1323,
+      "isPeak": false
+    },
+    {
+      "frame": 3,
+      "sec": 0.1,
+      "rms": 0.4814,
+      "bass": 0.4481,
+      "subBass": 0.4171,
+      "vocal": 0.1383,
+      "isPeak": false
+    },
+    {
+      "frame": 4,
+      "sec": 0.1333,
+      "rms": 0.4401,
+      "bass": 0.3885,
+      "subBass": 0.3262,
+      "vocal": 0.1441,
+      "isPeak": false
+    },
+    {
+      "frame": 5,
+      "sec": 0.1667,
+      "rms": 0.397,
+      "bass": 0.3263,
+      "subBass": 0.2432,
+      "vocal": 0.1496,
+      "isPeak": false
+    },
+    {
+      "frame": 6,
+      "sec": 0.2,
+      "rms": 0.3583,
+      "bass": 0.2704,
+      "subBass": 0.1815,
+      "vocal": 0.1549,
+      "isPeak": false
+    },
+    {
+      "frame": 7,
+      "sec": 0.2333,
+      "rms": 0.3294,
+      "bass": 0.228,
+      "subBass": 0.1465,
+      "vocal": 0.1597,
+      "isPeak": false
+    },
+    {
+      "frame": 8,
+      "sec": 0.2667,
+      "rms": 0.3143,
+      "bass": 0.2051,
+      "subBass": 0.135,
+      "vocal": 0.1641,
+      "isPeak": false
+    },
+    {
+      "frame": 9,
+      "sec": 0.3,
+      "rms": 0.3154,
+      "bass": 0.205,
+      "subBass": 0.1356,
+      "vocal": 0.1681,
+      "isPeak": false
+    },
+    {
+      "frame": 10,
+      "sec": 0.3333,
+      "rms": 0.333,
+      "bass": 0.2278,
+      "subBass": 0.1464,
+      "vocal": 0.1715,
+      "isPeak": false
+    },
+    {
+      "frame": 11,
+      "sec": 0.3667,
+      "rms": 0.365,
+      "bass": 0.2708,
+      "subBass": 0.1798,
+      "vocal": 0.1744,
+      "isPeak": false
+    },
+    {
+      "frame": 12,
+      "sec": 0.4,
+      "rms": 0.4074,
+      "bass": 0.3283,
+      "subBass": 0.2399,
+      "vocal": 0.707,
+      "isPeak": false
+    },
+    {
+      "frame": 13,
+      "sec": 0.4333,
+      "rms": 0.4549,
+      "bass": 0.393,
+      "subBass": 0.3224,
+      "vocal": 0.7138,
+      "isPeak": false
+    },
+    {
+      "frame": 14,
+      "sec": 0.4667,
+      "rms": 0.5016,
+      "bass": 0.4567,
+      "subBass": 0.4154,
+      "vocal": 0.7182,
+      "isPeak": false
+    },
+    {
+      "frame": 15,
+      "sec": 0.5,
+      "rms": 0.5415,
+      "bass": 0.5107,
+      "subBass": 0.5019,
+      "vocal": 0.7199,
+      "isPeak": false
+    },
+    {
+      "frame": 16,
+      "sec": 0.5333,
+      "rms": 0.5696,
+      "bass": 0.5484,
+      "subBass": 0.5653,
+      "vocal": 0.7192,
+      "isPeak": false
+    },
+    {
+      "frame": 17,
+      "sec": 0.5667,
+      "rms": 0.5826,
+      "bass": 0.5648,
+      "subBass": 0.5929,
+      "vocal": 0.7159,
+      "isPeak": false
+    },
+    {
+      "frame": 18,
+      "sec": 0.6,
+      "rms": 0.579,
+      "bass": 0.558,
+      "subBass": 0.579,
+      "vocal": 0.71,
+      "isPeak": false
+    },
+    {
+      "frame": 19,
+      "sec": 0.6333,
+      "rms": 0.5596,
+      "bass": 0.5291,
+      "subBass": 0.5268,
+      "vocal": 0.7018,
+      "isPeak": false
+    },
+    {
+      "frame": 20,
+      "sec": 0.6667,
+      "rms": 0.5273,
+      "bass": 0.482,
+      "subBass": 0.4471,
+      "vocal": 0.6911,
+      "isPeak": false
+    },
+    {
+      "frame": 21,
+      "sec": 0.7,
+      "rms": 0.4867,
+      "bass": 0.4234,
+      "subBass": 0.3564,
+      "vocal": 0.6782,
+      "isPeak": false
+    },
+    {
+      "frame": 22,
+      "sec": 0.7333,
+      "rms": 0.4435,
+      "bass": 0.3612,
+      "subBass": 0.2715,
+      "vocal": 0.6632,
+      "isPeak": false
+    },
+    {
+      "frame": 23,
+      "sec": 0.7667,
+      "rms": 0.4037,
+      "bass": 0.3037,
+      "subBass": 0.206,
+      "vocal": 0.6462,
+      "isPeak": false
+    },
+    {
+      "frame": 24,
+      "sec": 0.8,
+      "rms": 0.3729,
+      "bass": 0.259,
+      "subBass": 0.1672,
+      "vocal": 0.6274,
+      "isPeak": false
+    },
+    {
+      "frame": 25,
+      "sec": 0.8333,
+      "rms": 0.3557,
+      "bass": 0.233,
+      "subBass": 0.1529,
+      "vocal": 0.6072,
+      "isPeak": false
+    },
+    {
+      "frame": 26,
+      "sec": 0.8667,
+      "rms": 0.3544,
+      "bass": 0.2295,
+      "subBass": 0.1525,
+      "vocal": 0.5854,
+      "isPeak": false
+    },
+    {
+      "frame": 27,
+      "sec": 0.9,
+      "rms": 0.3696,
+      "bass": 0.2491,
+      "subBass": 0.161,
+      "vocal": 0.5627,
+      "isPeak": false
+    },
+    {
+      "frame": 28,
+      "sec": 0.9333,
+      "rms": 0.3996,
+      "bass": 0.2893,
+      "subBass": 0.1905,
+      "vocal": 0.539,
+      "isPeak": false
+    },
+    {
+      "frame": 29,
+      "sec": 0.9667,
+      "rms": 0.4408,
+      "bass": 0.3453,
+      "subBass": 0.247,
+      "vocal": 0.5146,
+      "isPeak": false
+    },
+    {
+      "frame": 30,
+      "sec": 1.0,
+      "rms": 0.4878,
+      "bass": 0.4094,
+      "subBass": 0.3268,
+      "vocal": 0.49,
+      "isPeak": false
+    },
+    {
+      "frame": 31,
+      "sec": 1.0333,
+      "rms": 0.5348,
+      "bass": 0.4735,
+      "subBass": 0.419,
+      "vocal": 0.4652,
+      "isPeak": false
+    },
+    {
+      "frame": 32,
+      "sec": 1.0667,
+      "rms": 0.576,
+      "bass": 0.5295,
+      "subBass": 0.5077,
+      "vocal": 0.4405,
+      "isPeak": false
+    },
+    {
+      "frame": 33,
+      "sec": 1.1,
+      "rms": 0.6059,
+      "bass": 0.5697,
+      "subBass": 0.5752,
+      "vocal": 0.4164,
+      "isPeak": false
+    },
+    {
+      "frame": 34,
+      "sec": 1.1333,
+      "rms": 0.6211,
+      "bass": 0.5893,
+      "subBass": 0.6084,
+      "vocal": 0.3928,
+      "isPeak": false
+    },
+    {
+      "frame": 35,
+      "sec": 1.1667,
+      "rms": 0.6198,
+      "bass": 0.5857,
+      "subBass": 0.6004,
+      "vocal": 0.3702,
+      "isPeak": false
+    },
+    {
+      "frame": 36,
+      "sec": 1.2,
+      "rms": 0.6024,
+      "bass": 0.5597,
+      "subBass": 0.5531,
+      "vocal": 0.3488,
+      "isPeak": false
+    },
+    {
+      "frame": 37,
+      "sec": 1.2333,
+      "rms": 0.5716,
+      "bass": 0.5149,
+      "subBass": 0.4765,
+      "vocal": 0.3288,
+      "isPeak": false
+    },
+    {
+      "frame": 38,
+      "sec": 1.2667,
+      "rms": 0.5316,
+      "bass": 0.4573,
+      "subBass": 0.386,
+      "vocal": 0.3103,
+      "isPeak": false
+    },
+    {
+      "frame": 39,
+      "sec": 1.3,
+      "rms": 0.4883,
+      "bass": 0.395,
+      "subBass": 0.2993,
+      "vocal": 0.2937,
+      "isPeak": false
+    },
+    {
+      "frame": 40,
+      "sec": 1.3333,
+      "rms": 0.4476,
+      "bass": 0.3363,
+      "subBass": 0.2305,
+      "vocal": 0.2791,
+      "isPeak": false
+    },
+    {
+      "frame": 41,
+      "sec": 1.3667,
+      "rms": 0.415,
+      "bass": 0.2892,
+      "subBass": 0.1876,
+      "vocal": 0.2666,
+      "isPeak": false
+    },
+    {
+      "frame": 42,
+      "sec": 1.4,
+      "rms": 0.3955,
+      "bass": 0.2602,
+      "subBass": 0.1702,
+      "vocal": 0.2564,
+      "isPeak": false
+    },
+    {
+      "frame": 43,
+      "sec": 1.4333,
+      "rms": 0.3917,
+      "bass": 0.2532,
+      "subBass": 0.1687,
+      "vocal": 0.2486,
+      "isPeak": false
+    },
+    {
+      "frame": 44,
+      "sec": 1.4667,
+      "rms": 0.4045,
+      "bass": 0.2695,
+      "subBass": 0.1751,
+      "vocal": 0.2433,
+      "isPeak": false
+    },
+    {
+      "frame": 45,
+      "sec": 1.5,
+      "rms": 0.4324,
+      "bass": 0.307,
+      "subBass": 0.2011,
+      "vocal": 0.2405,
+      "isPeak": false
+    },
+    {
+      "frame": 46,
+      "sec": 1.5333,
+      "rms": 0.472,
+      "bass": 0.3609,
+      "subBass": 0.2534,
+      "vocal": 0.2402,
+      "isPeak": false
+    },
+    {
+      "frame": 47,
+      "sec": 1.5667,
+      "rms": 0.5185,
+      "bass": 0.4244,
+      "subBass": 0.3306,
+      "vocal": 0.2425,
+      "isPeak": false
+    },
+    {
+      "frame": 48,
+      "sec": 1.6,
+      "rms": 0.5657,
+      "bass": 0.4889,
+      "subBass": 0.4218,
+      "vocal": 0.2473,
+      "isPeak": false
+    },
+    {
+      "frame": 49,
+      "sec": 1.6333,
+      "rms": 0.6078,
+      "bass": 0.5462,
+      "subBass": 0.5118,
+      "vocal": 0.2546,
+      "isPeak": false
+    },
+    {
+      "frame": 50,
+      "sec": 1.6667,
+      "rms": 0.6395,
+      "bass": 0.5891,
+      "subBass": 0.5834,
+      "vocal": 0.2644,
+      "isPeak": false
+    },
+    {
+      "frame": 51,
+      "sec": 1.7,
+      "rms": 0.6568,
+      "bass": 0.6117,
+      "subBass": 0.622,
+      "vocal": 0.2764,
+      "isPeak": false
+    },
+    {
+      "frame": 52,
+      "sec": 1.7333,
+      "rms": 0.6576,
+      "bass": 0.6113,
+      "subBass": 0.6199,
+      "vocal": 0.2905,
+      "isPeak": false
+    },
+    {
+      "frame": 53,
+      "sec": 1.7667,
+      "rms": 0.6422,
+      "bass": 0.5882,
+      "subBass": 0.5776,
+      "vocal": 0.3068,
+      "isPeak": false
+    },
+    {
+      "frame": 54,
+      "sec": 1.8,
+      "rms": 0.6129,
+      "bass": 0.5456,
+      "subBass": 0.5043,
+      "vocal": 0.3248,
+      "isPeak": false
+    },
+    {
+      "frame": 55,
+      "sec": 1.8333,
+      "rms": 0.5738,
+      "bass": 0.4894,
+      "subBass": 0.4148,
+      "vocal": 0.3445,
+      "isPeak": false
+    },
+    {
+      "frame": 56,
+      "sec": 1.8667,
+      "rms": 0.5303,
+      "bass": 0.427,
+      "subBass": 0.3262,
+      "vocal": 0.3657,
+      "isPeak": false
+    },
+    {
+      "frame": 57,
+      "sec": 1.9,
+      "rms": 0.4886,
+      "bass": 0.3672,
+      "subBass": 0.2542,
+      "vocal": 0.388,
+      "isPeak": false
+    },
+    {
+      "frame": 58,
+      "sec": 1.9333,
+      "rms": 0.4545,
+      "bass": 0.3179,
+      "subBass": 0.2074,
+      "vocal": 0.4114,
+      "isPeak": false
+    },
+    {
+      "frame": 59,
+      "sec": 1.9667,
+      "rms": 0.4326,
+      "bass": 0.2858,
+      "subBass": 0.1866,
+      "vocal": 0.4355,
+      "isPeak": false
+    },
+    {
+      "frame": 60,
+      "sec": 2.0,
+      "rms": 0.4262,
+      "bass": 0.2754,
+      "subBass": 0.1836,
+      "vocal": 0.4601,
+      "isPeak": false
+    },
+    {
+      "frame": 61,
+      "sec": 2.0333,
+      "rms": 0.4364,
+      "bass": 0.2882,
+      "subBass": 0.1882,
+      "vocal": 0.4848,
+      "isPeak": false
+    },
+    {
+      "frame": 62,
+      "sec": 2.0667,
+      "rms": 0.4622,
+      "bass": 0.3229,
+      "subBass": 0.2107,
+      "vocal": 0.5096,
+      "isPeak": false
+    },
+    {
+      "frame": 63,
+      "sec": 2.1,
+      "rms": 0.5002,
+      "bass": 0.3746,
+      "subBass": 0.2592,
+      "vocal": 0.534,
+      "isPeak": false
+    },
+    {
+      "frame": 64,
+      "sec": 2.1333,
+      "rms": 0.5457,
+      "bass": 0.437,
+      "subBass": 0.3329,
+      "vocal": 0.5578,
+      "isPeak": false
+    },
+    {
+      "frame": 65,
+      "sec": 2.1667,
+      "rms": 0.5931,
+      "bass": 0.5019,
+      "subBass": 0.4231,
+      "vocal": 0.5808,
+      "isPeak": false
+    },
+    {
+      "frame": 66,
+      "sec": 2.2,
+      "rms": 0.636,
+      "bass": 0.5606,
+      "subBass": 0.5142,
+      "vocal": 0.6027,
+      "isPeak": false
+    },
+    {
+      "frame": 67,
+      "sec": 2.2333,
+      "rms": 0.6691,
+      "bass": 0.6056,
+      "subBass": 0.5892,
+      "vocal": 0.6233,
+      "isPeak": false
+    },
+    {
+      "frame": 68,
+      "sec": 2.2667,
+      "rms": 0.6884,
+      "bass": 0.6312,
+      "subBass": 0.6332,
+      "vocal": 0.6425,
+      "isPeak": false
+    },
+    {
+      "frame": 69,
+      "sec": 2.3,
+      "rms": 0.6914,
+      "bass": 0.6341,
+      "subBass": 0.6369,
+      "vocal": 0.6598,
+      "isPeak": false
+    },
+    {
+      "frame": 70,
+      "sec": 2.3333,
+      "rms": 0.678,
+      "bass": 0.6139,
+      "subBass": 0.6,
+      "vocal": 0.6752,
+      "isPeak": false
+    },
+    {
+      "frame": 71,
+      "sec": 2.3667,
+      "rms": 0.6501,
+      "bass": 0.5736,
+      "subBass": 0.53,
+      "vocal": 0.6886,
+      "isPeak": false
+    },
+    {
+      "frame": 72,
+      "sec": 2.4,
+      "rms": 0.6119,
+      "bass": 0.5187,
+      "subBass": 0.4417,
+      "vocal": 0.6997,
+      "isPeak": false
+    },
+    {
+      "frame": 73,
+      "sec": 2.4333,
+      "rms": 0.5685,
+      "bass": 0.4566,
+      "subBass": 0.3521,
+      "vocal": 0.7085,
+      "isPeak": false
+    },
+    {
+      "frame": 74,
+      "sec": 2.4667,
+      "rms": 0.5258,
+      "bass": 0.3956,
+      "subBass": 0.2766,
+      "vocal": 0.7149,
+      "isPeak": false
+    },
+    {
+      "frame": 75,
+      "sec": 2.5,
+      "rms": 0.49,
+      "bass": 0.3442,
+      "subBass": 0.2259,
+      "vocal": 0.7187,
+      "isPeak": false
+    },
+    {
+      "frame": 76,
+      "sec": 2.5333,
+      "rms": 0.4659,
+      "bass": 0.3092,
+      "subBass": 0.2016,
+      "vocal": 0.72,
+      "isPeak": false
+    },
+    {
+      "frame": 77,
+      "sec": 2.5667,
+      "rms": 0.4569,
+      "bass": 0.2953,
+      "subBass": 0.1968,
+      "vocal": 0.7187,
+      "isPeak": false
+    },
+    {
+      "frame": 78,
+      "sec": 2.6,
+      "rms": 0.4645,
+      "bass": 0.3047,
+      "subBass": 0.1999,
+      "vocal": 0.7149,
+      "isPeak": false
+    },
+    {
+      "frame": 79,
+      "sec": 2.6333,
+      "rms": 0.4878,
+      "bass": 0.3362,
+      "subBass": 0.219,
+      "vocal": 0.7086,
+      "isPeak": false
+    },
+    {
+      "frame": 80,
+      "sec": 2.6667,
+      "rms": 0.5241,
+      "bass": 0.3858,
+      "subBass": 0.2635,
+      "vocal": 0.6998,
+      "isPeak": false
+    },
+    {
+      "frame": 81,
+      "sec": 2.7,
+      "rms": 0.5686,
+      "bass": 0.4469,
+      "subBass": 0.3339,
+      "vocal": 0.6888,
+      "isPeak": false
+    },
+    {
+      "frame": 82,
+      "sec": 2.7333,
+      "rms": 0.6157,
+      "bass": 0.5116,
+      "subBass": 0.4222,
+      "vocal": 0.6754,
+      "isPeak": false
+    },
+    {
+      "frame": 83,
+      "sec": 2.7667,
+      "rms": 0.6594,
+      "bass": 0.5716,
+      "subBass": 0.5144,
+      "vocal": 0.66,
+      "isPeak": false
+    },
+    {
+      "frame": 84,
+      "sec": 2.8,
+      "rms": 0.6939,
+      "bass": 0.6188,
+      "subBass": 0.5925,
+      "vocal": 0.6427,
+      "isPeak": false
+    },
+    {
+      "frame": 85,
+      "sec": 2.8333,
+      "rms": 0.715,
+      "bass": 0.6473,
+      "subBass": 0.6414,
+      "vocal": 0.6236,
+      "isPeak": false
+    },
+    {
+      "frame": 86,
+      "sec": 2.8667,
+      "rms": 0.7201,
+      "bass": 0.6532,
+      "subBass": 0.6511,
+      "vocal": 0.603,
+      "isPeak": false
+    },
+    {
+      "frame": 87,
+      "sec": 2.9,
+      "rms": 0.7086,
+      "bass": 0.6361,
+      "subBass": 0.6195,
+      "vocal": 0.5811,
+      "isPeak": false
+    },
+    {
+      "frame": 88,
+      "sec": 2.9333,
+      "rms": 0.6824,
+      "bass": 0.5982,
+      "subBass": 0.5535,
+      "vocal": 0.5581,
+      "isPeak": false
+    },
+    {
+      "frame": 89,
+      "sec": 2.9667,
+      "rms": 0.6449,
+      "bass": 0.5447,
+      "subBass": 0.4664,
+      "vocal": 0.5343,
+      "isPeak": false
+    },
+    {
+      "frame": 90,
+      "sec": 3.0,
+      "rms": 0.6016,
+      "bass": 0.4829,
+      "subBass": 0.3758,
+      "vocal": 0.5099,
+      "isPeak": false
+    },
+    {
+      "frame": 91,
+      "sec": 3.0333,
+      "rms": 0.5582,
+      "bass": 0.4212,
+      "subBass": 0.2976,
+      "vocal": 0.4852,
+      "isPeak": false
+    },
+    {
+      "frame": 92,
+      "sec": 3.0667,
+      "rms": 0.5206,
+      "bass": 0.3676,
+      "subBass": 0.2427,
+      "vocal": 0.4604,
+      "isPeak": false
+    },
+    {
+      "frame": 93,
+      "sec": 3.1,
+      "rms": 0.4943,
+      "bass": 0.3297,
+      "subBass": 0.2147,
+      "vocal": 0.4358,
+      "isPeak": false
+    },
+    {
+      "frame": 94,
+      "sec": 3.1333,
+      "rms": 0.4827,
+      "bass": 0.3124,
+      "subBass": 0.2078,
+      "vocal": 0.4117,
+      "isPeak": false
+    },
+    {
+      "frame": 95,
+      "sec": 3.1667,
+      "rms": 0.4876,
+      "bass": 0.3183,
+      "subBass": 0.2097,
+      "vocal": 0.3883,
+      "isPeak": false
+    },
+    {
+      "frame": 96,
+      "sec": 3.2,
+      "rms": 0.5085,
+      "bass": 0.3466,
+      "subBass": 0.2255,
+      "vocal": 0.366,
+      "isPeak": false
+    },
+    {
+      "frame": 97,
+      "sec": 3.2333,
+      "rms": 0.5428,
+      "bass": 0.3936,
+      "subBass": 0.2659,
+      "vocal": 0.0862,
+      "isPeak": false
+    },
+    {
+      "frame": 98,
+      "sec": 3.2667,
+      "rms": 0.5862,
+      "bass": 0.4534,
+      "subBass": 0.333,
+      "vocal": 0.0813,
+      "isPeak": false
+    },
+    {
+      "frame": 99,
+      "sec": 3.3,
+      "rms": 0.6329,
+      "bass": 0.5179,
+      "subBass": 0.4194,
+      "vocal": 0.08,
+      "isPeak": false
+    },
+    {
+      "frame": 100,
+      "sec": 3.3333,
+      "rms": 0.677,
+      "bass": 0.5788,
+      "subBass": 0.5116,
+      "vocal": 0.08,
+      "isPeak": false
+    },
+    {
+      "frame": 101,
+      "sec": 3.3667,
+      "rms": 0.7129,
+      "bass": 0.6281,
+      "subBass": 0.5929,
+      "vocal": 0.08,
+      "isPeak": false
+    },
+    {
+      "frame": 102,
+      "sec": 3.4,
+      "rms": 0.7358,
+      "bass": 0.6593,
+      "subBass": 0.6466,
+      "vocal": 0.08,
+      "isPeak": false
+    },
+    {
+      "frame": 103,
+      "sec": 3.4333,
+      "rms": 0.7429,
+      "bass": 0.6684,
+      "subBass": 0.662,
+      "vocal": 0.08,
+      "isPeak": false
+    },
+    {
+      "frame": 104,
+      "sec": 3.4667,
+      "rms": 0.7333,
+      "bass": 0.6542,
+      "subBass": 0.6358,
+      "vocal": 0.08,
+      "isPeak": false
+    },
+    {
+      "frame": 105,
+      "sec": 3.5,
+      "rms": 0.7087,
+      "bass": 0.6188,
+      "subBass": 0.5739,
+      "vocal": 0.2426,
+      "isPeak": false
+    },
+    {
+      "frame": 106,
+      "sec": 3.5333,
+      "rms": 0.6722,
+      "bass": 0.567,
+      "subBass": 0.4889,
+      "vocal": 0.2403,
+      "isPeak": false
+    },
+    {
+      "frame": 107,
+      "sec": 3.5667,
+      "rms": 0.6289,
+      "bass": 0.5055,
+      "subBass": 0.3973,
+      "vocal": 0.2405,
+      "isPeak": false
+    },
+    {
+      "frame": 108,
+      "sec": 3.6,
+      "rms": 0.5848,
+      "bass": 0.443,
+      "subBass": 0.3164,
+      "vocal": 0.2433,
+      "isPeak": false
+    },
+    {
+      "frame": 109,
+      "sec": 3.6333,
+      "rms": 0.5458,
+      "bass": 0.3877,
+      "subBass": 0.2577,
+      "vocal": 0.2487,
+      "isPeak": false
+    },
+    {
+      "frame": 110,
+      "sec": 3.6667,
+      "rms": 0.5172,
+      "bass": 0.3468,
+      "subBass": 0.2258,
+      "vocal": 0.2565,
+      "isPeak": false
+    },
+    {
+      "frame": 111,
+      "sec": 3.7,
+      "rms": 0.503,
+      "bass": 0.3262,
+      "subBass": 0.2164,
+      "vocal": 0.2666,
+      "isPeak": false
+    },
+    {
+      "frame": 112,
+      "sec": 3.7333,
+      "rms": 0.5051,
+      "bass": 0.3285,
+      "subBass": 0.2173,
+      "vocal": 0.2791,
+      "isPeak": false
+    },
+    {
+      "frame": 113,
+      "sec": 3.7667,
+      "rms": 0.5235,
+      "bass": 0.3535,
+      "subBass": 0.2302,
+      "vocal": 0.2937,
+      "isPeak": false
+    },
+    {
+      "frame": 114,
+      "sec": 3.8,
+      "rms": 0.5558,
+      "bass": 0.398,
+      "subBass": 0.2666,
+      "vocal": 0.3103,
+      "isPeak": false
+    },
+    {
+      "frame": 115,
+      "sec": 3.8333,
+      "rms": 0.5977,
+      "bass": 0.4561,
+      "subBass": 0.3297,
+      "vocal": 0.3287,
+      "isPeak": false
+    },
+    {
+      "frame": 116,
+      "sec": 3.8667,
+      "rms": 0.6441,
+      "bass": 0.5204,
+      "subBass": 0.4141,
+      "vocal": 0.3488,
+      "isPeak": false
+    },
+    {
+      "frame": 117,
+      "sec": 3.9,
+      "rms": 0.6886,
+      "bass": 0.582,
+      "subBass": 0.5064,
+      "vocal": 0.3703,
+      "isPeak": false
+    },
+    {
+      "frame": 118,
+      "sec": 3.9333,
+      "rms": 0.7256,
+      "bass": 0.6331,
+      "subBass": 0.59,
+      "vocal": 0.3929,
+      "isPeak": false
+    },
+    {
+      "frame": 119,
+      "sec": 3.9667,
+      "rms": 0.7503,
+      "bass": 0.6671,
+      "subBass": 0.6484,
+      "vocal": 0.4165,
+      "isPeak": false
+    },
+    {
+      "frame": 120,
+      "sec": 4.0,
+      "rms": 0.7594,
+      "bass": 0.6792,
+      "subBass": 0.6695,
+      "vocal": 0.4407,
+      "isPeak": false
+    },
+    {
+      "frame": 121,
+      "sec": 4.0333,
+      "rms": 0.7519,
+      "bass": 0.6681,
+      "subBass": 0.6491,
+      "vocal": 0.4654,
+      "isPeak": false
+    },
+    {
+      "frame": 122,
+      "sec": 4.0667,
+      "rms": 0.7288,
+      "bass": 0.6353,
+      "subBass": 0.5914,
+      "vocal": 0.4903,
+      "isPeak": false
+    },
+    {
+      "frame": 123,
+      "sec": 4.1,
+      "rms": 0.6934,
+      "bass": 0.5852,
+      "subBass": 0.5086,
+      "vocal": 0.515,
+      "isPeak": false
+    },
+    {
+      "frame": 124,
+      "sec": 4.1333,
+      "rms": 0.6505,
+      "bass": 0.5246,
+      "subBass": 0.417,
+      "vocal": 0.5394,
+      "isPeak": false
+    },
+    {
+      "frame": 125,
+      "sec": 4.1667,
+      "rms": 0.6058,
+      "bass": 0.4614,
+      "subBass": 0.3333,
+      "vocal": 0.5632,
+      "isPeak": false
+    },
+    {
+      "frame": 126,
+      "sec": 4.2,
+      "rms": 0.5654,
+      "bass": 0.4044,
+      "subBass": 0.2709,
+      "vocal": 0.5861,
+      "isPeak": false
+    },
+    {
+      "frame": 127,
+      "sec": 4.2333,
+      "rms": 0.5348,
+      "bass": 0.361,
+      "subBass": 0.2352,
+      "vocal": 0.6079,
+      "isPeak": false
+    },
+    {
+      "frame": 128,
+      "sec": 4.2667,
+      "rms": 0.518,
+      "bass": 0.337,
+      "subBass": 0.2231,
+      "vocal": 0.6284,
+      "isPeak": false
+    },
+    {
+      "frame": 129,
+      "sec": 4.3,
+      "rms": 0.5175,
+      "bass": 0.3358,
+      "subBass": 0.223,
+      "vocal": 0.6473,
+      "isPeak": false
+    },
+    {
+      "frame": 130,
+      "sec": 4.3333,
+      "rms": 0.5334,
+      "bass": 0.3575,
+      "subBass": 0.2331,
+      "vocal": 0.6645,
+      "isPeak": false
+    },
+    {
+      "frame": 131,
+      "sec": 4.3667,
+      "rms": 0.5637,
+      "bass": 0.3995,
+      "subBass": 0.2658,
+      "vocal": 0.6797,
+      "isPeak": false
+    },
+    {
+      "frame": 132,
+      "sec": 4.4,
+      "rms": 0.6044,
+      "bass": 0.456,
+      "subBass": 0.3252,
+      "vocal": 0.6928,
+      "isPeak": false
+    },
+    {
+      "frame": 133,
+      "sec": 4.4333,
+      "rms": 0.6502,
+      "bass": 0.5197,
+      "subBass": 0.407,
+      "vocal": 0.7037,
+      "isPeak": false
+    },
+    {
+      "frame": 134,
+      "sec": 4.4667,
+      "rms": 0.6952,
+      "bass": 0.5823,
+      "subBass": 0.4994,
+      "vocal": 0.7123,
+      "isPeak": false
+    },
+    {
+      "frame": 135,
+      "sec": 4.5,
+      "rms": 0.7334,
+      "bass": 0.6353,
+      "subBass": 0.5852,
+      "vocal": 0.7184,
+      "isPeak": false
+    },
+    {
+      "frame": 136,
+      "sec": 4.5333,
+      "rms": 0.7599,
+      "bass": 0.6719,
+      "subBass": 0.648,
+      "vocal": 0.7221,
+      "isPeak": false
+    },
+    {
+      "frame": 137,
+      "sec": 4.5667,
+      "rms": 0.7712,
+      "bass": 0.6873,
+      "subBass": 0.675,
+      "vocal": 0.7232,
+      "isPeak": false
+    },
+    {
+      "frame": 138,
+      "sec": 4.6,
+      "rms": 0.7659,
+      "bass": 0.6795,
+      "subBass": 0.6605,
+      "vocal": 0.7218,
+      "isPeak": false
+    },
+    {
+      "frame": 139,
+      "sec": 4.6333,
+      "rms": 0.7449,
+      "bass": 0.6496,
+      "subBass": 0.6077,
+      "vocal": 0.7179,
+      "isPeak": false
+    },
+    {
+      "frame": 140,
+      "sec": 4.6667,
+      "rms": 0.7109,
+      "bass": 0.6016,
+      "subBass": 0.5273,
+      "vocal": 0.7115,
+      "isPeak": false
+    },
+    {
+      "frame": 141,
+      "sec": 4.7,
+      "rms": 0.6688,
+      "bass": 0.5421,
+      "subBass": 0.436,
+      "vocal": 0.7027,
+      "isPeak": false
+    },
+    {
+      "frame": 142,
+      "sec": 4.7333,
+      "rms": 0.624,
+      "bass": 0.479,
+      "subBass": 0.3506,
+      "vocal": 0.6917,
+      "isPeak": false
+    },
+    {
+      "frame": 143,
+      "sec": 4.7667,
+      "rms": 0.5826,
+      "bass": 0.4205,
+      "subBass": 0.2846,
+      "vocal": 0.6785,
+      "isPeak": false
+    },
+    {
+      "frame": 144,
+      "sec": 4.8,
+      "rms": 0.5504,
+      "bass": 0.375,
+      "subBass": 0.2453,
+      "vocal": 0.6633,
+      "isPeak": false
+    },
+    {
+      "frame": 145,
+      "sec": 4.8333,
+      "rms": 0.5317,
+      "bass": 0.3482,
+      "subBass": 0.2305,
+      "vocal": 0.6463,
+      "isPeak": false
+    },
+    {
+      "frame": 146,
+      "sec": 4.8667,
+      "rms": 0.529,
+      "bass": 0.3439,
+      "subBass": 0.2297,
+      "vocal": 0.6276,
+      "isPeak": false
+    },
+    {
+      "frame": 147,
+      "sec": 4.9,
+      "rms": 0.5428,
+      "bass": 0.3628,
+      "subBass": 0.2378,
+      "vocal": 0.6075,
+      "isPeak": false
+    },
+    {
+      "frame": 148,
+      "sec": 4.9333,
+      "rms": 0.5715,
+      "bass": 0.4023,
+      "subBass": 0.267,
+      "vocal": 0.5862,
+      "isPeak": false
+    },
+    {
+      "frame": 149,
+      "sec": 4.9667,
+      "rms": 0.6114,
+      "bass": 0.4577,
+      "subBass": 0.3231,
+      "vocal": 0.5639,
+      "isPeak": false
+    },
+    {
+      "frame": 150,
+      "sec": 5.0,
+      "rms": 0.6572,
+      "bass": 0.5212,
+      "subBass": 0.4027,
+      "vocal": 0.541,
+      "isPeak": false
+    },
+    {
+      "frame": 151,
+      "sec": 5.0333,
+      "rms": 0.7031,
+      "bass": 0.5848,
+      "subBass": 0.4946,
+      "vocal": 0.5176,
+      "isPeak": false
+    },
+    {
+      "frame": 152,
+      "sec": 5.0667,
+      "rms": 0.7432,
+      "bass": 0.6403,
+      "subBass": 0.5831,
+      "vocal": 0.4939,
+      "isPeak": false
+    },
+    {
+      "frame": 153,
+      "sec": 5.1,
+      "rms": 0.7721,
+      "bass": 0.6801,
+      "subBass": 0.6506,
+      "vocal": 0.4704,
+      "isPeak": false
+    },
+    {
+      "frame": 154,
+      "sec": 5.1333,
+      "rms": 0.7864,
+      "bass": 0.6993,
+      "subBass": 0.6837,
+      "vocal": 0.4472,
+      "isPeak": false
+    },
+    {
+      "frame": 155,
+      "sec": 5.1667,
+      "rms": 0.7842,
+      "bass": 0.6955,
+      "subBass": 0.6757,
+      "vocal": 0.4246,
+      "isPeak": false
+    },
+    {
+      "frame": 156,
+      "sec": 5.2,
+      "rms": 0.7661,
+      "bass": 0.6693,
+      "subBass": 0.6284,
+      "vocal": 0.4029,
+      "isPeak": false
+    },
+    {
+      "frame": 157,
+      "sec": 5.2333,
+      "rms": 0.7346,
+      "bass": 0.6244,
+      "subBass": 0.552,
+      "vocal": 0.3824,
+      "isPeak": false
+    },
+    {
+      "frame": 158,
+      "sec": 5.2667,
+      "rms": 0.6941,
+      "bass": 0.5668,
+      "subBass": 0.4617,
+      "vocal": 0.3631,
+      "isPeak": false
+    },
+    {
+      "frame": 159,
+      "sec": 5.3,
+      "rms": 0.6503,
+      "bass": 0.5045,
+      "subBass": 0.3752,
+      "vocal": 0.3455,
+      "isPeak": false
+    },
+    {
+      "frame": 160,
+      "sec": 5.3333,
+      "rms": 0.6093,
+      "bass": 0.4461,
+      "subBass": 0.3068,
+      "vocal": 0.3298,
+      "isPeak": false
+    },
+    {
+      "frame": 161,
+      "sec": 5.3667,
+      "rms": 0.5765,
+      "bass": 0.3991,
+      "subBass": 0.2643,
+      "vocal": 0.3159,
+      "isPeak": false
+    },
+    {
+      "frame": 162,
+      "sec": 5.4,
+      "rms": 0.5568,
+      "bass": 0.3705,
+      "subBass": 0.2474,
+      "vocal": 0.3043,
+      "isPeak": false
+    },
+    {
+      "frame": 163,
+      "sec": 5.4333,
+      "rms": 0.5531,
+      "bass": 0.364,
+      "subBass": 0.2464,
+      "vocal": 0.2951,
+      "isPeak": false
+    },
+    {
+      "frame": 164,
+      "sec": 5.4667,
+      "rms": 0.566,
+      "bass": 0.3809,
+      "subBass": 0.2536,
+      "vocal": 0.2882,
+      "isPeak": false
+    },
+    {
+      "frame": 165,
+      "sec": 5.5,
+      "rms": 0.5942,
+      "bass": 0.4191,
+      "subBass": 0.2803,
+      "vocal": 0.2839,
+      "isPeak": false
+    },
+    {
+      "frame": 166,
+      "sec": 5.5333,
+      "rms": 0.6342,
+      "bass": 0.4738,
+      "subBass": 0.3335,
+      "vocal": 0.2823,
+      "isPeak": false
+    },
+    {
+      "frame": 167,
+      "sec": 5.5667,
+      "rms": 0.6813,
+      "bass": 0.5382,
+      "subBass": 0.4116,
+      "vocal": 0.2833,
+      "isPeak": false
+    },
+    {
+      "frame": 168,
+      "sec": 5.6,
+      "rms": 0.7292,
+      "bass": 0.6038,
+      "subBass": 0.5039,
+      "vocal": 0.2871,
+      "isPeak": false
+    },
+    {
+      "frame": 169,
+      "sec": 5.6333,
+      "rms": 0.7721,
+      "bass": 0.6623,
+      "subBass": 0.595,
+      "vocal": 0.2935,
+      "isPeak": false
+    },
+    {
+      "frame": 170,
+      "sec": 5.6667,
+      "rms": 0.8048,
+      "bass": 0.7065,
+      "subBass": 0.668,
+      "vocal": 0.3026,
+      "isPeak": false
+    },
+    {
+      "frame": 171,
+      "sec": 5.7,
+      "rms": 0.8232,
+      "bass": 0.7305,
+      "subBass": 0.7079,
+      "vocal": 0.3144,
+      "isPeak": false
+    },
+    {
+      "frame": 172,
+      "sec": 5.7333,
+      "rms": 0.8254,
+      "bass": 0.7317,
+      "subBass": 0.7073,
+      "vocal": 0.3286,
+      "isPeak": false
+    },
+    {
+      "frame": 173,
+      "sec": 5.7667,
+      "rms": 0.8114,
+      "bass": 0.7103,
+      "subBass": 0.6666,
+      "vocal": 0.3453,
+      "isPeak": false
+    },
+    {
+      "frame": 174,
+      "sec": 5.8,
+      "rms": 0.7837,
+      "bass": 0.6695,
+      "subBass": 0.5949,
+      "vocal": 0.3642,
+      "isPeak": false
+    },
+    {
+      "frame": 175,
+      "sec": 5.8333,
+      "rms": 0.7464,
+      "bass": 0.6153,
+      "subBass": 0.5073,
+      "vocal": 0.3852,
+      "isPeak": false
+    },
+    {
+      "frame": 176,
+      "sec": 5.8667,
+      "rms": 0.7048,
+      "bass": 0.5549,
+      "subBass": 0.4206,
+      "vocal": 0.4082,
+      "isPeak": false
+    },
+    {
+      "frame": 177,
+      "sec": 5.9,
+      "rms": 0.6652,
+      "bass": 0.4973,
+      "subBass": 0.3505,
+      "vocal": 0.4328,
+      "isPeak": false
+    },
+    {
+      "frame": 178,
+      "sec": 5.9333,
+      "rms": 0.6332,
+      "bass": 0.4504,
+      "subBass": 0.3058,
+      "vocal": 0.459,
+      "isPeak": false
+    },
+    {
+      "frame": 179,
+      "sec": 5.9667,
+      "rms": 0.6137,
+      "bass": 0.4207,
+      "subBass": 0.2872,
+      "vocal": 0.4865,
+      "isPeak": false
+    },
+    {
+      "frame": 180,
+      "sec": 6.0,
+      "rms": 0.6098,
+      "bass": 0.413,
+      "subBass": 0.2865,
+      "vocal": 0.515,
+      "isPeak": false
+    },
+    {
+      "frame": 181,
+      "sec": 6.0333,
+      "rms": 0.6227,
+      "bass": 0.4285,
+      "subBass": 0.2936,
+      "vocal": 0.5442,
+      "isPeak": false
+    },
+    {
+      "frame": 182,
+      "sec": 6.0667,
+      "rms": 0.6512,
+      "bass": 0.4659,
+      "subBass": 0.3185,
+      "vocal": 0.574,
+      "isPeak": false
+    },
+    {
+      "frame": 183,
+      "sec": 6.1,
+      "rms": 0.6921,
+      "bass": 0.5206,
+      "subBass": 0.3695,
+      "vocal": 0.604,
+      "isPeak": false
+    },
+    {
+      "frame": 184,
+      "sec": 6.1333,
+      "rms": 0.7406,
+      "bass": 0.5859,
+      "subBass": 0.4459,
+      "vocal": 0.6339,
+      "isPeak": false
+    },
+    {
+      "frame": 185,
+      "sec": 6.1667,
+      "rms": 0.7912,
+      "bass": 0.654,
+      "subBass": 0.5388,
+      "vocal": 0.6636,
+      "isPeak": false
+    },
+    {
+      "frame": 186,
+      "sec": 6.2,
+      "rms": 0.8373,
+      "bass": 0.7159,
+      "subBass": 0.6327,
+      "vocal": 0.6927,
+      "isPeak": false
+    },
+    {
+      "frame": 187,
+      "sec": 6.2333,
+      "rms": 0.8738,
+      "bass": 0.7642,
+      "subBass": 0.7106,
+      "vocal": 0.7209,
+      "isPeak": false
+    },
+    {
+      "frame": 188,
+      "sec": 6.2667,
+      "rms": 0.8965,
+      "bass": 0.7932,
+      "subBass": 0.7575,
+      "vocal": 0.7481,
+      "isPeak": false
+    },
+    {
+      "frame": 189,
+      "sec": 6.3,
+      "rms": 0.9029,
+      "bass": 0.7994,
+      "subBass": 0.7642,
+      "vocal": 0.774,
+      "isPeak": false
+    },
+    {
+      "frame": 190,
+      "sec": 6.3333,
+      "rms": 0.893,
+      "bass": 0.7827,
+      "subBass": 0.7302,
+      "vocal": 0.7982,
+      "isPeak": false
+    },
+    {
+      "frame": 191,
+      "sec": 6.3667,
+      "rms": 0.8688,
+      "bass": 0.7459,
+      "subBass": 0.6633,
+      "vocal": 0.8208,
+      "isPeak": false
+    },
+    {
+      "frame": 192,
+      "sec": 6.4,
+      "rms": 0.8341,
+      "bass": 0.6945,
+      "subBass": 0.578,
+      "vocal": 0.8414,
+      "isPeak": false
+    },
+    {
+      "frame": 193,
+      "sec": 6.4333,
+      "rms": 0.7943,
+      "bass": 0.636,
+      "subBass": 0.4915,
+      "vocal": 0.215,
+      "isPeak": false
+    },
+    {
+      "frame": 194,
+      "sec": 6.4667,
+      "rms": 0.7553,
+      "bass": 0.5785,
+      "subBass": 0.4191,
+      "vocal": 0.219,
+      "isPeak": false
+    },
+    {
+      "frame": 195,
+      "sec": 6.5,
+      "rms": 0.7231,
+      "bass": 0.5306,
+      "subBass": 0.3714,
+      "vocal": 0.2225,
+      "isPeak": false
+    },
+    {
+      "frame": 196,
+      "sec": 6.5333,
+      "rms": 0.7026,
+      "bass": 0.4991,
+      "subBass": 0.3502,
+      "vocal": 0.2253,
+      "isPeak": false
+    },
+    {
+      "frame": 197,
+      "sec": 6.5667,
+      "rms": 0.6971,
+      "bass": 0.4888,
+      "subBass": 0.3484,
+      "vocal": 0.2275,
+      "isPeak": false
+    },
+    {
+      "frame": 198,
+      "sec": 6.6,
+      "rms": 0.7082,
+      "bass": 0.5016,
+      "subBass": 0.3545,
+      "vocal": 0.229,
+      "isPeak": false
+    },
+    {
+      "frame": 199,
+      "sec": 6.6333,
+      "rms": 0.7349,
+      "bass": 0.5364,
+      "subBass": 0.3765,
+      "vocal": 0.2299,
+      "isPeak": false
+    },
+    {
+      "frame": 200,
+      "sec": 6.6667,
+      "rms": 0.7746,
+      "bass": 0.5893,
+      "subBass": 0.4239,
+      "vocal": 0.2301,
+      "isPeak": false
+    },
+    {
+      "frame": 201,
+      "sec": 6.7,
+      "rms": 0.8223,
+      "bass": 0.6536,
+      "subBass": 0.4971,
+      "vocal": 0.9188,
+      "isPeak": true
+    },
+    {
+      "frame": 202,
+      "sec": 6.7333,
+      "rms": 0.8724,
+      "bass": 0.7214,
+      "subBass": 0.5881,
+      "vocal": 0.9145,
+      "isPeak": true
+    },
+    {
+      "frame": 203,
+      "sec": 6.7667,
+      "rms": 0.919,
+      "bass": 0.7844,
+      "subBass": 0.6828,
+      "vocal": 0.9079,
+      "isPeak": true
+    },
+    {
+      "frame": 204,
+      "sec": 6.8,
+      "rms": 0.9563,
+      "bass": 0.8344,
+      "subBass": 0.7635,
+      "vocal": 0.8989,
+      "isPeak": true
+    },
+    {
+      "frame": 205,
+      "sec": 6.8333,
+      "rms": 0.98,
+      "bass": 0.8655,
+      "subBass": 0.8148,
+      "vocal": 0.8877,
+      "isPeak": true
+    },
+    {
+      "frame": 206,
+      "sec": 6.8667,
+      "rms": 0.9875,
+      "bass": 0.8739,
+      "subBass": 0.8267,
+      "vocal": 0.8745,
+      "isPeak": true
+    },
+    {
+      "frame": 207,
+      "sec": 6.9,
+      "rms": 0.9781,
+      "bass": 0.8591,
+      "subBass": 0.7972,
+      "vocal": 0.8594,
+      "isPeak": true
+    },
+    {
+      "frame": 208,
+      "sec": 6.9333,
+      "rms": 0.9538,
+      "bass": 0.8234,
+      "subBass": 0.7331,
+      "vocal": 0.8427,
+      "isPeak": true
+    },
+    {
+      "frame": 209,
+      "sec": 6.9667,
+      "rms": 0.918,
+      "bass": 0.7717,
+      "subBass": 0.6478,
+      "vocal": 0.8245,
+      "isPeak": true
+    },
+    {
+      "frame": 210,
+      "sec": 7.0,
+      "rms": 0.876,
+      "bass": 0.7117,
+      "subBass": 0.5588,
+      "vocal": 0.8051,
+      "isPeak": true
+    },
+    {
+      "frame": 211,
+      "sec": 7.0333,
+      "rms": 0.8338,
+      "bass": 0.6514,
+      "subBass": 0.482,
+      "vocal": 0.7847,
+      "isPeak": true
+    },
+    {
+      "frame": 212,
+      "sec": 7.0667,
+      "rms": 0.7971,
+      "bass": 0.599,
+      "subBass": 0.4283,
+      "vocal": 0.7635,
+      "isPeak": true
+    },
+    {
+      "frame": 213,
+      "sec": 7.1,
+      "rms": 0.7713,
+      "bass": 0.562,
+      "subBass": 0.4013,
+      "vocal": 0.7418,
+      "isPeak": true
+    },
+    {
+      "frame": 214,
+      "sec": 7.1333,
+      "rms": 0.7599,
+      "bass": 0.5455,
+      "subBass": 0.3952,
+      "vocal": 0.7199,
+      "isPeak": true
+    },
+    {
+      "frame": 215,
+      "sec": 7.1667,
+      "rms": 0.7646,
+      "bass": 0.5518,
+      "subBass": 0.3977,
+      "vocal": 0.698,
+      "isPeak": true
+    },
+    {
+      "frame": 216,
+      "sec": 7.2,
+      "rms": 0.7851,
+      "bass": 0.5802,
+      "subBass": 0.4139,
+      "vocal": 0.6763,
+      "isPeak": true
+    },
+    {
+      "frame": 217,
+      "sec": 7.2333,
+      "rms": 0.8186,
+      "bass": 0.6271,
+      "subBass": 0.4544,
+      "vocal": 0.6552,
+      "isPeak": true
+    },
+    {
+      "frame": 218,
+      "sec": 7.2667,
+      "rms": 0.8608,
+      "bass": 0.6865,
+      "subBass": 0.5213,
+      "vocal": 0.6348,
+      "isPeak": true
+    },
+    {
+      "frame": 219,
+      "sec": 7.3,
+      "rms": 0.906,
+      "bass": 0.7503,
+      "subBass": 0.6074,
+      "vocal": 0.6153,
+      "isPeak": true
+    },
+    {
+      "frame": 220,
+      "sec": 7.3333,
+      "rms": 0.9483,
+      "bass": 0.8101,
+      "subBass": 0.6991,
+      "vocal": 0.5971,
+      "isPeak": true
+    },
+    {
+      "frame": 221,
+      "sec": 7.3667,
+      "rms": 0.9819,
+      "bass": 0.8581,
+      "subBass": 0.7795,
+      "vocal": 0.5802,
+      "isPeak": true
+    },
+    {
+      "frame": 222,
+      "sec": 7.4,
+      "rms": 1.0,
+      "bass": 0.8876,
+      "subBass": 0.8321,
+      "vocal": 0.5649,
+      "isPeak": true
+    },
+    {
+      "frame": 223,
+      "sec": 7.4333,
+      "rms": 1.0,
+      "bass": 0.8947,
+      "subBass": 0.8462,
+      "vocal": 0.5514,
+      "isPeak": true
+    },
+    {
+      "frame": 224,
+      "sec": 7.4667,
+      "rms": 0.9935,
+      "bass": 0.8783,
+      "subBass": 0.8185,
+      "vocal": 0.5397,
+      "isPeak": true
+    },
+    {
+      "frame": 225,
+      "sec": 7.5,
+      "rms": 0.9651,
+      "bass": 0.8403,
+      "subBass": 0.7547,
+      "vocal": 0.53,
+      "isPeak": true
+    },
+    {
+      "frame": 226,
+      "sec": 7.5333,
+      "rms": 0.9246,
+      "bass": 0.7856,
+      "subBass": 0.6677,
+      "vocal": 0.5225,
+      "isPeak": true
+    },
+    {
+      "frame": 227,
+      "sec": 7.5667,
+      "rms": 0.8769,
+      "bass": 0.721,
+      "subBass": 0.5738,
+      "vocal": 0.517,
+      "isPeak": true
+    },
+    {
+      "frame": 228,
+      "sec": 7.6,
+      "rms": 0.828,
+      "bass": 0.6551,
+      "subBass": 0.4903,
+      "vocal": 0.5138,
+      "isPeak": true
+    },
+    {
+      "frame": 229,
+      "sec": 7.6333,
+      "rms": 0.7839,
+      "bass": 0.596,
+      "subBass": 0.4289,
+      "vocal": 0.5129,
+      "isPeak": true
+    },
+    {
+      "frame": 230,
+      "sec": 7.6667,
+      "rms": 0.7498,
+      "bass": 0.5511,
+      "subBass": 0.394,
+      "vocal": 0.5142,
+      "isPeak": true
+    },
+    {
+      "frame": 231,
+      "sec": 7.7,
+      "rms": 0.7299,
+      "bass": 0.5262,
+      "subBass": 0.3814,
+      "vocal": 0.5176,
+      "isPeak": true
+    },
+    {
+      "frame": 232,
+      "sec": 7.7333,
+      "rms": 0.7259,
+      "bass": 0.5239,
+      "subBass": 0.3789,
+      "vocal": 0.5233,
+      "isPeak": true
+    },
+    {
+      "frame": 233,
+      "sec": 7.7667,
+      "rms": 0.7379,
+      "bass": 0.5442,
+      "subBass": 0.3881,
+      "vocal": 0.531,
+      "isPeak": true
+    },
+    {
+      "frame": 234,
+      "sec": 7.8,
+      "rms": 0.7635,
+      "bass": 0.5836,
+      "subBass": 0.4208,
+      "vocal": 0.5406,
+      "isPeak": true
+    },
+    {
+      "frame": 235,
+      "sec": 7.8333,
+      "rms": 0.7986,
+      "bass": 0.6364,
+      "subBass": 0.4799,
+      "vocal": 0.552,
+      "isPeak": true
+    },
+    {
+      "frame": 236,
+      "sec": 7.8667,
+      "rms": 0.8377,
+      "bass": 0.6952,
+      "subBass": 0.5602,
+      "vocal": 0.5652,
+      "isPeak": true
+    },
+    {
+      "frame": 237,
+      "sec": 7.9,
+      "rms": 0.8748,
+      "bass": 0.7511,
+      "subBass": 0.6481,
+      "vocal": 0.5798,
+      "isPeak": true
+    },
+    {
+      "frame": 238,
+      "sec": 7.9333,
+      "rms": 0.9041,
+      "bass": 0.7963,
+      "subBass": 0.7272,
+      "vocal": 0.5958,
+      "isPeak": true
+    },
+    {
+      "frame": 239,
+      "sec": 7.9667,
+      "rms": 0.9208,
+      "bass": 0.8242,
+      "subBass": 0.781,
+      "vocal": 0.6129,
+      "isPeak": true
+    },
+    {
+      "frame": 240,
+      "sec": 8.0,
+      "rms": 0.9218,
+      "bass": 0.8301,
+      "subBass": 0.7973,
+      "vocal": 0.6309,
+      "isPeak": true
+    },
+    {
+      "frame": 241,
+      "sec": 8.0333,
+      "rms": 0.9061,
+      "bass": 0.8126,
+      "subBass": 0.7721,
+      "vocal": 0.6495,
+      "isPeak": true
+    },
+    {
+      "frame": 242,
+      "sec": 8.0667,
+      "rms": 0.8746,
+      "bass": 0.7732,
+      "subBass": 0.7093,
+      "vocal": 0.6686,
+      "isPeak": true
+    },
+    {
+      "frame": 243,
+      "sec": 8.1,
+      "rms": 0.8306,
+      "bass": 0.7165,
+      "subBass": 0.6214,
+      "vocal": 0.6878,
+      "isPeak": true
+    },
+    {
+      "frame": 244,
+      "sec": 8.1333,
+      "rms": 0.779,
+      "bass": 0.6491,
+      "subBass": 0.5247,
+      "vocal": 0.707,
+      "isPeak": true
+    },
+    {
+      "frame": 245,
+      "sec": 8.1667,
+      "rms": 0.7254,
+      "bass": 0.5791,
+      "subBass": 0.4357,
+      "vocal": 0.7259,
+      "isPeak": true
+    },
+    {
+      "frame": 246,
+      "sec": 8.2,
+      "rms": 0.6762,
+      "bass": 0.5151,
+      "subBass": 0.368,
+      "vocal": 0.7442,
+      "isPeak": true
+    },
+    {
+      "frame": 247,
+      "sec": 8.2333,
+      "rms": 0.6366,
+      "bass": 0.4647,
+      "subBass": 0.3269,
+      "vocal": 0.7617,
+      "isPeak": true
+    },
+    {
+      "frame": 248,
+      "sec": 8.2667,
+      "rms": 0.6107,
+      "bass": 0.4337,
+      "subBass": 0.3093,
+      "vocal": 0.7783,
+      "isPeak": true
+    },
+    {
+      "frame": 249,
+      "sec": 8.3,
+      "rms": 0.6011,
+      "bass": 0.4254,
+      "subBass": 0.3038,
+      "vocal": 0.7935,
+      "isPeak": true
+    },
+    {
+      "frame": 250,
+      "sec": 8.3333,
+      "rms": 0.6079,
+      "bass": 0.44,
+      "subBass": 0.3085,
+      "vocal": 0.8073,
+      "isPeak": true
+    },
+    {
+      "frame": 251,
+      "sec": 8.3667,
+      "rms": 0.6291,
+      "bass": 0.4748,
+      "subBass": 0.3357,
+      "vocal": 0.8194,
+      "isPeak": true
+    },
+    {
+      "frame": 252,
+      "sec": 8.4,
+      "rms": 0.6606,
+      "bass": 0.5242,
+      "subBass": 0.3896,
+      "vocal": 0.8297,
+      "isPeak": true
+    },
+    {
+      "frame": 253,
+      "sec": 8.4333,
+      "rms": 0.6973,
+      "bass": 0.5807,
+      "subBass": 0.4659,
+      "vocal": 0.838,
+      "isPeak": true
+    },
+    {
+      "frame": 254,
+      "sec": 8.4667,
+      "rms": 0.7332,
+      "bass": 0.6362,
+      "subBass": 0.5527,
+      "vocal": 0.8442,
+      "isPeak": true
+    },
+    {
+      "frame": 255,
+      "sec": 8.5,
+      "rms": 0.7623,
+      "bass": 0.6821,
+      "subBass": 0.6331,
+      "vocal": 0.8481,
+      "isPeak": true
+    },
+    {
+      "frame": 256,
+      "sec": 8.5333,
+      "rms": 0.7798,
+      "bass": 0.7117,
+      "subBass": 0.6905,
+      "vocal": 0.8497,
+      "isPeak": true
+    },
+    {
+      "frame": 257,
+      "sec": 8.5667,
+      "rms": 0.7822,
+      "bass": 0.7201,
+      "subBass": 0.7121,
+      "vocal": 0.8489,
+      "isPeak": true
+    },
+    {
+      "frame": 258,
+      "sec": 8.6,
+      "rms": 0.768,
+      "bass": 0.7054,
+      "subBass": 0.6923,
+      "vocal": 0.8456,
+      "isPeak": true
+    },
+    {
+      "frame": 259,
+      "sec": 8.6333,
+      "rms": 0.7382,
+      "bass": 0.6686,
+      "subBass": 0.6342,
+      "vocal": 0.8398,
+      "isPeak": true
+    },
+    {
+      "frame": 260,
+      "sec": 8.6667,
+      "rms": 0.6955,
+      "bass": 0.6138,
+      "subBass": 0.5486,
+      "vocal": 0.8316,
+      "isPeak": true
+    },
+    {
+      "frame": 261,
+      "sec": 8.7,
+      "rms": 0.6447,
+      "bass": 0.5475,
+      "subBass": 0.4521,
+      "vocal": 0.821,
+      "isPeak": true
+    },
+    {
+      "frame": 262,
+      "sec": 8.7333,
+      "rms": 0.5915,
+      "bass": 0.4778,
+      "subBass": 0.3616,
+      "vocal": 0.8081,
+      "isPeak": true
+    },
+    {
+      "frame": 263,
+      "sec": 8.7667,
+      "rms": 0.5416,
+      "bass": 0.4127,
+      "subBass": 0.2905,
+      "vocal": 0.7928,
+      "isPeak": true
+    },
+    {
+      "frame": 264,
+      "sec": 8.8,
+      "rms": 0.5011,
+      "bass": 0.3607,
+      "subBass": 0.2462,
+      "vocal": 0.7755,
+      "isPeak": true
+    },
+    {
+      "frame": 265,
+      "sec": 8.8333,
+      "rms": 0.4741,
+      "bass": 0.3275,
+      "subBass": 0.2265,
+      "vocal": 0.7561,
+      "isPeak": false
+    },
+    {
+      "frame": 266,
+      "sec": 8.8667,
+      "rms": 0.4633,
+      "bass": 0.3169,
+      "subBass": 0.2208,
+      "vocal": 0.7348,
+      "isPeak": false
+    },
+    {
+      "frame": 267,
+      "sec": 8.9,
+      "rms": 0.4691,
+      "bass": 0.3295,
+      "subBass": 0.2242,
+      "vocal": 0.7119,
+      "isPeak": false
+    },
+    {
+      "frame": 268,
+      "sec": 8.9333,
+      "rms": 0.4899,
+      "bass": 0.3629,
+      "subBass": 0.2486,
+      "vocal": 0.6876,
+      "isPeak": false
+    },
+    {
+      "frame": 269,
+      "sec": 8.9667,
+      "rms": 0.522,
+      "bass": 0.4122,
+      "subBass": 0.3001,
+      "vocal": 0.6619,
+      "isPeak": false
+    },
+    {
+      "frame": 270,
+      "sec": 9.0,
+      "rms": 0.5602,
+      "bass": 0.4697,
+      "subBass": 0.375,
+      "vocal": 0.6353,
+      "isPeak": false
+    },
+    {
+      "frame": 271,
+      "sec": 9.0333,
+      "rms": 0.5984,
+      "bass": 0.5274,
+      "subBass": 0.4625,
+      "vocal": 0.6079,
+      "isPeak": false
+    },
+    {
+      "frame": 272,
+      "sec": 9.0667,
+      "rms": 0.631,
+      "bass": 0.5771,
+      "subBass": 0.5465,
+      "vocal": 0.5799,
+      "isPeak": false
+    },
+    {
+      "frame": 273,
+      "sec": 9.1,
+      "rms": 0.6526,
+      "bass": 0.6111,
+      "subBass": 0.6095,
+      "vocal": 0.5516,
+      "isPeak": false
+    },
+    {
+      "frame": 274,
+      "sec": 9.1333,
+      "rms": 0.6595,
+      "bass": 0.6247,
+      "subBass": 0.6383,
+      "vocal": 0.5234,
+      "isPeak": false
+    },
+    {
+      "frame": 275,
+      "sec": 9.1667,
+      "rms": 0.6501,
+      "bass": 0.6152,
+      "subBass": 0.626,
+      "vocal": 0.4954,
+      "isPeak": false
+    },
+    {
+      "frame": 276,
+      "sec": 9.2,
+      "rms": 0.6248,
+      "bass": 0.5835,
+      "subBass": 0.5744,
+      "vocal": 0.4679,
+      "isPeak": false
+    },
+    {
+      "frame": 277,
+      "sec": 9.2333,
+      "rms": 0.5863,
+      "bass": 0.5331,
+      "subBass": 0.4938,
+      "vocal": 0.4412,
+      "isPeak": false
+    },
+    {
+      "frame": 278,
+      "sec": 9.2667,
+      "rms": 0.5387,
+      "bass": 0.47,
+      "subBass": 0.3993,
+      "vocal": 0.4155,
+      "isPeak": false
+    },
+    {
+      "frame": 279,
+      "sec": 9.3,
+      "rms": 0.4879,
+      "bass": 0.4023,
+      "subBass": 0.3087,
+      "vocal": 0.3911,
+      "isPeak": false
+    },
+    {
+      "frame": 280,
+      "sec": 9.3333,
+      "rms": 0.44,
+      "bass": 0.3385,
+      "subBass": 0.2361,
+      "vocal": 0.092,
+      "isPeak": false
+    },
+    {
+      "frame": 281,
+      "sec": 9.3667,
+      "rms": 0.4003,
+      "bass": 0.2862,
+      "subBass": 0.1895,
+      "vocal": 0.0867,
+      "isPeak": false
+    },
+    {
+      "frame": 282,
+      "sec": 9.4,
+      "rms": 0.3738,
+      "bass": 0.2522,
+      "subBass": 0.1685,
+      "vocal": 0.0819,
+      "isPeak": false
+    },
+    {
+      "frame": 283,
+      "sec": 9.4333,
+      "rms": 0.3631,
+      "bass": 0.2404,
+      "subBass": 0.1635,
+      "vocal": 0.08,
+      "isPeak": false
+    },
+    {
+      "frame": 284,
+      "sec": 9.4667,
+      "rms": 0.3692,
+      "bass": 0.252,
+      "subBass": 0.1665,
+      "vocal": 0.08,
+      "isPeak": false
+    },
+    {
+      "frame": 285,
+      "sec": 9.5,
+      "rms": 0.3906,
+      "bass": 0.2848,
+      "subBass": 0.1892,
+      "vocal": 0.08,
+      "isPeak": false
+    },
+    {
+      "frame": 286,
+      "sec": 9.5333,
+      "rms": 0.4238,
+      "bass": 0.3342,
+      "subBass": 0.2383,
+      "vocal": 0.08,
+      "isPeak": false
+    },
+    {
+      "frame": 287,
+      "sec": 9.5667,
+      "rms": 0.464,
+      "bass": 0.3933,
+      "subBass": 0.3123,
+      "vocal": 0.08,
+      "isPeak": false
+    },
+    {
+      "frame": 288,
+      "sec": 9.6,
+      "rms": 0.505,
+      "bass": 0.4535,
+      "subBass": 0.4005,
+      "vocal": 0.08,
+      "isPeak": false
+    },
+    {
+      "frame": 289,
+      "sec": 9.6333,
+      "rms": 0.5411,
+      "bass": 0.5066,
+      "subBass": 0.4874,
+      "vocal": 0.08,
+      "isPeak": false
+    },
+    {
+      "frame": 290,
+      "sec": 9.6667,
+      "rms": 0.5668,
+      "bass": 0.5453,
+      "subBass": 0.5562,
+      "vocal": 0.08,
+      "isPeak": false
+    },
+    {
+      "frame": 291,
+      "sec": 9.7,
+      "rms": 0.5782,
+      "bass": 0.5639,
+      "subBass": 0.5919,
+      "vocal": 0.08,
+      "isPeak": false
+    },
+    {
+      "frame": 292,
+      "sec": 9.7333,
+      "rms": 0.5734,
+      "bass": 0.5596,
+      "subBass": 0.5871,
+      "vocal": 0.08,
+      "isPeak": false
+    },
+    {
+      "frame": 293,
+      "sec": 9.7667,
+      "rms": 0.5523,
+      "bass": 0.5326,
+      "subBass": 0.542,
+      "vocal": 0.08,
+      "isPeak": false
+    },
+    {
+      "frame": 294,
+      "sec": 9.8,
+      "rms": 0.5175,
+      "bass": 0.4863,
+      "subBass": 0.4661,
+      "vocal": 0.08,
+      "isPeak": false
+    },
+    {
+      "frame": 295,
+      "sec": 9.8333,
+      "rms": 0.473,
+      "bass": 0.4264,
+      "subBass": 0.374,
+      "vocal": 0.08,
+      "isPeak": false
+    },
+    {
+      "frame": 296,
+      "sec": 9.8667,
+      "rms": 0.4241,
+      "bass": 0.3603,
+      "subBass": 0.2829,
+      "vocal": 0.08,
+      "isPeak": false
+    },
+    {
+      "frame": 297,
+      "sec": 9.9,
+      "rms": 0.3772,
+      "bass": 0.2969,
+      "subBass": 0.2084,
+      "vocal": 0.0823,
+      "isPeak": false
+    },
+    {
+      "frame": 298,
+      "sec": 9.9333,
+      "rms": 0.3379,
+      "bass": 0.2441,
+      "subBass": 0.1592,
+      "vocal": 0.087,
+      "isPeak": false
+    },
+    {
+      "frame": 299,
+      "sec": 9.9667,
+      "rms": 0.3109,
+      "bass": 0.2086,
+      "subBass": 0.136,
+      "vocal": 0.092,
+      "isPeak": false
+    }
+  ],
+  "phrases": [
+    {
+      "startSec": 0.4,
+      "endSec": 3.2,
+      "startFrame30": 12,
+      "endFrame30": 96,
+      "startFrame60": 24,
+      "endFrame60": 192,
+      "text": "Ship the build while the city sleeps",
+      "subPhrases": [
+        {
+          "startSec": 0.4,
+          "endSec": 1.75,
+          "startFrame30": 12,
+          "endFrame30": 52,
+          "text": "Ship the build"
+        },
+        {
+          "startSec": 1.8,
+          "endSec": 3.2,
+          "startFrame30": 54,
+          "endFrame30": 96,
+          "text": "while the city sleeps"
+        }
+      ]
+    },
+    {
+      "startSec": 3.5,
+      "endSec": 6.4,
+      "startFrame30": 105,
+      "endFrame30": 192,
+      "startFrame60": 210,
+      "endFrame60": 384,
+      "text": "Every frame locked right to the beat",
+      "subPhrases": [
+        {
+          "startSec": 3.5,
+          "endSec": 4.9,
+          "startFrame30": 105,
+          "endFrame30": 147,
+          "text": "Every frame locked"
+        },
+        {
+          "startSec": 4.95,
+          "endSec": 6.4,
+          "startFrame30": 148,
+          "endFrame30": 192,
+          "text": "right to the beat"
+        }
+      ]
+    },
+    {
+      "startSec": 6.7,
+      "endSec": 9.3,
+      "startFrame30": 201,
+      "endFrame30": 279,
+      "startFrame60": 402,
+      "endFrame60": 558,
+      "text": "Render crisp 9:16 straight to MP4",
+      "subPhrases": [
+        {
+          "startSec": 6.7,
+          "endSec": 8.0,
+          "startFrame30": 201,
+          "endFrame30": 240,
+          "text": "Render crisp 9:16"
+        },
+        {
+          "startSec": 8.05,
+          "endSec": 9.3,
+          "startFrame30": 241,
+          "endFrame30": 279,
+          "text": "straight to MP4"
+        }
+      ]
+    }
+  ]
+}

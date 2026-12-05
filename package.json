@@ -1,0 +1,52 @@
+{
+  "name": "skill-video-gen",
+  "version": "1.0.0",
+  "description": "Portable Remotion + Agent Skills video workspace for App UI Motion Graphics and Beat-Synced Music Videos",
+  "repository": {},
+  "license": "MIT",
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24"
+  },
+  "private": true,
+  "dependencies": {
+    "@react-three/fiber": "^9.8.2",
+    "@remotion/cli": "4.0.548",
+    "@remotion/effects": "4.0.548",
+    "@remotion/google-fonts": "4.0.548",
+    "@remotion/media": "4.0.548",
+    "@remotion/media-utils": "4.0.548",
+    "@remotion/three": "4.0.548",
+    "@remotion/transitions": "4.0.548",
+    "@types/three": "^0.187.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.548",
+    "three": "^0.187.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@remotion/eslint-config-flat": "4.0.548",
+    "@types/react": "19.3.0",
+    "@types/web": "0.0.166",
+    "eslint": "10.15.0",
+    "prettier": "3.8.1",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "dev": "remotion studio",
+    "studio": "remotion studio",
+    "build": "remotion bundle",
+    "compositions": "remotion compositions",
+    "upgrade": "remotion upgrade",
+    "lint": "eslint src && tsc",
+    "skills:sync": "node scripts/sync-skills.mjs",
+    "skills:sync:goal1": "node scripts/sync-skills.mjs --goal 1",
+    "skills:sync:goal2": "node scripts/sync-skills.mjs --goal 2",
+    "render:goal1": "remotion render Goal1AppUiReels out/goal1-app-ui-reels.mp4",
+    "render:goal1:wide": "remotion render Goal1AppUiWide out/goal1-app-ui-wide.mp4",
+    "render:goal2": "remotion render Goal2CodingLyrics out/goal2-coding-lyrics.mp4"
+  },
+  "allowScripts": {
+    "esbuild": false
+  }
+}
