@@ -4,7 +4,7 @@ interface WebpackContext {
 }
 
 interface ImportMeta {
-  webpackContext?: (
+  webpackContext: (
     request: string,
     options?: {
       recursive?: boolean;

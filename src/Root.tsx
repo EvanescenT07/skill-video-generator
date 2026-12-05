@@ -17,9 +17,6 @@ type LocalProjectEntry = {
 };
 
 const loadLocalProjectCompositions = (): readonly LocalProjectEntry[] => {
-  if (typeof import.meta.webpackContext !== "function") {
-    return [];
-  }
   const context = import.meta.webpackContext("./projects", {
     recursive: true,
     regExp: /^\.\/[^/]+\/compositions\.tsx$/,
