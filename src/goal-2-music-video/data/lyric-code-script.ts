@@ -1,4 +1,7 @@
-import { audioAnalysis } from "../utils/audio-math";
+import {
+  audioAnalysis,
+  getTotalFramesForFps,
+} from "../utils/audio-math";
 import type { AudioAnalysisData, PhraseEntry } from "../types/coding-lyrics";
 
 export type TokenRole = "keyword" | "fn" | "ident" | "punct" | "comment";
@@ -121,13 +124,24 @@ const isPhrasePeak = (
   return windowFrames > 0 && peakFrames / windowFrames >= 0.3;
 };
 
-const buildPhraseSegments = (phrase: PhraseEntry): readonly PhraseSegment[] => {
+const toFrameAtFps = (
+  sec: number,
+  fallbackFrame30: number,
+  fps: number,
+): number => (fps === 30 ? fallbackFrame30 : Math.round(sec * fps));
+
+const buildPhraseSegments = (
+  phrase: PhraseEntry,
+  fps: number,
+): readonly PhraseSegment[] => {
   const fullText = phrase.text;
+  const phraseStart = toFrameAtFps(phrase.startSec, phrase.startFrame30, fps);
+  const phraseEnd = toFrameAtFps(phrase.endSec, phrase.endFrame30, fps);
   if (!phrase.subPhrases || phrase.subPhrases.length === 0) {
     return [
       {
-        startFrame: phrase.startFrame30,
-        endFrame: Math.max(phrase.startFrame30 + 1, phrase.endFrame30),
+        startFrame: phraseStart,
+        endFrame: Math.max(phraseStart + 1, phraseEnd),
         charStart: 0,
         charEnd: fullText.length,
       },
@@ -160,9 +174,11 @@ const buildPhraseSegments = (phrase: PhraseEntry): readonly PhraseSegment[] => {
       charEnd = fullText.length;
     }
 
+    const subStart = toFrameAtFps(sub.startSec, sub.startFrame30, fps);
+    const subEnd = toFrameAtFps(sub.endSec, sub.endFrame30, fps);
     segments.push({
-      startFrame: sub.startFrame30,
-      endFrame: Math.max(sub.startFrame30 + 1, sub.endFrame30),
+      startFrame: subStart,
+      endFrame: Math.max(subStart + 1, subEnd),
       charStart,
       charEnd,
     });
@@ -174,11 +190,27 @@ const buildPhraseSegments = (phrase: PhraseEntry): readonly PhraseSegment[] => {
 
 export const buildCodeLines = (
   analysis: AudioAnalysisData = audioAnalysis,
+  fps = 30,
 ): readonly CodeLineSpec[] => {
+  const safeFps = Math.max(1, fps);
   const phrases = analysis.phrases;
-  const totalFrames = Math.max(30, analysis.totalFrames30);
+  const totalFrames = Math.max(
+    Math.round(safeFps),
+    getTotalFramesForFps(analysis, safeFps),
+  );
+  const scaleFrom30 = (frames30: number): number =>
+    safeFps === 30 ? frames30 : Math.round((frames30 / 30) * safeFps);
+
+  const setupMinFrames = scaleFrom30(8);
+  const defaultFirstStart = scaleFrom30(16);
+  const firstPhraseStart =
+    phrases.length > 0
+      ? toFrameAtFps(phrases[0].startSec, phrases[0].startFrame30, safeFps)
+      : defaultFirstStart;
   const firstStart =
-    phrases.length > 0 ? Math.max(8, phrases[0].startFrame30) : 16;
+    phrases.length > 0
+      ? Math.max(setupMinFrames, firstPhraseStart)
+      : defaultFirstStart;
 
   const lines: CodeLineSpec[] = [
     {
@@ -197,13 +229,15 @@ export const buildCodeLines = (
       lyricText: "",
       suffixText: "",
       startFrame: 0,
-      typeEndFrame: Math.min(8, firstStart - 1),
-      holdEndFrame: Math.max(8, firstStart - 1),
+      typeEndFrame: Math.min(setupMinFrames, firstStart - 1),
+      holdEndFrame: Math.max(setupMinFrames, firstStart - 1),
       isEmotionalPeak: false,
     },
   ];
 
   let lastHoldEnd = lines[0].holdEndFrame;
+  const outroTailMargin = scaleFrom30(18);
+  const outroTypeDuration = scaleFrom30(12);
 
   for (let idx = 0; idx < phrases.length; idx += 1) {
     const phrase = phrases[idx];
@@ -212,15 +246,28 @@ export const buildCodeLines = (
       ? PEAK_TEMPLATE
       : STATEMENT_TEMPLATES[idx % STATEMENT_TEMPLATES.length];
 
+    const phraseStart = toFrameAtFps(
+      phrase.startSec,
+      phrase.startFrame30,
+      safeFps,
+    );
+    const phraseEnd = toFrameAtFps(phrase.endSec, phrase.endFrame30, safeFps);
+
     const nextPhrase = idx + 1 < phrases.length ? phrases[idx + 1] : null;
     const isLastPhrase = nextPhrase === null;
-    const defaultOutroBudget = Math.max(phrase.endFrame30, totalFrames - 18);
+    const defaultOutroBudget = Math.max(
+      phraseEnd,
+      totalFrames - outroTailMargin,
+    );
+    const nextPhraseStart = nextPhrase
+      ? toFrameAtFps(nextPhrase.startSec, nextPhrase.startFrame30, safeFps)
+      : totalFrames;
     const holdEnd = isLastPhrase
       ? Math.min(totalFrames - 2, defaultOutroBudget)
-      : Math.max(phrase.endFrame30, nextPhrase.startFrame30 - 1);
+      : Math.max(phraseEnd, nextPhraseStart - 1);
 
-    const safeStart = Math.max(0, phrase.startFrame30);
-    const safeTypeEnd = Math.max(safeStart + 1, phrase.endFrame30);
+    const safeStart = Math.max(0, phraseStart);
+    const safeTypeEnd = Math.max(safeStart + 1, phraseEnd);
     const safeHoldEnd = Math.max(safeTypeEnd, holdEnd);
 
     lines.push({
@@ -234,7 +281,7 @@ export const buildCodeLines = (
       typeEndFrame: safeTypeEnd,
       holdEndFrame: safeHoldEnd,
       isEmotionalPeak: isPeak,
-      subSegments: buildPhraseSegments(phrase),
+      subSegments: buildPhraseSegments(phrase, safeFps),
     });
 
     lastHoldEnd = safeHoldEnd;
@@ -254,7 +301,7 @@ export const buildCodeLines = (
     lyricText: "",
     suffixText: "",
     startFrame: outroStart,
-    typeEndFrame: Math.min(totalFrames - 1, outroStart + 12),
+    typeEndFrame: Math.min(totalFrames - 1, outroStart + outroTypeDuration),
     holdEndFrame: totalFrames - 1,
     isEmotionalPeak: false,
   });

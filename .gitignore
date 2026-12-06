@@ -24,3 +24,8 @@ scripts/local/*
 props.json
 *.props.json
 lyrics.json
+public/fonts/*/
+public/fonts/*.ttf
+public/fonts/*.otf
+public/fonts/*.woff
+public/fonts/*.woff2

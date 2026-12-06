@@ -66,7 +66,7 @@ export const HudAndSpectrum: React.FC<HudAndSpectrumProps> = ({
     (frame / Math.max(1, durationInFrames - 1)) * 100,
   );
   const totalSec = durationInFrames / Math.max(1, fps);
-  const spectrumBars = getSpectrumBars(frame, 32, audioState, analysisData);
+  const spectrumBars = getSpectrumBars(frame, 32, audioState, analysisData, fps);
 
   const phaseLabel =
     activeLine.kind === "outro"

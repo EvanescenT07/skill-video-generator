@@ -21,6 +21,8 @@ MIN_BPM = 65.0
 MAX_BPM = 185.0
 BASE_FPS = 30
 HI_FPS = 60
+ULTRA_FPS = 120
+DEFAULT_OUTPUT_FPS = HI_FPS
 
 
 def parse_timestamp(raw: str | int | float) -> float:
@@ -729,6 +731,7 @@ def analyze_audio(args: argparse.Namespace) -> dict[str, Any]:
 
     total_frames_30 = len(frame_energy_30fps)
     total_frames_60 = max(1, int(round(duration_sec * HI_FPS)))
+    total_frames_120 = max(1, int(round(duration_sec * ULTRA_FPS)))
 
     payload: dict[str, Any] = {
         "sourceFile": input_path.name,
@@ -741,6 +744,7 @@ def analyze_audio(args: argparse.Namespace) -> dict[str, Any]:
         "fps": int(args.fps),
         "totalFrames30": total_frames_30,
         "totalFrames60": total_frames_60,
+        "totalFrames120": total_frames_120,
         "bpm": bpm,
         "beatPhaseOffsetSec": beat_t0,
         "beatCount": len(beats),
@@ -823,8 +827,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--fps",
         type=int,
-        default=BASE_FPS,
-        help="Primary video frame rate for energy analysis (default: 30).",
+        default=DEFAULT_OUTPUT_FPS,
+        help="Primary video frame rate for energy analysis (default: 60).",
     )
     parser.add_argument(
         "--keep-wav",

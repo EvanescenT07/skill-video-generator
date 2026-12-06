@@ -57,14 +57,22 @@ export const CodingLyricsReels: React.FC<CodingLyricsReelsProps> = ({
   const { fps, durationInFrames } = useVideoConfig();
   const activeAnalysis = analysisData ?? audioAnalysis;
   const activeLines = React.useMemo(
-    () => codeLines ?? (analysisData ? buildCodeLines(analysisData) : CODE_LINES),
-    [analysisData, codeLines],
+    () =>
+      codeLines ??
+      (fps === 30 && !analysisData
+        ? CODE_LINES
+        : buildCodeLines(activeAnalysis, fps)),
+    [activeAnalysis, analysisData, codeLines, fps],
   );
-  const audioState = getFrameAudioState(frame, activeAnalysis);
+  const audioState = getFrameAudioState(frame, activeAnalysis, fps);
   const activeIndex = getActiveLineIndex(frame, activeLines);
   const isPeakLine = activeLines[activeIndex]?.isEmotionalPeak ?? false;
-  const fadeOutStart = Math.max(5, durationInFrames - 30);
+  const fadeOutStart = Math.max(5, durationInFrames - fps);
   const fadeOutEnd = Math.max(6, durationInFrames);
+  const fadeInEnd = Math.min(
+    fadeOutStart - 1,
+    Math.max(2, Math.round((4 / 30) * fps)),
+  );
 
   return (
     <AbsoluteFill style={{ backgroundColor: "#04050a" }}>
@@ -72,16 +80,22 @@ export const CodingLyricsReels: React.FC<CodingLyricsReelsProps> = ({
         <Audio
           src={staticFile(audioFile)}
           volume={(f) =>
-            interpolate(f, [0, 4, fadeOutStart, fadeOutEnd], [0, 1, 1, 0.85], {
-              extrapolateLeft: "clamp",
-              extrapolateRight: "clamp",
-            })
+            interpolate(
+              f,
+              [0, fadeInEnd, fadeOutStart, fadeOutEnd],
+              [0, 1, 1, 0.85],
+              {
+                extrapolateLeft: "clamp",
+                extrapolateRight: "clamp",
+              },
+            )
           }
         />
       ) : null}
 
       <StudioBackdrop
         frame={frame}
+        fps={fps}
         audioState={audioState}
         accentPrimary={accentPrimary}
         accentSecondary={accentSecondary}

@@ -4,8 +4,8 @@ Portable Remotion + AI Agent skill starter for generating production H.264 MP4 v
 
 Two end-to-end workflows ship ready out of the box:
 
-- **Goal 1 — App UI Motion Graphics (`Goal1AppUiReels` 9:16 & `Goal1AppUiWide` 16:9):** Reconstructed interactive app interfaces, metric count-ups, cursor click choreography, and camera zoom-to-click motion driven by `useCurrentFrame()`.
-- **Goal 2 — Beat-Synced Music Videos (`/music-vid-lyrics` 9:16 default, or 16:9 / 1:1):** Sample-accurate audio trimming, locked 20–180 Hz bass-attack BPM grid fitting, per-frame multi-band energy (`rms`, `bass`, `subBass`, `vocal`), and beat-locked lyric/visual choreography supporting **any custom theme** (kinetic typography, editorial, cinematic ballad, vinyl/cover-art, retro VHS, 3D visualizer, or the optional `Goal2CodingLyrics` starter preset).
+- **Goal 1 — App UI Motion Graphics (`Goal1AppUiReels` 9:16 & `Goal1AppUiWide` 16:9):** Strictly deterministic Remotion React `.tsx` interfaces, metric count-ups, cursor click choreography, continuous 2.5D/3D camera pans (`src/shared/CameraRig3D.tsx` + `@remotion/motion-blur`), and custom `font:` typography driven by `useCurrentFrame()`.
+- **Goal 2 — Beat-Synced Music Videos (`/music-vid-lyrics` 9:16 `60fps` default, supporting `30 | 60 | 120 fps` and 16:9 / 1:1):** Sample-accurate audio trimming, locked 20–180 Hz bass-attack BPM grid fitting, per-frame multi-band energy (`rms`, `bass`, `subBass`, `vocal`), smooth 2.5D/3D virtual camera choreography (`CameraRig3D` + `@remotion/motion-blur`), custom `font:` typography, and beat-locked lyric/visual stages supporting **any custom theme** (kinetic typography, editorial, cinematic ballad, vinyl/cover-art, retro VHS, 3D visualizer, or the optional `Goal2CodingLyrics` starter preset).
 
 ## Requirements
 
@@ -64,8 +64,8 @@ npm run skills:sync:goal2
 - Place raw project source materials locally under `references/<project>/<detail>/` (for example: UI screenshots, screen recordings, logos, markdown/text briefs, JSON specs, audio tracks, lyrics files, or visual moodboards).
 - **No default source path (anti-hallucination):** Skills intentionally define **no default source path** and never scan `references/` or `public/` blindly to guess files. Always attach the exact file or detail subfolder path manually in your prompt; if omitted or invalid, the agent halts and asks before generating.
 - **Read-only source -> Remotion runtime staging + isolated local project code:** Because Remotion's `staticFile()` only serves assets inside `public/`, the agent treats your attached `references/` path as read-only and places all generated code, staged runtime assets, and helper scripts into gitignored local folders so tracked repo files stay 100% clean:
-  - **Goal 1 (`/app-motion-graph`):** Generates per-project components and `compositions.tsx` inside `src/projects/<slug>/` (auto-discovered by `src/Root.tsx`), copies only needed runtime visual media into `public/ui/<slug>/`, and puts any helper scripts in `scripts/local/`.
-  - **Goal 2 (`/music-vid-lyrics`):** Passes your attached audio path straight to `scripts/analyze-audio.py --input <attached-audio-path>`, writing trimmed audio to `public/audio/<slug>/segment.mp3` and analysis + `compositions.tsx` to `src/projects/<slug>/`.
+  - **Goal 1 (`/app-motion-graph`):** Outputs strictly Remotion React `.tsx` components and `compositions.tsx` inside `src/projects/<slug>/` (auto-discovered by `src/Root.tsx`), copies only needed runtime visual media into `public/ui/<slug>/`, stages any custom local fonts into `public/fonts/<slug>/`, and puts any helper scripts in `scripts/local/`. Companion motion skills (`bang-motion`, `diagram-animation`, `isometric-animation`, etc.) provide choreography and anti-PPT principles only — never standalone `index.html` or GSAP.
+  - **Goal 2 (`/music-vid-lyrics`):** Passes your attached audio path straight to `scripts/analyze-audio.py --input <attached-audio-path>` (default `--fps 60`, or `30` / `120`), writing trimmed audio to `public/audio/<slug>/segment.mp3`, optional custom fonts to `public/fonts/<slug>/`, and analysis + `compositions.tsx` to `src/projects/<slug>/`.
 
 ### Rendered Outputs (`outputs/`, gitignored)
 
@@ -78,42 +78,43 @@ After running `npm run skills:sync`, you can invoke the two goal bundles directl
 
 - **`/app-motion-graph`** (`skill/goal-1-app-ui-motion/app-motion-graph/SKILL.md`):
   ```text
-  /app-motion-graph 9:16 <ATTACH_SOURCE_PATH> Create a 10s product launch motion reel using the screenshots, branding, and brief at the attached path, with metric count-ups and cursor zoom-to-click
+  /app-motion-graph 9:16 60fps <ATTACH_SOURCE_PATH> font: Space Grotesk + Inter Create a 10s product launch motion reel using the screenshots, branding, and brief at the attached path, with metric count-ups, smooth 3D camera pans, and cursor zoom-to-click
   ```
-  *(Example attached paths: `@references/<project>/` or a detail path like `references/<project>/<feature>/` + `references/<project>/brief.md`. No default path is assumed; if none is attached, the agent asks before proceeding.)*
+  *(Example attached paths: `@references/<project>/` or a detail path like `references/<project>/<feature>/` + `references/<project>/brief.md`. Goal 1 deliverables are strictly Remotion React `.tsx` under `src/projects/<slug>/` — companion skills such as `bang-motion`, `diagram-animation`, `isometric-animation`, `explainer-video`, `wrapped-video`, and `whiteboard-animation` supply choreography and anti-PPT principles only, never `index.html` or GSAP. No default path is assumed; if none is attached, the agent asks before proceeding.)*
 - **`/music-vid-lyrics`** (`skill/goal-2-music-beat-video/music-vid-lyrics/SKILL.md`):
   ```text
-  /music-vid-lyrics <ATTACH_SOURCE_PATH> 01:15-01:45 Use the audio track and lyrics/notes from the attached path; <YOUR_VISUAL_THEME_OR_MOOD>, lock BPM to bass attacks and boost visual impact on chorus peak
+  /music-vid-lyrics <ATTACH_SOURCE_PATH> 01:15-01:45 60fps font: Syne + Plus Jakarta Sans + JetBrains Mono Use the audio track and lyrics/notes from the attached path; <YOUR_VISUAL_THEME_OR_MOOD>, continuous 3D camera pans, lock BPM to bass attacks and boost visual impact on chorus peak
   ```
-  *(Attach an audio file path or a detail folder such as `references/<project>/` containing the audio track plus optional lyrics/artwork/mood notes. Any visual style works — e.g. kinetic typography, cinematic ballad, vinyl/cover-art, editorial minimal, retro VHS, 3D visualizer, or coding-lyrics.)*
+  *(Attach an audio file path or a detail folder such as `references/<project>/` containing the audio track plus optional lyrics/artwork/mood notes. Defaults to `60fps` for silky TikTok/Reels/Shorts playback; `30fps` and `120fps` are also supported — note `120fps` takes ~4x longer to render than `30fps` and most social platforms transcode uploads back down to `60fps`. Any visual style and `font: Display + Lyric + Mono` combination works via `@remotion/google-fonts/*` or local font files staged into `public/fonts/<slug>/`.)*
 
 Or paste one of these standalone prompts directly into **Claude Code**, **Cursor**, **Codex**, **Gemini CLI**, or **Antigravity** after cloning this repo.
 
 ### 1. First-Time Bootstrap Prompt
 
 ```text
-Read AGENT_START.md, then run `npm install`, `npm run skills:sync`, `node scripts/sync-skills.mjs --check`, `npm run lint`, and `npm run compositions`. Confirm all 24 skills (14 shared, 8 Goal 1, 2 Goal 2) and 3 compositions (Goal1AppUiReels, Goal1AppUiWide, Goal2CodingLyrics) are ready.
+Read AGENT_START.md, then run `npm install`, `npm run skills:sync`, `node scripts/sync-skills.mjs --check`, `npm run lint`, and `npm run compositions`. Confirm all 25 skills (15 shared, 8 Goal 1, 2 Goal 2) and 3 compositions (Goal1AppUiReels, Goal1AppUiWide, Goal2CodingLyrics) are ready.
 ```
 
 ### 2. Goal 1 Prompt — App UI Motion Graphic (Attached Source Path -> MP4)
 
 ```text
-Load `skill/goal-1-app-ui-motion/app-ui-motion-generator/SKILL.md`, `skill/goal-1-app-ui-motion/bang-motion/SKILL.md`, and `skill/shared-remotion/remotion-create/SKILL.md`.
-Inspect ONLY my attached source path `<ATTACH_SOURCE_PATH>` (do not guess or scan unattached paths; ask me if missing or ambiguous) and build a 10-second 9:16 (1080x1920, 30fps) App UI motion video in gitignored `src/projects/<slug>/` (exporting `ProjectCompositions` in `compositions.tsx`; do not modify tracked `src/Root.tsx` or starter `src/goal-1-app-ui/`):
+Load `skill/goal-1-app-ui-motion/app-ui-motion-generator/SKILL.md`, `skill/goal-1-app-ui-motion/bang-motion/SKILL.md`, `skill/shared-remotion/motion-design/SKILL.md`, and `skill/shared-remotion/remotion-create/SKILL.md`.
+Inspect ONLY my attached source path `<ATTACH_SOURCE_PATH>` (do not guess or scan unattached paths; ask me if missing or ambiguous) and build a 10-second 9:16 (1080x1920, 60fps) App UI motion video strictly as Remotion React `.tsx` in gitignored `src/projects/<slug>/` (exporting `ProjectCompositions` in `compositions.tsx`; never generate standalone `index.html`/GSAP and do not modify tracked `src/Root.tsx` or starter `src/goal-1-app-ui/`):
 - App name: "<YOUR_APP_NAME>"
 - Headline: "<YOUR_TAGLINE>"
-- Key beats: 1) dashboard reveal with metric count-ups, 2) pointer cursor glides to "<CTA_BUTTON>" with click ripple + smooth camera zoom, 3) confirmation state + closing CTA.
+- Font: <Display> + <Body> + <Mono> (via `@remotion/google-fonts/*` or local fonts staged into `public/fonts/<slug>/` with `src/shared/typography.ts`)
+- Key beats: 1) dashboard reveal with metric count-ups, 2) pointer cursor glides to "<CTA_BUTTON>" with click ripple + smooth 2.5D/3D camera pan/zoom (`src/shared/CameraRig3D.tsx` + `@remotion/motion-blur`), 3) confirmation state + closing CTA.
 - Keep my attached source path read-only; copy only needed runtime media into `public/ui/<slug>/` and rebuild simplified animatable React/CSS/SVG UI elements (do not just zoom a static screenshot).
-Run `npm run lint`, render verification stills at frames 30, 120, and 220 into `outputs/` with `npx remotion still`, inspect them, then export `outputs/app-ui-reels.mp4` with `--codec=h264 --pixel-format=yuv420p`.
+Run `npm run lint`, render verification stills at frames 60, 240, and 440 into `outputs/` with `npx remotion still`, inspect them, then export `outputs/app-ui-reels.mp4` with `--codec=h264 --pixel-format=yuv420p`.
 ```
 
 ### 3. Goal 2 Prompt — Beat-Synced Music Video (Attached Source Path + Timestamps -> MP4)
 
 ```text
-Load `skill/goal-2-music-beat-video/music-beat-video-generator/SKILL.md` and `skill/goal-2-music-beat-video/music-beat-video-generator/references/beat-sync-checklist.md`.
+Load `skill/goal-2-music-beat-video/music-beat-video-generator/SKILL.md`, `skill/goal-2-music-beat-video/music-beat-video-generator/references/beat-sync-checklist.md`, and `skill/shared-remotion/motion-design/SKILL.md`.
 Inspect ONLY my attached source path(s) (`<ATTACH_SOURCE_AUDIO_PATH>` and optional `<ATTACH_LYRICS_JSON>` / mood assets; do not assume any default path—ask me if missing):
-1. Run `python scripts/analyze-audio.py --input <ATTACH_SOURCE_AUDIO_PATH> --start 01:15 --end 01:45 --out-audio public/audio/<slug>/segment.mp3 --out-json src/projects/<slug>/audio-analysis.json [--lyrics <ATTACH_LYRICS_JSON>]`.
-2. Build gitignored `src/projects/<slug>/compositions.tsx` (exporting `ProjectCompositions` with a custom visual stage matching `<YOUR_VISUAL_THEME_OR_MOOD>` driven by `getFrameAudioState()`/`getSpectrumBars()` + `audio-analysis.json`, or optionally wrapping `CodingLyricsReels`; keep tracked `src/Root.tsx` and starter `src/goal-2-music-video/data/*` clean).
+1. Run `python scripts/analyze-audio.py --input <ATTACH_SOURCE_AUDIO_PATH> --start 01:15 --end 01:45 --fps 60 --out-audio public/audio/<slug>/segment.mp3 --out-json src/projects/<slug>/audio-analysis.json [--lyrics <ATTACH_LYRICS_JSON>]` (`--fps 60` default; supports `30 | 60 | 120`).
+2. Build gitignored `src/projects/<slug>/compositions.tsx` (exporting `ProjectCompositions` with a custom visual stage matching `<YOUR_VISUAL_THEME_OR_MOOD>`, custom `font: <Display> + <Lyric> + <Mono>` via `@remotion/google-fonts/*` or `public/fonts/<slug>/` + `src/shared/typography.ts`, smooth 2.5D/3D camera pans via `src/shared/CameraRig3D.tsx` + `@remotion/motion-blur`, and beat/energy sync via `getFrameAudioState()`/`getSpectrumBars()` + `getTotalFramesForFps()`; or optionally wrap `CodingLyricsReels`; keep tracked `src/Root.tsx` and starter `src/goal-2-music-video/data/*` clean).
 3. Keep all visual elements inside the 9:16 TikTok/Reels safe zone (`x: 80..1000`, `y: 240..1560`).
 4. Run `npm run lint`, render & visually inspect 4 key stills in `outputs/` via `npx remotion still <ProjectCompositionId>`, then render `outputs/music-video.mp4` (`--codec=h264 --pixel-format=yuv420p`) and verify video/audio streams with `ffprobe`.
 ```
@@ -140,19 +141,23 @@ skill-video-gen/
 │   ├── setup.sh                      # macOS / Linux setup script
 │   └── local/                        # Gitignored per-project helper scripts (only README.md tracked)
 ├── skill/
-│   ├── shared-remotion/              # 14 core Remotion skills
+│   ├── shared-remotion/              # 15 shared skills (14 core Remotion + motion-design)
 │   ├── goal-1-app-ui-motion/         # 8 skills: app-motion-graph (/app-motion-graph), app-ui-motion-generator + 6 motion/explainer skills
 │   └── goal-2-music-beat-video/      # 2 skills: music-vid-lyrics (/music-vid-lyrics), music-beat-video-generator + beat-sync checklist
 ├── references/                       # Gitignored per-project source materials (attached manually in prompts; no default path)
 ├── outputs/                          # Gitignored rendered stills & MP4s (create manually or auto-created by skill/render)
 ├── public/
 │   ├── ui/                           # Runtime staged Goal 1 media (public/ui/*/ gitignored)
-│   └── audio/                        # Runtime trimmed Goal 2 audio (public/audio/*/ & binaries gitignored)
+│   ├── audio/                        # Runtime trimmed Goal 2 audio (public/audio/*/ & binaries gitignored)
+│   └── fonts/                        # Runtime staged local .ttf/.otf/.woff2 fonts (public/fonts/*/ & binaries gitignored; README.md tracked)
 └── src/
     ├── index.ts
     ├── env.d.ts                      # Ambient webpackContext types for local project discovery
     ├── Root.tsx                      # Registers starter compositions + auto-discovers src/projects/*/compositions.tsx
     ├── projects/                     # Gitignored per-project generated code (only README.md tracked)
+    ├── shared/
+    │   ├── CameraRig3D.tsx           # Continuous 2.5D/3D virtual camera rig, spring tracking, whip-pans & @remotion/motion-blur
+    │   └── typography.ts             # Typed Display/Lyric/Mono/AccentItalic font contract & @remotion/fonts loader
     ├── goal-1-app-ui/
     │   ├── schema.ts
     │   └── AppUiShowcase.tsx
@@ -175,16 +180,24 @@ skill-video-gen/
 | --- | --- | --- | --- | --- |
 | `Goal1AppUiReels` | `1080x1920` (9:16) | `30` | `240` frames (8s) | `npm run render:goal1` |
 | `Goal1AppUiWide` | `1920x1080` (16:9) | `30` | `240` frames (8s) | `npm run render:goal1:wide` |
-| `Goal2CodingLyrics` | `1080x1920` (9:16) | `30` | `audioAnalysis.totalFrames30` | `npm run render:goal2` |
+| `Goal2CodingLyrics` | `1080x1920` (9:16) | `60` | `getTotalFramesForFps(audioAnalysis, 60)` | `npm run render:goal2` |
 
 Other scripts:
 
 - `npm run dev` / `npm run studio` — Open interactive Remotion Studio (`http://localhost:3000`)
 - `npm run compositions` — List registered compositions and dimensions
 - `npm run lint` — Run `eslint src && tsc`
-- `npm run skills:sync` — Sync all 24 skills (`14` shared + `8` Goal 1 + `2` Goal 2) to `.agents/skills/` and `.claude/skills/`
-- `npm run skills:sync:goal1` — Sync shared Remotion + Goal 1 skills (22 skills)
-- `npm run skills:sync:goal2` — Sync shared Remotion + Goal 2 skills (16 skills)
+- `npm run skills:sync` — Sync all 25 skills (`15` shared + `8` Goal 1 + `2` Goal 2) to `.agents/skills/` and `.claude/skills/`
+- `npm run skills:sync:goal1` — Sync shared Remotion + Goal 1 skills (23 skills)
+- `npm run skills:sync:goal2` — Sync shared Remotion + Goal 2 skills (17 skills)
+
+## Shared Camera Rig, Motion Blur & Flexible Typography
+
+- **Remotion-Only Precedence (Goal 1 & Goal 2):** Every generated composition is deterministic Remotion React `.tsx` inside `src/projects/<slug>/` driven by `useCurrentFrame()`, `spring()`, and `interpolate()`. Companion skills (`motion-design`, `bang-motion`, `diagram-animation`, `isometric-animation`, `explainer-video`, `wrapped-video`, `whiteboard-animation`) provide choreography, timing, easing, and anti-PPT design principles only — never standalone `index.html`, GSAP, or CSS `@keyframes`. Use `motion-design` strictly for Disney/UI timing, easing curves, motion personalities (`Playful`/`Premium`/`Corporate`/`Energetic`), arcs, anticipation/follow-through, and spatial hierarchy translated into Remotion `spring()`/`interpolate()`/`Easing.bezier()`/`CameraRig3D` — NEVER redirect MP4 export to LottieFiles Creator MCP or non-Remotion output.
+- **Smooth 3D Camera & Optical Polish (`src/shared/CameraRig3D.tsx` + `@remotion/motion-blur`):** Wrap 2.5D/3D stage layers in `CameraRig3D` for one continuous virtual stage featuring smooth cubic-bezier waypoint pans, critically-damped `spring()` tracking, multi-pane whip-pans without hard cuts, gentle beat-reactive recoil, and optional motion blur via `@remotion/motion-blur` (`HtmlInCanvasMotionBlur`), paired with subtle active-lyric/UI bloom and optical vignettes.
+- **Flexible Typography (`font:` + `src/shared/typography.ts`):** Specify any `font: Display + Lyric + Mono` (or `Display + Body + Mono` / `AccentItalic`) in your prompt:
+  - **Google Fonts:** Loaded deterministically via `@remotion/google-fonts/<PascalCase>`.
+  - **Local Font Files (`.ttf`, `.otf`, `.woff`, `.woff2`):** Staged into gitignored `public/fonts/<slug>/` and loaded through `@remotion/fonts` using `src/shared/typography.ts` (`staticFile("fonts/<slug>/...")`). Never commit personal font binaries.
 
 ## Goal 1 Walkthrough — App UI Motion Graphic
 
@@ -250,9 +263,9 @@ Other scripts:
    ```
    Useful flags:
    - `--bpm <float>` — override BPM manually while still phase-locking beats to 20–180 Hz bass attacks.
-   - `--fps <int>` — primary analysis frame rate (default `30`).
+   - `--fps <int>` — primary analysis & target composition frame rate (`60` default for native TikTok/Reels/Shorts smoothness; supports `30`, `60`, or `120`). Note: `120 fps` multiplies render time (~4x vs `30 fps`, ~2x vs `60 fps`), and most social platforms transcode uploads back down to `60 fps`.
    - `--keep-wav` — retain the extracted 48 kHz stereo PCM WAV beside `--out-audio`.
-4. `src/Root.tsx` reads `bpm` and `durationInFrames` dynamically from `audio-analysis.json`; set `audioFile: "audio/segment.mp3"` (and optional `trackTitle` / `fileName`) in `src/Root.tsx` or via `--props=./props.json`.
+4. `src/Root.tsx` reads `bpm` and derives `durationInFrames` at `60` fps via `getTotalFramesForFps(audioAnalysis, 60)` (while `getFrameAudioState()`, `getSpectrumBars()`, and `buildCodeLines()` normalize by continuous time across `30 | 60 | 120` fps); set `audioFile: "audio/segment.mp3"` (and optional `trackTitle` / `fileName`) in `src/Root.tsx` or via `--props=./props.json`.
 5. Preview in `npm run dev`, inspect stills (`npx remotion still Goal2CodingLyrics outputs/still-120.png --frame=120`), then render (`outputs/` is created automatically if missing):
    ```bash
    npx remotion render Goal2CodingLyrics outputs/goal2-coding-lyrics.mp4 --codec=h264 --pixel-format=yuv420p

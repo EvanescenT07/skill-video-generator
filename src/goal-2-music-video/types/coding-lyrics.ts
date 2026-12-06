@@ -64,9 +64,14 @@ export type AudioAnalysisData = {
   readonly sourceFile: string;
   readonly durationSec: number;
   readonly totalFrames30: number;
+  readonly totalFrames60?: number;
+  readonly totalFrames120?: number;
+  readonly totalFrames?: number;
+  readonly fps?: number;
   readonly bpm: number;
   readonly beats: readonly BeatEntry[];
   readonly onsets: readonly OnsetEntry[];
   readonly frameEnergy30fps: readonly FrameEnergyEntry[];
+  readonly frameEnergy?: readonly FrameEnergyEntry[];
   readonly phrases: readonly PhraseEntry[];
 };

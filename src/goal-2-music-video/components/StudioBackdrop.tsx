@@ -4,6 +4,7 @@ import type { FrameAudioState } from "../utils/audio-math";
 
 type StudioBackdropProps = {
   readonly frame: number;
+  readonly fps?: number;
   readonly audioState: FrameAudioState;
   readonly accentPrimary: string;
   readonly accentSecondary: string;
@@ -15,6 +16,7 @@ type StudioBackdropProps = {
 
 export const StudioBackdrop: React.FC<StudioBackdropProps> = ({
   frame,
+  fps = 30,
   audioState,
   accentPrimary,
   accentSecondary,
@@ -23,10 +25,11 @@ export const StudioBackdrop: React.FC<StudioBackdropProps> = ({
   glowIntensity,
   isPeakLine,
 }) => {
+  const frame30 = (frame / Math.max(1, fps)) * 30;
   const pulse =
     (audioState.beatPulse * 0.55 + audioState.bass * 0.45) * glowIntensity;
   const spotlightScale = 1 + pulse * 0.14;
-  const gridShiftY = (frame * 1.4) % 48;
+  const gridShiftY = (frame30 * 1.4) % 48;
   const primaryGlow = isPeakLine ? peakCrimson : accentPrimary;
 
   return (
@@ -123,7 +126,7 @@ export const StudioBackdrop: React.FC<StudioBackdropProps> = ({
           height: 440,
           borderRadius: "50%",
           background: `radial-gradient(circle, ${accentCyan}26 0%, transparent 70%)`,
-          transform: `translate(${Math.sin(frame * 0.03) * 28}px, ${Math.cos(frame * 0.025) * 22}px)`,
+          transform: `translate(${Math.sin(frame30 * 0.03) * 28}px, ${Math.cos(frame30 * 0.025) * 22}px)`,
           opacity: 0.45 + audioState.onsetPulse * 0.25,
         }}
       />

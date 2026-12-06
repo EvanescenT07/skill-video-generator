@@ -9,6 +9,7 @@ This repository also bundles or integrates third-party agent skills and open-sou
 | Project | Repository / Source | Bundled Path | License / Terms |
 | --- | --- | --- | --- |
 | **Remotion Skills** | https://github.com/remotion-dev/remotion (`remotion-best-practices`, `remotion-captions`, `remotion-create`, `remotion-docs`, `remotion-elements`, `remotion-interactivity`, `remotion-license`, `remotion-maps`, `remotion-markup`, `remotion-multimedia`, `remotion-render`, `remotion-saas`, `remotion-studio`, `remotion-upgrade`) | `skill/shared-remotion/` | Remotion License (see https://www.remotion.dev/license and `skill/shared-remotion/remotion-license/SKILL.md`) |
+| **LottieFiles/motion-design-skill** | https://github.com/LottieFiles/motion-design-skill (`motion-design`) | `skill/shared-remotion/motion-design/` | MIT License (declared in `skill/shared-remotion/motion-design/SKILL.md`; author: LottieFiles) |
 | **iart-ai/explainer-video-skills** | https://github.com/iart-ai/explainer-video-skills (`explainer-video`, `wrapped-video`, `diagram-animation`, `whiteboard-animation`, `isometric-animation`) | `skill/goal-1-app-ui-motion/` | Upstream repository license; review upstream repo before commercial redistribution |
 | **bangtutorial/bang-motion** | https://github.com/bangtutorial/bang-motion (`bang-motion`) | `skill/goal-1-app-ui-motion/bang-motion/` | Upstream repository license; review upstream repo before commercial redistribution |
 

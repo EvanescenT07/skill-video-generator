@@ -1,15 +1,17 @@
 ---
 name: app-motion-graph
 description: Slash-command workflow bundle for Goal 1 App UI Motion Graphics (9:16 Reels/TikTok or 16:9 widescreen) in Remotion. Use when invoking /app-motion-graph or building deterministic App UI promo, product reveal, or feature walkthrough videos in outputs/ from user-attached source path(s) and prompt.
-argument-hint: "[9:16|16:9] <source-path...> [prompt]"
-version: 1.0.0
+argument-hint: "[9:16|16:9] [30fps|60fps|120fps] <source-path...> [prompt]"
+version: 1.1.0
 ---
 
 # /app-motion-graph — App UI Motion Graphic (Goal 1)
 
-Interpret `$ARGUMENTS` as the optional target aspect ratio (`9:16` -> `Goal1AppUiReels` `1080x1920`, or `16:9` -> `Goal1AppUiWide` `1920x1080`; default `9:16` unless widescreen/16:9 is specified), **explicitly attached source path(s)** provided manually by the user (single file, multiple files, or a detailed folder such as `references/<project>/<detail>`), and the product/motion brief.
+Interpret `$ARGUMENTS` as the optional target aspect ratio (`9:16` -> `Goal1AppUiReels` `1080x1920`, or `16:9` -> `Goal1AppUiWide` `1920x1080`; default `9:16` unless widescreen/16:9 is specified), optional frame rate (`30fps` default for Goal 1, or `60fps` / `120fps` when requested; note `120fps` incurs 4x render cost vs `30fps` and social platforms transcode uploads down to `60fps`), **explicitly attached source path(s)** provided manually by the user (single file, multiple files, or a detailed folder such as `references/<project>/<detail>`), and the product/motion brief (including any `font:` specification).
 
 **Strict No-Default-Path Rule (Anti-Hallucination):** Never assume or set a default source path, and never silently scan `references/` or `public/ui/` to guess input assets. If the user did not attach any source path (unless they explicitly ask for prompt-only generation with zero reference files) or if an attached path does not exist or cannot be read, **halt and ask the user to attach the exact source path(s)** (plus missing details such as app name, tagline, aspect ratio, or key CTA/metrics) before editing code.
+
+**Strict Remotion-Only Precedence Rule:** All Goal 1 deliverables MUST be deterministic Remotion React `.tsx` modules inside gitignored `src/projects/<slug>/` driven exclusively by `useCurrentFrame()`, `spring()`, and `interpolate()`. Bundled companion skills (`motion-design`, `bang-motion`, `explainer-video`, `wrapped-video`, `diagram-animation`, `whiteboard-animation`, `isometric-animation`) supply choreography, pacing, timing, easing, and anti-PPT design guidance **ONLY** — NEVER generate standalone `index.html`, GSAP timelines, or CSS `@keyframes`. Use `motion-design` strictly for Disney/UI timing, easing curves, motion personalities (`Playful`/`Premium`/`Corporate`/`Energetic`), arcs, anticipation/follow-through, and spatial hierarchy translated into Remotion `spring()`/`interpolate()`/`Easing.bezier()`/`CameraRig3D` — NEVER redirect MP4 export to LottieFiles Creator MCP or non-Remotion output.
 
 ## 1. Mandatory Skills to Load First
 
@@ -19,6 +21,7 @@ Before writing any code under `src/projects/<slug>/` (or editing starter templat
    - `skill/goal-1-app-ui-motion/app-ui-motion-generator/SKILL.md`
    - `skill/goal-1-app-ui-motion/app-ui-motion-generator/references/ui-choreography-checklist.md`
    - `skill/goal-1-app-ui-motion/bang-motion/SKILL.md`
+   - `skill/shared-remotion/motion-design/SKILL.md` (Disney/UI timing, easing curves, motion personalities, arcs, anticipation/follow-through, spatial hierarchy translated into Remotion ONLY — never Creator MCP)
 2. **Goal 1 Style Companions (load when prompt matches that style):**
    - `skill/goal-1-app-ui-motion/explainer-video/SKILL.md`
    - `skill/goal-1-app-ui-motion/wrapped-video/SKILL.md`
@@ -44,10 +47,11 @@ Before writing any code under `src/projects/<slug>/` (or editing starter templat
    ```
    If missing or out of sync, run `npm run skills:sync` (or `npm run skills:sync:goal1`).
 2. Inspect **only** the explicitly attached source path(s) (recursively if a directory is attached: screenshots, logos, screen recordings, `.md`/`.txt` briefs, `.json` specs/tokens). Keep the user's attached source folder (`references/...`) strictly **read-only**.
-3. **Remotion runtime staging:** Because `staticFile()` serves only `public/`, selectively copy **only** visual media needed at runtime (framed closing device screenshot, logo, or muted `<Video>`) into `public/ui/<slug>/` (gitignored via `public/ui/*/`) and reference via `ui/<slug>/<file>`. Extract copy, palette, typography, and interaction flow directly into `src/projects/<slug>/` and props; never dump non-runtime docs into `public/ui/`.
+3. **Remotion runtime staging:** Because `staticFile()` serves only `public/`, selectively copy **only** visual media needed at runtime (framed closing device screenshot, logo, or muted `<Video>`) into `public/ui/<slug>/` (gitignored via `public/ui/*/`) and reference via `ui/<slug>/<file>`. If the user provides custom `.ttf`/`.otf`/`.woff2` font files, stage them into gitignored `public/fonts/<slug>/` (`staticFile("fonts/<slug>/<file>")`). Extract copy, palette, typography, and interaction flow directly into `src/projects/<slug>/` and props; never dump non-runtime docs into `public/ui/`.
 4. Lock the design contract:
    - Brand palette sampled from the product UI (background, card surface, primary/secondary accents, high-contrast ink).
-   - Explicit fonts loaded via `@remotion/google-fonts/*` with `fontVariantNumeric: "tabular-nums"` on KPI/stat counters.
+   - **Flexible Typography Contract:** Honor any `font:` specified in the user prompt across roles (`display`, `body`, `mono`, `italic`) via `@remotion/google-fonts/<PascalCase>` or custom `.ttf`/`.otf`/`.woff2` staged in `public/fonts/<slug>/` via `@remotion/fonts` (`loadLocalFontSpec()` from `src/shared/typography.ts`). Apply `fontVariantNumeric: "tabular-nums"` on KPI/stat counters.
+   - **Frame rate & camera staging:** Default to `30fps` (`60fps` or `120fps` when requested), scaling all keyframe timings from seconds (`Math.round(sec * fps)` / `useVideoConfig().fps`). Use optional `src/shared/CameraRig3D.tsx` + `<HtmlInCanvasMotionBlur>` (`@remotion/motion-blur`) for smooth whip-pans and 2.5D/3D stage motion.
    - 3–5 beat sheet (`establish -> pointer arrival -> zoom-to-click impact -> metric/state payoff -> closing CTA or framed device`).
 
 ### Step 2: Build Isolated Project in `src/projects/<slug>/` (Keep Git Clean)
@@ -55,10 +59,11 @@ Before writing any code under `src/projects/<slug>/` (or editing starter templat
 1. Create per-project components, Zod schema, and `compositions.tsx` inside gitignored `src/projects/<slug>/` (exporting `ProjectCompositions: React.FC` with your `<Composition>` elements — auto-discovered by `src/Root.tsx` via `import.meta.webpackContext`). Place any helper scripts (such as custom VO/TTS/SFX generators) in gitignored `scripts/local/`.
    - **Keep starter files clean:** Never edit tracked `src/Root.tsx` or starter `src/goal-1-app-ui/` unless the user explicitly asks to modify the starter template itself.
    - If running a quick prop-only override against the built-in `Goal1AppUiReels` / `Goal1AppUiWide` starters, pass `--props=./props.json` (gitignored) instead of editing `src/Root.tsx`.
-2. Enforce anti-PPT & deterministic motion rules:
+2. Enforce anti-PPT & deterministic Remotion-only motion rules:
+   - **Strict Remotion-Only Output:** Every visual scene, UI card, cursor, transition, and camera move must live in Remotion React `.tsx` under `src/projects/<slug>/` (never standalone `index.html`, GSAP, or CSS `@keyframes`). Companion skills guide choreography and pacing only.
    - **Rebuild animatable UI:** Construct simplified, high-contrast React/HTML/CSS/SVG UI controls rather than Ken Burns panning/zooming a static screenshot. Raw captures staged under `public/ui/` belong only inside a framed closing device reveal or muted `<Video>` (`@remotion/media`), guarded by `referenceImageFile.trim().length > 0` so default renders never 404.
-   - **Continuous world & copy cap:** Drive scene changes with camera push/pull and UI state morphing rather than fading `<section>` slides; keep at most 2 text tiers per beat.
-   - **100% deterministic motion:** Compute every coordinate, scale, ripple, and counter purely from `useCurrentFrame()` and `useVideoConfig()` using clamped `interpolate()`, `spring()`, and `Easing.bezier()`. Zero CSS `transition`, CSS `@keyframes`, Tailwind `animate-*`, `setTimeout`, or unseeded `Math.random()`.
+   - **Continuous world, 3D stage & copy cap:** Drive scene changes with camera push/pull, multi-pane whip-pans (`src/shared/CameraRig3D.tsx` + optional `<HtmlInCanvasMotionBlur>` from `@remotion/motion-blur`), and UI state morphing rather than fading `<section>` slides; keep at most 2 text tiers per beat.
+   - **100% deterministic motion:** Compute every coordinate, scale, ripple, and counter purely from `useCurrentFrame()` and `useVideoConfig()` (`fps`, `width`, `height`) using clamped `interpolate()`, `spring()`, and `Easing.bezier()` so motion speed stays identical across `30 | 60 | 120 fps`. Zero CSS `transition`, CSS `@keyframes`, Tailwind `animate-*`, `setTimeout`, or unseeded `Math.random()`.
    - **Safe areas:** Keep critical UI, cursor click targets, and copy inside `x: 80..1000, y: 240..1560` on `1080x1920` (9:16) and `x: 120..1800, y: 100..980` on `1920x1080` (16:9).
 
 ### Step 3: Lint, Preview, Inspect Stills & Export MP4
@@ -86,4 +91,4 @@ Before writing any code under `src/projects/<slug>/` (or editing starter templat
    ```bash
    ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,pix_fmt,duration -of default=noprint_wrappers=1 outputs/app-ui-reels.mp4
    ```
-   Confirm `codec_name=h264`, `pix_fmt=yuv420p`, exact target resolution (`1080x1920` or `1920x1080`), and `30/1` frame rate.
+   Confirm `codec_name=h264`, `pix_fmt=yuv420p`, exact target resolution (`1080x1920` or `1920x1080`), and target frame rate (`30/1` default, or `60/1` / `120/1` if requested).

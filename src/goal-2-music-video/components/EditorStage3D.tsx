@@ -63,11 +63,11 @@ const cumulativeY = (
 };
 
 const renderCaret = (
-  frame: number,
+  frame30: number,
   isTyping: boolean,
   color: string,
 ): React.ReactNode => {
-  const blink = isTyping ? 1 : Math.sin(frame * 0.35) > -0.15 ? 1 : 0.18;
+  const blink = isTyping ? 1 : Math.sin(frame30 * 0.35) > -0.15 ? 1 : 0.18;
   return (
     <span
       style={{
@@ -101,6 +101,8 @@ export const EditorStage3D: React.FC<EditorStage3DProps> = ({
   sansFont,
   codeLines = CODE_LINES,
 }) => {
+  const safeFps = Math.max(1, fps);
+  const frame30 = (frame / safeFps) * 30;
   const lineHeights = React.useMemo(
     () => codeLines.map(estimateLineHeightPx),
     [codeLines],
@@ -112,15 +114,15 @@ export const EditorStage3D: React.FC<EditorStage3DProps> = ({
 
   const introScale = spring({
     frame,
-    fps,
+    fps: safeFps,
     config: { damping: 18, stiffness: 120 },
   });
 
   const driftX =
-    Math.sin(frame * 0.024) * 3.8 * cameraIntensity +
-    (isPeak ? Math.sin(frame * 0.16) * 0.9 * cameraIntensity : 0);
-  const driftY = Math.cos(frame * 0.019) * 5.2 * cameraIntensity;
-  const driftZ = Math.sin(frame * 0.014) * 1.1 * cameraIntensity;
+    Math.sin(frame30 * 0.024) * 3.8 * cameraIntensity +
+    (isPeak ? Math.sin(frame30 * 0.16) * 0.9 * cameraIntensity : 0);
+  const driftY = Math.cos(frame30 * 0.019) * 5.2 * cameraIntensity;
+  const driftZ = Math.sin(frame30 * 0.014) * 1.1 * cameraIntensity;
   const beatScale =
     1 +
     (audioState.beatPulse * 0.018 +
@@ -132,8 +134,11 @@ export const EditorStage3D: React.FC<EditorStage3DProps> = ({
   const scrollTargetPx = cumulativeY(activeIndex, lineHeights);
   const prevIndex = Math.max(0, activeIndex - 1);
   const prevScrollPx = cumulativeY(prevIndex, lineHeights);
-  const lineElapsed = Math.max(0, frame - activeLine.startFrame);
-  const scrollTransition = interpolate(lineElapsed, [0, 14], [0, 1], {
+  const lineElapsed30 = Math.max(
+    0,
+    ((frame - activeLine.startFrame) / safeFps) * 30,
+  );
+  const scrollTransition = interpolate(lineElapsed30, [0, 14], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: Easing.bezier(0.22, 1, 0.36, 1),
@@ -150,7 +155,7 @@ export const EditorStage3D: React.FC<EditorStage3DProps> = ({
       : 1;
 
   const underlineReveal = isPeak
-    ? interpolate(lineElapsed, [6, 36], [0, 1], {
+    ? interpolate(lineElapsed30, [6, 36], [0, 1], {
         extrapolateLeft: "clamp",
         extrapolateRight: "clamp",
       })
@@ -433,7 +438,7 @@ export const EditorStage3D: React.FC<EditorStage3DProps> = ({
                         </span>
                         {isActive && typing
                           ? renderCaret(
-                              frame,
+                              frame30,
                               true,
                               line.isEmotionalPeak ? peakCrimson : accentCyan,
                             )
@@ -447,7 +452,7 @@ export const EditorStage3D: React.FC<EditorStage3DProps> = ({
                     ) : null}
 
                     {line.lyricText.length === 0 && isActive
-                      ? renderCaret(frame, typing, accentCyan)
+                      ? renderCaret(frame30, typing, accentCyan)
                       : null}
                   </div>
                 </div>
@@ -602,14 +607,14 @@ export const EditorStage3D: React.FC<EditorStage3DProps> = ({
               {activeChars >= activeLine.lyricText.length ? (
                 <span style={{ color: activeAccent }}>&quot;</span>
               ) : null}
-              {renderCaret(frame, activeTyping, isPeak ? peakCrimson : accentCyan)}
+              {renderCaret(frame30, activeTyping, isPeak ? peakCrimson : accentCyan)}
             </>
           ) : (
             <>
               <span>
                 {activeLine.prefixTokens.map((tok) => tok.text).join("")}
               </span>
-              {renderCaret(frame, activeTyping, accentCyan)}
+              {renderCaret(frame30, activeTyping, accentCyan)}
             </>
           )}
         </div>

@@ -1,24 +1,28 @@
 ---
 name: app-ui-motion-generator
 description: End-to-end Remotion workflow to turn user-supplied App UI screenshots or product references and a prompt into a choreographed, deterministic H.264 MP4 (9:16 Reels/TikTok or 16:9 widescreen).
-version: 1.0.0
+version: 1.1.0
 ---
 
 # App UI Motion Generator (Goal 1 Orchestrator)
 
 Use this skill whenever a user provides an app screenshot, Figma export, screen recording, or product prompt and wants a polished UI promo, feature reveal, or walkthrough MP4 rendered in Remotion.
 
+**Strict Remotion-Only Precedence Rule:** All Goal 1 deliverables MUST be deterministic Remotion React `.tsx` files inside gitignored `src/projects/<slug>/` (`useCurrentFrame()`, `spring()`, `interpolate()`). Bundled companions (`motion-design`, `bang-motion`, `explainer-video`, `wrapped-video`, `diagram-animation`, `whiteboard-animation`, `isometric-animation`) are choreography, pacing, timing, easing, and anti-PPT design guidance **ONLY** — NEVER generate standalone `index.html`, GSAP, or CSS `@keyframes`. Use `motion-design` strictly for Disney/UI timing, easing curves, motion personalities (`Playful`/`Premium`/`Corporate`/`Energetic`), arcs, anticipation/follow-through, and spatial hierarchy translated into Remotion `spring()`/`interpolate()`/`Easing.bezier()`/`CameraRig3D` — NEVER redirect MP4 export to LottieFiles Creator MCP or non-Remotion output.
+
 ## Companion Skills to Load
 
 Ensure repository skills are synced first (`npm run skills:sync` or `npm run skills:sync:goal1`). Pair this orchestrator with:
 
-- **Motion direction & anti-PPT rules:** `bang-motion` (plus `explainer-video`, `wrapped-video`, `diagram-animation`, `whiteboard-animation`, or `isometric-animation` when the prompt calls for those styles).
+- **Motion direction, Disney/UI timing & anti-PPT guidance (principles only, never HTML/GSAP or Creator MCP output):** `motion-design` and `bang-motion` (plus `explainer-video`, `wrapped-video`, `diagram-animation`, `whiteboard-animation`, or `isometric-animation` when the prompt calls for those styles).
 - **Remotion engineering:** `remotion-create`, `remotion-markup`, `remotion-interactivity`, `remotion-studio`, `remotion-render`, `remotion-best-practices`.
 
 ## Target Repository Layout
 
 - `references/` — Optional gitignored local root for user-managed source materials (organized per project/detail). Never assumed as a default path; inspect only path(s) explicitly attached by the user in the prompt.
 - `public/ui/` — Remotion runtime static asset folder (`staticFile("ui/...")`); per-project subfolders `public/ui/<slug>/` are gitignored for selectively staged logos, framed device captures, or muted screen recordings.
+- `public/fonts/` — Gitignored local font staging folder (`public/fonts/<slug>/`) for custom `.ttf`/`.otf`/`.woff2` files loaded via `@remotion/fonts` (`src/shared/typography.ts` `loadLocalFontSpec()`).
+- `src/shared/` — Reusable shared Remotion primitives (`CameraRig3D.tsx` for smooth 2.5D/3D camera sweeps + optional `<HtmlInCanvasMotionBlur>`, and `typography.ts` for font role loading + `TABULAR_NUMS_STYLE`).
 - `src/projects/<slug>/` — Gitignored per-project generated components, schema, and `compositions.tsx` (auto-discovered by `src/Root.tsx` via `import.meta.webpackContext`).
 - `scripts/local/` — Gitignored folder for per-project helper scripts (e.g., VO/TTS/SFX generators).
 - `src/goal-1-app-ui/` & `src/Root.tsx` — Tracked starter template (`Goal1AppUiReels` `1080x1920`, `Goal1AppUiWide` `1920x1080`, `30fps`); keep clean unless explicitly updating the starter.
@@ -34,18 +38,18 @@ Ensure repository skills are synced first (`npm run skills:sync` or `npm run ski
 2. Inspect the attached file(s) or folder(s) read-only (recursively for directories: screenshots, logos, screen recordings, `.md`/`.txt` briefs, `.json` specs/tokens). Selectively copy **only** visual media needed by Remotion at runtime into `public/ui/<slug>/` (`staticFile("ui/<slug>/<file>")`).
 3. Lock a compact production brief covering:
    - **Palette derived from the app:** background canvas, surface card, primary accent, secondary accent, and high-contrast ink tokens directly sampled from the user's UI. Avoid generic dark-neon defaults unless the app itself uses them.
-   - **Typography:** load explicit families via `@remotion/google-fonts/*` matching the product's voice; apply `fontVariantNumeric: "tabular-nums"` on animated counters and KPIs.
-   - **Format & target composition:** `Goal1AppUiReels` (`1080x1920`, 9:16 vertical) or `Goal1AppUiWide` (`1920x1080`, 16:9 widescreen) at `30fps`.
+   - **Flexible Typography Contract:** Honor any `font:` specified in the user prompt across roles (`display`, `body`, `mono`, `italic`) via `@remotion/google-fonts/<PascalCase>` or custom `.ttf`/`.otf`/`.woff2` staged into gitignored `public/fonts/<slug>/` via `@remotion/fonts` (`loadLocalFontSpec()` from `src/shared/typography.ts`). Apply `fontVariantNumeric: "tabular-nums"` on animated counters and KPIs.
+   - **Format, target composition & flexible FPS:** `Goal1AppUiReels` (`1080x1920`, 9:16 vertical) or `Goal1AppUiWide` (`1920x1080`, 16:9 widescreen) at `30fps` default (`60fps` or `120fps` when requested; note `120fps` has 4x render cost vs `30fps` and social platforms transcode uploads down to `60fps`). Compute motion from seconds and `useVideoConfig().fps` so pacing stays identical across frame rates.
    - **Beat sheet (3–5 beats):** hook/establish -> cursor arrival & click -> zoomed UI state change -> outcome metric payoff -> closing CTA or device frame.
 
 ### Step 2: Rebuild Animatable UI Components in `src/projects/<slug>/`
 
-Follow `bang-motion` anti-PPT rules alongside `remotion-create` and `remotion-markup`:
+Follow `motion-design` (Disney/UI timing, easing curves, motion personalities, arcs, anticipation/follow-through, spatial hierarchy) and `bang-motion` anti-PPT rules (choreography/pacing guidance only — output strictly Remotion `.tsx`, never `index.html`/GSAP/CSS `@keyframes` and never redirect MP4 export to LottieFiles Creator MCP) alongside `remotion-create` and `remotion-markup`:
 
 - **Rebuild, do not lazy-zoom:** Never animate a full-bleed static screenshot with Ken Burns pan/zoom as the core video. Reconstruct simplified, high-contrast, independently animatable React/HTML/CSS/SVG UI surfaces inside gitignored `src/projects/<slug>/` (navigation header, interactive card, toggle, chart bars, CTA button, toast/modal) and keep any helper scripts in `scripts/local/`. Keep tracked `src/goal-1-app-ui/` and `src/Root.tsx` unmodified unless explicitly asked to change the starter template.
 - **Strict allowance for raw captures:** Raw user screenshots (`<CanvasImage src={staticFile("ui/<file>")} />` or `referenceImageFile`) are allowed **only** inside a closing device frame/mockup or as a muted `<Video>` (`@remotion/media`) screen recording framed inside an animated stage.
 - **Anti-PPT structural discipline:**
-  - Keep one continuous visual world driven by motivated camera movement rather than fading disconnected `<section>` slides in and out.
+  - Keep one continuous visual world driven by motivated camera movement (optionally using `src/shared/CameraRig3D.tsx` + `<HtmlInCanvasMotionBlur>` from `@remotion/motion-blur` for smooth whip-pans and 3D stage motion) rather than fading disconnected `<section>` slides in and out.
   - Limit copy to at most **two text tiers per beat** (one focal headline or metric + one concise label). Do not stack eyebrow + title + body paragraph + badge lists.
   - Keep `useCurrentFrame()` inside the smallest animated leaf component so static layout layers do not re-render unnecessarily.
 
@@ -97,4 +101,4 @@ See [references/ui-choreography-checklist.md](references/ui-choreography-checkli
    ```bash
    ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,pix_fmt,duration -of default=noprint_wrappers=1 outputs/app-ui-reels.mp4
    ```
-   Confirm `codec_name=h264`, `pix_fmt=yuv420p`, exact dimensions (`1080x1920` or `1920x1080`), and `30/1` frame rate.
+   Confirm `codec_name=h264`, `pix_fmt=yuv420p`, exact dimensions (`1080x1920` or `1920x1080`), and target frame rate (`30/1` default, or `60/1` / `120/1` when requested).

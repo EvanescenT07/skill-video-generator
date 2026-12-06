@@ -4,7 +4,10 @@ import { AppUiShowcase } from "./goal-1-app-ui/AppUiShowcase";
 import { AppUiShowcaseSchema } from "./goal-1-app-ui/schema";
 import { CodingLyricsReels } from "./goal-2-music-video/CodingLyricsReels";
 import { CodingLyricsSchema } from "./goal-2-music-video/types/coding-lyrics";
-import { audioAnalysis } from "./goal-2-music-video/utils/audio-math";
+import {
+  audioAnalysis,
+  getTotalFramesForFps,
+} from "./goal-2-music-video/utils/audio-math";
 
 type LocalCompositionsModule = {
   readonly ProjectCompositions?: React.FC;
@@ -87,8 +90,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="Goal2CodingLyrics"
         component={CodingLyricsReels}
-        durationInFrames={audioAnalysis.totalFrames30}
-        fps={30}
+        durationInFrames={getTotalFramesForFps(audioAnalysis, 60)}
+        fps={60}
         width={1080}
         height={1920}
         schema={CodingLyricsSchema}

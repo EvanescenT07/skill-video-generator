@@ -40,8 +40,8 @@ Production lessons learned from real music-video renders. Verify every item belo
 - **Failure mode:** Automated silence/VAD detectors using a `-28 dB` (or higher) threshold cut off soft sung tails, whispery endings, and trailing consonants `200ms–600ms` too early. On screen, the active lyric dims or finishes typing while the vocalist is still sustaining the final syllable.
 - **Required approach:**
   - Never trust an automated `-28 dB` cutoff for phrase end times on expressive or acoustic vocals.
-  - Inspect `frameEnergy30fps[].vocal` decay down to `-38 dB` to `-42 dB` (or scrub with audio enabled in `npm run dev` Remotion Studio) and set `endSec` where the sustained tail genuinely settles into the mix.
-  - On phrase onset, bias `startSec` `30–60ms` (1–2 frames at `30fps`) ahead of the loudest vowel transient so initial consonants appear in sync with human auditory perception.
+  - Inspect vocal decay (`frameEnergy[].vocal` / `frameEnergy30fps[].vocal`) down to `-38 dB` to `-42 dB` (or scrub with audio enabled in `npm run dev` Remotion Studio) and set `endSec` where the sustained tail genuinely settles into the mix.
+  - On phrase onset, bias `startSec` `30–60ms` (2–4 frames at `60fps`, or 1–2 frames at `30fps`) ahead of the loudest vowel transient so initial consonants appear in sync with human auditory perception.
 
 ---
 
@@ -61,13 +61,21 @@ Every visible UI element—active lyrics, kinetic typography, artwork/visualizer
 
 ---
 
-## 5. Pre-Delivery Audio & Stream Verification Gate
+## 5. Smooth 3D Camera, Optical Polish & Typography Gate
 
-- [ ] Project `compositions.tsx` (or `src/Root.tsx` for the built-in starter) sets `audioFile` (matching `public/audio/<slug>/segment.mp3` or `public/audio/segment.mp3`) and wires `audio-analysis.json` (`bpm`, `beats[]`, `frameEnergy30fps[]`, `phrases[]`).
-- [ ] `durationInFrames` matches `audioAnalysis.totalFrames30` so the final frame does not cut audio abruptly or trail silence.
+- [ ] **Continuous 3D stage (recommended for custom scenes):** Multi-pane or kinetic lyric sequences use `src/shared/CameraRig3D.tsx` for critically-damped `spring()` tracking, cubic-bezier whip-pans without hard cuts, gentle beat recoil, and optional `<HtmlInCanvasMotionBlur>` (`@remotion/motion-blur`) during fast sweeps—zero CSS transitions or `@keyframes`.
+- [ ] **Optical polish:** Subtle active-lyric bloom/glow and optical vignette enhance legibility without blowing out contrast or clipping outside safe bounds.
+- [ ] **Flexible Typography Contract:** Prompt-specified `font:` roles (`display`, `lyric`, `mono`, `accentItalic`) load via `@remotion/google-fonts/<PascalCase>` or local `.ttf`/`.otf`/`.woff2` staged in `public/fonts/<slug>/` via `@remotion/fonts` (`src/shared/typography.ts` `loadLocalFontSpec()`).
+
+---
+
+## 6. Pre-Delivery Audio & Stream Verification Gate
+
+- [ ] Project `compositions.tsx` (or `src/Root.tsx` for the built-in starter) sets `audioFile` (matching `public/audio/<slug>/segment.mp3` or `public/audio/segment.mp3`) and wires `audio-analysis.json` (`bpm`, `beats[]`, `frameEnergy[]`/`frameEnergy30fps[]`, `phrases[]`) through time-based `getFrameAudioState(frame, analysisData, fps)` / `buildCodeLines(analysisData, fps)`.
+- [ ] `durationInFrames` matches `getTotalFramesForFps(audioAnalysis, fps)` (`60fps` default, or `30` / `120` fps when requested) so the final frame does not cut audio abruptly or trail silence.
 - [ ] `npm run lint` (`eslint src && tsc`) passes with exit code `0`.
 - [ ] Key stills inspected (`npx remotion still <CompositionId> outputs/...`) at intro, active lyric mid-reveal, and emotional peak.
 - [ ] `ffprobe` confirms two streams:
-  - Video: `h264`, `yuv420p`, exact target resolution (`1080x1920` default), `30/1` fps.
+  - Video: `h264`, `yuv420p`, exact target resolution (`1080x1920` default), `60/1` fps default (or `30/1` / `120/1` matching requested `--fps`).
   - Audio: `aac`, `48000` Hz, `2` channels, duration aligned within `<= 0.1s` of video stream.
 - [ ] `ffmpeg -i outputs/music-video.mp4 -af volumedetect -f null -` (or `NUL` on Windows CMD) confirms non-silent audio (`max_volume > -12 dB`, `mean_volume` audible).
