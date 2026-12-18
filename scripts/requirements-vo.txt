@@ -1,0 +1,26 @@
+# Voiceover TTS & audio mixing dependencies (separate from scripts/requirements-audio.txt).
+#
+# Provider notes:
+# - Kokoro-82M (`kokoro-onnx`): local offline synthesis (English, Spanish, French, Hindi, Italian,
+#   Japanese, Portuguese, Mandarin; NO Indonesian support in v1.0).
+#   Licensing: Kokoro-82M weights are Apache-2.0, `kokoro-onnx` wrapper is MIT, and the
+#   `espeak-ng` phonemizer runtime is GPL-3.0-or-later.
+#   Official model sources ONLY:
+#     https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX
+#     https://github.com/thewh1teagle/kokoro-onnx
+#   SECURITY WARNING: Do NOT download weights or use APIs from unofficial lookalike scam
+#   websites such as kokorottsai.com or kokorotts.net.
+# - Edge TTS (`edge-tts`): free online synthesis via the unofficial Microsoft Edge ReadAloud API
+#   (no commercial SLA; periodic token rotation may occur). Supports Indonesian (`id-ID`) and
+#   native `WordBoundary` timestamps.
+# - ElevenLabs (`elevenlabs` provider in scripts/tts_providers/elevenlabs_provider.py): uses Python
+#   stdlib `urllib.request` with `ELEVENLABS_API_KEY` (commercial SLA, Indonesian + char alignment).
+
+kokoro-onnx>=0.4.0
+edge-tts>=7.0.0
+soundfile>=0.12
+numpy>=1.24
+scipy>=1.11
+
+# Optional offline forced-alignment fallback for providers without word timestamps:
+# faster-whisper>=1.0.0

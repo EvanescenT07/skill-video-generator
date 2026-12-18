@@ -2,11 +2,17 @@
 setlocal enabledelayedexpansion
 
 set "WITH_PYTHON=0"
+set "WITH_VO=0"
 
 :parse_args
 if "%~1"=="" goto after_args
 if /I "%~1"=="--with-python" (
     set "WITH_PYTHON=1"
+    shift
+    goto parse_args
+)
+if /I "%~1"=="--with-vo" (
+    set "WITH_VO=1"
     shift
     goto parse_args
 )
@@ -17,9 +23,10 @@ echo Run scripts\setup.cmd --help for usage.
 exit /b 1
 
 :show_help
-echo Usage: scripts\setup.cmd [--with-python]
+echo Usage: scripts\setup.cmd [--with-python] [--with-vo]
 echo.
 echo   --with-python   Also install Python audio-analysis dependencies for Goal 2
+echo   --with-vo       Also install optional Python voiceover/TTS dependencies
 echo   -h, --help      Show this help message
 exit /b 0
 
@@ -58,7 +65,11 @@ if errorlevel 1 (
         echo [setup] ERROR: python not found on PATH, required when passing --with-python.
         exit /b 1
     )
-    echo   python: MISSING ^(optional; only needed for Goal 2 scripts\analyze-audio.py^)
+    if "%WITH_VO%"=="1" (
+        echo [setup] ERROR: python not found on PATH, required when passing --with-vo.
+        exit /b 1
+    )
+    echo   python: MISSING ^(optional; only needed for Goal 2 scripts\analyze-audio.py and optional VO scripts^)
 ) else (
     for /f "delims=" %%v in ('python --version') do echo   python: %%v
 )
@@ -91,6 +102,16 @@ if "%WITH_PYTHON%"=="1" (
     python -m pip install -r scripts\requirements-audio.txt
     if errorlevel 1 (
         echo [setup] ERROR: pip install failed.
+        exit /b 1
+    )
+)
+
+if "%WITH_VO%"=="1" (
+    echo.
+    echo [setup] Installing optional Python voiceover/TTS packages...
+    python -m pip install -r scripts\requirements-vo.txt
+    if errorlevel 1 (
+        echo [setup] ERROR: pip install for requirements-vo.txt failed.
         exit /b 1
     )
 )

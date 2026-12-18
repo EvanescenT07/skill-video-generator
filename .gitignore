@@ -29,3 +29,7 @@ public/fonts/*.ttf
 public/fonts/*.otf
 public/fonts/*.woff
 public/fonts/*.woff2
+*.onnx
+*.onnx.data
+voices-*.bin
+.kokoro-cache/

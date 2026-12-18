@@ -1,7 +1,7 @@
 ---
 name: music-beat-video-generator
 description: End-to-end Remotion workflow to turn a user-supplied audio track, start/end timestamps, and lyrics/custom visual theme direction into a beat-synced, audio-muxed H.264 MP4 (9:16 default, or 16:9 / 1:1).
-version: 1.1.0
+version: 1.2.0
 ---
 
 # Music Beat Video Generator (Goal 2 Orchestrator)
@@ -12,7 +12,8 @@ Use this skill whenever a user supplies an audio track (`.mp3`, `.wav`, `.m4a`, 
 
 Ensure repository skills are synced first (`npm run skills:sync` or `npm run skills:sync:goal2`). Pair this orchestrator with:
 
-- **Motion direction (principles only, never Creator MCP or non-Remotion output):** `motion-design` — use strictly for Disney/UI timing, easing curves, motion personalities (`Playful`/`Premium`/`Corporate`/`Energetic`), arcs, anticipation/follow-through, and spatial hierarchy translated into Remotion `spring()`/`interpolate()`/`Easing.bezier()`/`CameraRig3D`; NEVER redirect MP4 export to LottieFiles Creator MCP or non-Remotion output.
+- **Motion direction & style system (principles only, never Creator MCP or non-Remotion output):** `motion-design` (Disney/UI timing, easing curves, motion personalities, arcs, anticipation/follow-through, spatial hierarchy translated into Remotion) and `remotion-style-system` (`VideoStylePreset`, `SurfaceOverlay`, `src/shared/safe-area.ts`, Style-Frame-First gate).
+- **Speech-only VO boundary:** `remotion-voiceover` (Kokoro/Edge/ElevenLabs TTS) is **speech-only** and MUST NOT be used for singing vocals; `scripts/analyze-audio.py` remains the Goal 2 beat/vocal engine. Use `remotion-voiceover` in Goal 2 only if a spoken intro/outro tag is explicitly requested (never use `kokorottsai.com`).
 - **Remotion engineering:** `remotion-markup`, `remotion-multimedia`, `remotion-studio`, `remotion-render`, `remotion-best-practices`.
 - **Required local tools:** Node.js + npm (`npm install`), `ffmpeg` + `ffprobe` on `PATH`, and Python 3 with audio analysis dependencies installed (`pip install -r scripts/requirements-audio.txt`).
 
@@ -22,7 +23,7 @@ Ensure repository skills are synced first (`npm run skills:sync` or `npm run ski
 - `public/audio/` — Remotion runtime staging folder for trimmed audio (`public/audio/<slug>/segment.mp3`, gitignored via `public/audio/*/` and `public/audio/*.mp3` so personal/copyrighted audio is never committed).
 - `public/ui/<slug>/` — Optional gitignored staging folder for attached cover art, textures, or background clips used by custom themes (`staticFile("ui/<slug>/...")`).
 - `public/fonts/<slug>/` — Gitignored local font staging folder for user-supplied `.ttf`/`.otf`/`.woff2` font files loaded via `@remotion/fonts` (`src/shared/typography.ts` `loadLocalFontSpec()`).
-- `src/shared/` — Reusable camera & typography primitives (`CameraRig3D.tsx` for continuous 2.5D/3D virtual stage sweeps + optional `<HtmlInCanvasMotionBlur>`, and `typography.ts` for `display` / `lyric` / `mono` / `accentItalic` font roles + `TABULAR_NUMS_STYLE`).
+- `src/shared/` — Reusable camera, typography, safe-area & style primitives (`CameraRig3D.tsx`, `typography.ts`, `safe-area.ts` (`SAFE_AREA_9_16`, `SAFE_AREA_16_9`, `SAFE_AREA_1_1`, `getSafeAreaForDimensions()`), and `styles/` (`VideoStylePreset`, `getVideoStylePreset()`, `mergeCustomStylePreset()`, `<SurfaceOverlay>`)).
 - `scripts/analyze-audio.py` — Trims audio cleanly via `ffmpeg` and extracts locked BPM beats, onsets, `30fps` + target-FPS energy bands (`frameEnergy`, `totalFrames30`, `totalFrames60`, `totalFrames120`), and phrase timings (`--fps 60` default, supports `30 | 60 | 120`).
 - `scripts/local/` — Gitignored folder for per-project helper scripts.
 - `src/projects/<slug>/` — Gitignored per-project folder holding generated `audio-analysis.json`, custom theme components/schema, and `compositions.tsx` (auto-discovered by `src/Root.tsx`).
@@ -75,13 +76,14 @@ Before editing UI code, run every beat-sync check in [references/beat-sync-check
 - **Lock tempo to bass attacks (`20-180Hz`):** Verify `bpm` and `beats[]` lock consistently against bass-band attacks instead of drifting on rubato or acoustic sections (never blindly trust raw `librosa.beat_track` intervals).
 - **Split multi-clause lines into `subPhrases`:** Whenever a vocal line pauses for an instrumental breath (`>= 0.35s`), split it into `subPhrases` so the typing cursor holds during silence and resumes on the next vocal onset.
 - **Guard against the `-28 dB` silence-threshold trap:** Check soft or breathy phrase endings so trailing words are not truncated early by high silence cutoffs; extend `endSec` to the actual vocal tail.
-- **Verify safe area:** Keep all focal lyrics, typography, HUD/overlays, artwork, and visualizers inside `[80..1000, 240..1560]` on `1080x1920` 9:16 (`[120..1800, 100..980]` on 16:9), even at peak downbeat zoom.
+- **Verify safe area (`src/shared/safe-area.ts`):** Use `SAFE_AREA_9_16` (`[80..1000, 240..1560]` on `1080x1920`), `SAFE_AREA_16_9` (`[120..1800, 100..980]` on `1920x1080`), or `getSafeAreaForDimensions(width, height)` so all focal lyrics, typography, HUD/overlays, artwork, and visualizers stay inside bounds even at peak downbeat zoom.
 
 ### Step 3: Build Custom Visual Theme (or Optional Starter Preset) in `src/projects/<slug>/`
 
 1. **Keep tracked starter files clean:** Never overwrite `src/Root.tsx` or `src/goal-2-music-video/data/*` unless explicitly modifying the starter template. Put generated project files in gitignored `src/projects/<slug>/` and helper scripts in `scripts/local/`. Set composition `fps` (`60` default, or `30`/`120` when requested) and `durationInFrames={getTotalFramesForFps(analysisData, fps)}`.
 2. **Choose visual stage matching the user's prompt & attached mood assets:**
-   - **Path A — Custom Theme (Default):** Build bespoke deterministic Remotion components + Zod schema + `compositions.tsx` (`export const ProjectCompositions: React.FC`) in `src/projects/<slug>/` implementing the exact aesthetic requested (kinetic typography, minimalist editorial, cinematic ballad, vinyl/cover-art, retro VHS, synthwave, 3D visualizer, collage, etc.). Stage any attached cover art/clips selectively into `public/ui/<slug>/`.
+   - **Path A — Custom Theme (Default):** Pick a matching `VideoStylePreset` via `getVideoStylePreset()` (`src/shared/styles/presets.ts`, e.g., `neon-synth`, `retro-film-crt`, `minimal-ballad`, `kinetic-flash`, `dark-tech-keynote`) or fork one with `mergeCustomStylePreset()` in gitignored `src/projects/_styles/<brand>.ts`, and layer `<SurfaceOverlay preset={stylePreset} />` for deterministic grain/vignette/scanline polish. Build bespoke deterministic Remotion components + Zod schema + `compositions.tsx` (`export const ProjectCompositions: React.FC`) in `src/projects/<slug>/` implementing the exact aesthetic requested. Stage any attached cover art/clips selectively into `public/ui/<slug>/`.
+     - **Style-Frame-First Gate (`remotion-style-system`):** Author the primary lyric hero frame first, run `npm run lint`, render `npx remotion still <ProjectCompositionId> outputs/style-frame.png --frame=<N>`, and inspect palette contrast, font loading, `<SurfaceOverlay>` subtlety, and safe-area margins before expanding all scenes.
      - **Reference-Grade Smooth 3D Camera & Optical Polish:** Recommend `src/shared/CameraRig3D.tsx` for one continuous 2.5D/3D virtual stage: critically-damped `spring()` follow, multi-pane whip-pans without hard cuts (`CameraWaypoint` cubic-bezier sweeps), gentle beat recoil, optional `<HtmlInCanvasMotionBlur>` (`@remotion/motion-blur`) during fast camera sweeps, subtle active-lyric bloom/glow, and an optical vignette.
      - **Beat-Synced Engine Binding:** Consume `audio-analysis.json` (`as AudioAnalysisData`) via time-based `getFrameAudioState(frame, analysisData, fps)` and `getSpectrumBars(frame, barCount, audioState, analysisData, fps)` from `../../goal-2-music-video/utils/audio-math`, synchronize lyrics from `phrases[]`/`subPhrases[]`, and play `<Audio src={staticFile("audio/<slug>/segment.mp3")} />`. **Do NOT force the code-editor aesthetic.**
      - **Flexible Typography Contract:** Support user-specified `font:` roles (`display`, `lyric`, `mono`, `accentItalic`) via `@remotion/google-fonts/<PascalCase>` or local `.ttf`/`.otf`/`.woff2` staged into gitignored `public/fonts/<slug>/` via `@remotion/fonts` (`loadLocalFontSpec()` from `src/shared/typography.ts`).

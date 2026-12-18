@@ -2,17 +2,22 @@
 set -euo pipefail
 
 WITH_PYTHON=0
+WITH_VO=0
 
 for arg in "$@"; do
   case "$arg" in
     --with-python)
       WITH_PYTHON=1
       ;;
+    --with-vo)
+      WITH_VO=1
+      ;;
     -h|--help)
       cat <<'EOF'
-Usage: scripts/setup.sh [--with-python]
+Usage: scripts/setup.sh [--with-python] [--with-vo]
 
   --with-python   Also install Python audio-analysis dependencies for Goal 2
+  --with-vo       Also install optional Python voiceover/TTS dependencies
   -h, --help      Show this help message
 EOF
       exit 0
@@ -58,11 +63,11 @@ fi
 
 if [[ -n "${PYTHON_BIN}" ]]; then
   echo "  python: $(${PYTHON_BIN} --version)"
-elif [[ "${WITH_PYTHON}" -eq 1 ]]; then
-  echo "[setup] ERROR: python3/python not found on PATH, required when passing --with-python." >&2
+elif [[ "${WITH_PYTHON}" -eq 1 || "${WITH_VO}" -eq 1 ]]; then
+  echo "[setup] ERROR: python3/python not found on PATH, required when passing --with-python or --with-vo." >&2
   exit 1
 else
-  echo "  python: MISSING (optional; only needed for Goal 2 scripts/analyze-audio.py)"
+  echo "  python: MISSING (optional; only needed for Goal 2 scripts/analyze-audio.py and optional VO scripts)"
 fi
 
 echo ""
@@ -78,6 +83,12 @@ if [[ "${WITH_PYTHON}" -eq 1 ]]; then
   echo ""
   echo "[setup] Installing Python audio-analysis packages..."
   "${PYTHON_BIN}" -m pip install -r scripts/requirements-audio.txt
+fi
+
+if [[ "${WITH_VO}" -eq 1 ]]; then
+  echo ""
+  echo "[setup] Installing optional Python voiceover/TTS packages..."
+  "${PYTHON_BIN}" -m pip install -r scripts/requirements-vo.txt
 fi
 
 cat <<'EOF'

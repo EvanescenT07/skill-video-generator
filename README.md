@@ -12,8 +12,8 @@ Two end-to-end workflows ship ready out of the box:
 | Tool | Version | Needed For |
 | --- | --- | --- |
 | Node.js & npm | `>=20.19` (`^20.19.0 \|\| ^22.13.0 \|\| >=24`) | Remotion Studio, skill sync, linting, MP4 rendering |
-| Python + pip | `>=3.10` + `scripts/requirements-audio.txt` | Goal 2 audio analysis (`scripts/analyze-audio.py`) |
-| FFmpeg + `ffprobe` | Any modern build on `PATH` | Goal 2 audio trimming & post-render MP4 stream checks |
+| Python + pip | `>=3.10` + `scripts/requirements-audio.txt` (plus optional `scripts/requirements-vo.txt`) | Goal 2 audio analysis (`scripts/analyze-audio.py`) & optional TTS/VO mix (`scripts/generate-vo.py`, `scripts/mix-audio.py`) |
+| FFmpeg + `ffprobe` | Any modern build on `PATH` | Goal 2 audio trimming, VO/BGM mixing & post-render MP4 stream checks |
 
 ## Quick Start
 
@@ -23,17 +23,17 @@ Two end-to-end workflows ship ready out of the box:
 scripts\setup.cmd
 ```
 
-Include `--with-python` if you plan to run Goal 2 audio analysis:
+Include `--with-python` for Goal 2 audio analysis, and optional `--with-vo` for TTS voiceover & audio mixing (`scripts/requirements-vo.txt`):
 
 ```cmd
-scripts\setup.cmd --with-python
+scripts\setup.cmd --with-python --with-vo
 ```
 
 ### macOS / Linux (Bash)
 
 ```bash
 chmod +x scripts/setup.sh
-./scripts/setup.sh --with-python
+./scripts/setup.sh --with-python --with-vo
 ```
 
 ### Manual Setup (Any OS)
@@ -44,10 +44,11 @@ npm run skills:sync
 node scripts/sync-skills.mjs --check
 ```
 
-For Goal 2 Python DSP dependencies:
+For Goal 2 Python DSP dependencies (and optional Voiceover TTS + mixing dependencies):
 
 ```bash
 pip install -r scripts/requirements-audio.txt
+pip install -r scripts/requirements-vo.txt
 ```
 
 Sync only one goal's skills if you want a smaller `.agents/skills/` and `.claude/skills/` footprint:
@@ -92,7 +93,7 @@ Or paste one of these standalone prompts directly into **Claude Code**, **Cursor
 ### 1. First-Time Bootstrap Prompt
 
 ```text
-Read AGENT_START.md, then run `npm install`, `npm run skills:sync`, `node scripts/sync-skills.mjs --check`, `npm run lint`, and `npm run compositions`. Confirm all 25 skills (15 shared, 8 Goal 1, 2 Goal 2) and 3 compositions (Goal1AppUiReels, Goal1AppUiWide, Goal2CodingLyrics) are ready.
+Read AGENT_START.md, then run `npm install`, `npm run skills:sync`, `node scripts/sync-skills.mjs --check`, `npm run lint`, and `npm run compositions`. Confirm all 27 skills (17 shared, 8 Goal 1, 2 Goal 2) and 3 compositions (Goal1AppUiReels, Goal1AppUiWide, Goal2CodingLyrics) are ready.
 ```
 
 ### 2. Goal 1 Prompt — App UI Motion Graphic (Attached Source Path -> MP4)
@@ -136,19 +137,24 @@ skill-video-gen/
 ├── scripts/
 │   ├── sync-skills.mjs               # Syncs skill/ -> .agents/skills/ & .claude/skills/
 │   ├── analyze-audio.py              # FFmpeg trim + locked BPM grid + energy/phrase JSON
+│   ├── generate-vo.py                # Pluggable TTS (kokoro / edge / elevenlabs) -> VO MP3 + @remotion/captions + VoTimeline
+│   ├── mix-audio.py                  # Procedural UI foley SFX + RMS ducked BGM + -14 LUFS master MP3
+│   ├── validate-captions.mjs         # Schema, leading-space, CPS & safe-area QA for Caption[]
+│   ├── tts_providers/                # Provider adapters (kokoro_provider, edge_provider, elevenlabs_provider)
 │   ├── requirements-audio.txt        # Python DSP dependencies (Goal 2)
-│   ├── setup.cmd                     # Windows CMD setup script
-│   ├── setup.sh                      # macOS / Linux setup script
+│   ├── requirements-vo.txt           # Optional Python VO/TTS dependencies (kokoro-onnx, edge-tts)
+│   ├── setup.cmd                     # Windows CMD setup script (--with-python, --with-vo)
+│   ├── setup.sh                      # macOS / Linux setup script (--with-python, --with-vo)
 │   └── local/                        # Gitignored per-project helper scripts (only README.md tracked)
 ├── skill/
-│   ├── shared-remotion/              # 15 shared skills (14 core Remotion + motion-design)
+│   ├── shared-remotion/              # 17 shared skills (14 Remotion + motion-design + remotion-style-system + remotion-voiceover)
 │   ├── goal-1-app-ui-motion/         # 8 skills: app-motion-graph (/app-motion-graph), app-ui-motion-generator + 6 motion/explainer skills
 │   └── goal-2-music-beat-video/      # 2 skills: music-vid-lyrics (/music-vid-lyrics), music-beat-video-generator + beat-sync checklist
 ├── references/                       # Gitignored per-project source materials (attached manually in prompts; no default path)
 ├── outputs/                          # Gitignored rendered stills & MP4s (create manually or auto-created by skill/render)
 ├── public/
 │   ├── ui/                           # Runtime staged Goal 1 media (public/ui/*/ gitignored)
-│   ├── audio/                        # Runtime trimmed Goal 2 audio (public/audio/*/ & binaries gitignored)
+│   ├── audio/                        # Runtime trimmed Goal 2 audio & VO mixes (public/audio/*/ & binaries gitignored)
 │   └── fonts/                        # Runtime staged local .ttf/.otf/.woff2 fonts (public/fonts/*/ & binaries gitignored; README.md tracked)
 └── src/
     ├── index.ts
@@ -157,7 +163,11 @@ skill-video-gen/
     ├── projects/                     # Gitignored per-project generated code (only README.md tracked)
     ├── shared/
     │   ├── CameraRig3D.tsx           # Continuous 2.5D/3D virtual camera rig, spring tracking, whip-pans & @remotion/motion-blur
-    │   └── typography.ts             # Typed Display/Lyric/Mono/AccentItalic font contract & @remotion/fonts loader
+    │   ├── typography.ts             # Typed Display/Lyric/Mono/AccentItalic font contract & @remotion/fonts loader
+    │   ├── safe-area.ts              # Safe-area bounds (9:16, 16:9, 1:1) & getSafeAreaForDimensions()
+    │   ├── vo-timeline.ts            # Zod VoTimeline schema & getVoTotalFrames() / getActiveVoBeat() helpers
+    │   ├── CaptionsOverlay.tsx       # @remotion/captions (createTikTokStyleCaptions) safe-area subtitle overlay
+    │   └── styles/                   # Clean-room MIT VideoStylePreset system (8 presets + mergeCustomStylePreset + SurfaceOverlay)
     ├── goal-1-app-ui/
     │   ├── schema.ts
     │   └── AppUiShowcase.tsx
@@ -187,13 +197,17 @@ Other scripts:
 - `npm run dev` / `npm run studio` — Open interactive Remotion Studio (`http://localhost:3000`)
 - `npm run compositions` — List registered compositions and dimensions
 - `npm run lint` — Run `eslint src && tsc`
-- `npm run skills:sync` — Sync all 25 skills (`15` shared + `8` Goal 1 + `2` Goal 2) to `.agents/skills/` and `.claude/skills/`
-- `npm run skills:sync:goal1` — Sync shared Remotion + Goal 1 skills (23 skills)
-- `npm run skills:sync:goal2` — Sync shared Remotion + Goal 2 skills (17 skills)
+- `npm run skills:sync` — Sync all 27 skills (`17` shared + `8` Goal 1 + `2` Goal 2) to `.agents/skills/` and `.claude/skills/`
+- `npm run skills:sync:goal1` — Sync shared Remotion + Goal 1 skills (25 skills)
+- `npm run skills:sync:goal2` — Sync shared Remotion + Goal 2 skills (19 skills)
 
-## Shared Camera Rig, Motion Blur & Flexible Typography
+## Shared Camera Rig, Style System, Voiceover & Flexible Typography
 
 - **Remotion-Only Precedence (Goal 1 & Goal 2):** Every generated composition is deterministic Remotion React `.tsx` inside `src/projects/<slug>/` driven by `useCurrentFrame()`, `spring()`, and `interpolate()`. Companion skills (`motion-design`, `bang-motion`, `diagram-animation`, `isometric-animation`, `explainer-video`, `wrapped-video`, `whiteboard-animation`) provide choreography, timing, easing, and anti-PPT design principles only — never standalone `index.html`, GSAP, or CSS `@keyframes`. Use `motion-design` strictly for Disney/UI timing, easing curves, motion personalities (`Playful`/`Premium`/`Corporate`/`Energetic`), arcs, anticipation/follow-through, and spatial hierarchy translated into Remotion `spring()`/`interpolate()`/`Easing.bezier()`/`CameraRig3D` — NEVER redirect MP4 export to LottieFiles Creator MCP or non-Remotion output.
+- **Clean-Room Film-Style System (`src/shared/styles/` + `src/shared/safe-area.ts` + `remotion-style-system`):** Pick one of 8 curated clean-room MIT `VideoStylePreset`s (`dark-tech-keynote`, `swiss-editorial`, `clean-product-stage`, `data-story`, `kinetic-flash`, `neon-synth`, `retro-film-crt`, `minimal-ballad`) or fork a brand style with `mergeCustomStylePreset()` in gitignored `src/projects/_styles/<brand>.ts`. Layer `<SurfaceOverlay preset={stylePreset} />` for deterministic grain/vignette polish, keep layouts inside `getSafeAreaForDimensions(width, height)`, and pass the mandatory Style-Frame-First `npx remotion still` gate before building all scenes.
+- **Pluggable Voiceover, Captions & Audio Mix (`remotion-voiceover` + `@remotion/captions`):**
+  - Generate narration + `@remotion/captions` word timing + `VoTimeline` via `scripts/generate-vo.py`, validate readability with `scripts/validate-captions.mjs`, mix procedural UI foley + `-8 dB` RMS sidechain-ducked BGM (`-14 LUFS`) via `scripts/mix-audio.py`, and render subtitles with `<CaptionsOverlay>` (`src/shared/CaptionsOverlay.tsx`) + `src/shared/vo-timeline.ts`.
+  - **Provider routing & Kokoro security warning:** Use `kokoro` (`kokoro-onnx`) for **100% local offline English** (`en-us`/`en-gb`, CPU/CUDA only — never DirectML `dml`; **NO Indonesian `id` support**), `edge` (`edge-tts`, `boundary="WordBoundary"`) for **free online Indonesian (`id-ID-ArdiNeural`)**, and `elevenlabs` (`ELEVENLABS_API_KEY`) for cloud SLA. **NEVER visit, download from, or send data to `kokorottsai.com` or `kokorotts.net`** (flagged scam lookalikes on official `hexgrad/Kokoro-82M`). Note: TTS providers are **speech-only** (not for Goal 2 singing vocals).
 - **Smooth 3D Camera & Optical Polish (`src/shared/CameraRig3D.tsx` + `@remotion/motion-blur`):** Wrap 2.5D/3D stage layers in `CameraRig3D` for one continuous virtual stage featuring smooth cubic-bezier waypoint pans, critically-damped `spring()` tracking, multi-pane whip-pans without hard cuts, gentle beat-reactive recoil, and optional motion blur via `@remotion/motion-blur` (`HtmlInCanvasMotionBlur`), paired with subtle active-lyric/UI bloom and optical vignettes.
 - **Flexible Typography (`font:` + `src/shared/typography.ts`):** Specify any `font: Display + Lyric + Mono` (or `Display + Body + Mono` / `AccentItalic`) in your prompt:
   - **Google Fonts:** Loaded deterministically via `@remotion/google-fonts/<PascalCase>`.

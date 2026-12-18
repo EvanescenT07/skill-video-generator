@@ -2,7 +2,7 @@
 name: music-vid-lyrics
 description: Slash-command workflow bundle for Goal 2 Beat-Synced Music Videos (9:16 1080x1920 default, or 16:9 / 1:1) in Remotion with any custom visual theme or optional coding-lyrics preset. Use when invoking /music-vid-lyrics or turning an audio track, MM:SS-MM:SS range, and lyrics or visual direction into a beat-locked H.264 MP4.
 argument-hint: "<source-path...> [MM:SS-MM:SS] [60fps|30fps|120fps] [theme, lyrics, or visual notes]"
-version: 1.1.0
+version: 1.2.0
 ---
 
 # /music-vid-lyrics — Beat-Synced Music Video (Goal 2)
@@ -20,8 +20,10 @@ Before creating a Goal 2 project under `src/projects/<slug>/` (or editing starte
 1. **Goal 2 Orchestrator & Beat-Sync Checklist:**
    - `skill/goal-2-music-beat-video/music-beat-video-generator/SKILL.md`
    - `skill/goal-2-music-beat-video/music-beat-video-generator/references/beat-sync-checklist.md`
-2. **Motion Principles & Choreography (Remotion-only translation):**
+2. **Style System, Motion Principles & Choreography (Remotion-only translation):**
    - `skill/shared-remotion/motion-design/SKILL.md` (Disney/UI timing, easing curves, motion personalities, arcs, anticipation/follow-through, spatial hierarchy translated into Remotion ONLY — never Creator MCP)
+   - `skill/shared-remotion/remotion-style-system/SKILL.md` (`VideoStylePreset`, `SurfaceOverlay`, `src/shared/safe-area.ts`, and mandatory Style-Frame-First gate)
+   - `skill/shared-remotion/remotion-voiceover/SKILL.md` *(optional — speech-only; see note below)*
 3. **Core Remotion Engineering Skills:**
    - `skill/shared-remotion/remotion-multimedia/SKILL.md`
    - `skill/shared-remotion/remotion-markup/SKILL.md`
@@ -71,14 +73,17 @@ Keep the **beat-sync engine** (`audio-analysis.json`, `getTotalFramesForFps(anal
 1. **Git-isolated workspace:** Build all project files in gitignored `src/projects/<slug>/` (with `compositions.tsx` exporting `ProjectCompositions: React.FC` at `fps={targetFps}` and `durationInFrames={getTotalFramesForFps(analysisData, targetFps)}`, auto-discovered by `src/Root.tsx` via `import.meta.webpackContext`) and put any helper scripts in `scripts/local/`. **Never overwrite tracked `src/Root.tsx` or `src/goal-2-music-video/data/*`** unless explicitly asked to update the starter template.
 2. **Choose visual architecture based on user's prompt & attached mood references:**
    - **Path A — Custom Visual Theme (Default whenever user specifies any theme, mood, or visual reference):**
+     - **Start from a typed `VideoStylePreset` (`remotion-style-system`):** Pick a matching preset via `getVideoStylePreset()` from `src/shared/styles/presets.ts` (for example `neon-synth`, `retro-film-crt`, `minimal-ballad`, `kinetic-flash`, or `dark-tech-keynote`) or fork a bespoke palette/font/surface spec via `mergeCustomStylePreset()` in gitignored `src/projects/_styles/<brand>.ts`. Layer `<SurfaceOverlay preset={stylePreset} />` for deterministic grain, vignette, scanlines, or grid polish.
      - Build bespoke deterministic Remotion components + Zod schema + `compositions.tsx` inside `src/projects/<slug>/` matching the requested aesthetic (kinetic typography, minimalist editorial, cinematic ballad, vinyl/cover-art, retro VHS/film, synthwave/neon, collage, 3D WebGL visualizer, etc.). **Do NOT force the code-editor UI.**
      - **Reference-Grade Smooth 3D Camera & Optical Polish:** Recommend `src/shared/CameraRig3D.tsx` for one continuous 2.5D/3D virtual stage featuring critically-damped `spring()` follow, multi-pane whip-pans without hard cuts, gentle beat recoil, optional `<HtmlInCanvasMotionBlur>` (`@remotion/motion-blur`) during fast camera sweeps, subtle active-lyric bloom/glow, and an optical vignette.
      - If the attached source path includes artwork, cover images, textures, or background clips, selectively copy only runtime media into `public/ui/<slug>/` (`staticFile("ui/<slug>/...")`).
      - Drive lyric reveals (`phrases`/`subPhrases`), camera recoil, lighting/glow, particles, and beat-reactive motion purely from `useCurrentFrame()`, `useVideoConfig().fps`, `getFrameAudioState(frame, analysisData, fps)`, and `getSpectrumBars(frame, barCount, audioState, analysisData, fps)` (zero CSS transitions or `@keyframes`).
      - **Flexible Typography Contract:** Honor user-specified `font:` roles (`display`, `lyric`, `mono`, `accentItalic`) via `@remotion/google-fonts/<PascalCase>` or custom `.ttf`/`.otf`/`.woff2` staged into gitignored `public/fonts/<slug>/` via `@remotion/fonts` (`loadLocalFontSpec()` from `src/shared/typography.ts`). Include `<Audio src={staticFile("audio/<slug>/segment.mp3")} />` (from `@remotion/media` or `remotion`).
+     - **Speech-only TTS boundary:** Kokoro (`kokoro-onnx`) and Edge TTS (`edge-tts`) are **speech-only** and MUST NOT be used to generate singing vocals. Keep `scripts/analyze-audio.py` as the Goal 2 beat/vocal engine; use `remotion-voiceover` strictly if the user explicitly asks for a spoken intro/outro tag or DJ drop (and never visit `kokorottsai.com` / `kokorotts.net`).
    - **Path B — Coding-Lyrics Starter Preset (Optional):**
      - Only wrap `<CodingLyricsReels {...props} analysisData={analysisData} codeLines={codeLines} />` (deriving `codeLines` via `buildCodeLines(analysisData, fps)` from `../../goal-2-music-video/data/lyric-code-script`) when the user explicitly requests the coding/IDE aesthetic or asks for the starter preset.
-3. **Enforce platform safe areas:** Keep all focal lyrics, typography, HUD/overlays, artwork, and visualizers inside `[80..1000, 240..1560]` on 9:16 `1080x1920` (or `[120..1800, 100..980]` on 16:9 `1920x1080`), even on peak downbeat recoil (`isPeak: true`).
+3. **Enforce platform safe areas (`src/shared/safe-area.ts`):** Use `SAFE_AREA_9_16` / `SAFE_AREA_16_9` / `getSafeAreaForDimensions(width, height)` to keep all focal lyrics, typography, HUD/overlays, artwork, and visualizers inside `[80..1000, 240..1560]` on 9:16 `1080x1920` (or `[120..1800, 100..980]` on 16:9 `1920x1080`), even on peak downbeat recoil (`isPeak: true`).
+4. **Style-Frame-First Gate (`remotion-style-system`):** Build the hero lyric/visual beat first, run `npm run lint`, render `npx remotion still <ProjectCompositionId> outputs/style-frame.png --frame=<N>`, and visually inspect contrast, font loading, `<SurfaceOverlay>` texture, and safe-area clearance **before** authoring all remaining scenes.
 
 ### Step 4: Lint, Preview, Inspect Stills & Render Audio-Muxed MP4
 
